@@ -229,7 +229,12 @@
       '<div class="chips">' + chips(p) + "</div></div>" +
       (p.cat === "game" ? '<div class="game-detail-meta">' + gameMeta(p) + '</div>' : '') +
       '<div class="credit"><b>' + t("credit") + "</b><span>" + esc(L(p.credit)) + "<br>" + esc(p.copyright) + "</span></div>" +
-      '<div class="p-cover">' + figure(p.cover, p) + "</div>";
+      '<div class="p-cover">' + (p.cat === "game" && p.video ?
+        '<section class="game-showcase"><h2>' + gameText("Video showcase","视频展示") +
+        '</h2><figure class="fig vid"><video controls playsinline preload="none" poster="' + IMG +
+        esc(p.cover) + '" aria-label="' + esc(L(p.title)) + '"><source src="' + IMG + esc(p.video) +
+        '" type="video/mp4"></video><figcaption>' + esc(p.copyright) + '</figcaption></figure></section>' :
+        figure(p.cover, p)) + "</div>";
     (p.sections || []).forEach(function (s) {
       h += '<section class="sec"><h2>' + esc(L(s.h)) + "</h2><p>" + esc(L(s.p)) + "</p>";
       if (s.imgs && s.imgs.length) {
@@ -239,7 +244,7 @@
     });
     if (nxt && nxt !== p) h += '<a class="next" href="#p/' + nxt.id + '"><span><small>' + t("next") + "</small><strong>" + esc(L(nxt.title)) + '</strong></span><span class="arrow">→</span></a>';
     v.innerHTML = h;
-    v.querySelectorAll("video").forEach(function (vid) { vid.muted = true; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); });
+    v.querySelectorAll("video[autoplay]").forEach(function (vid) { vid.muted = true; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); });
     document.getElementById("back").addEventListener("click", function () { location.hash = p.cat; });
     document.title = L(p.title) + " · Haoqing (Justin) Pan";
   }
