@@ -72,10 +72,71 @@
     if (p.cat !== "art") h += '<span class="chip ' + (p.team === "team" ? "team" : "") + '">' + t(p.team === "team" ? "team" : "solo") + "</span>";
     return h;
   }
+
+  /* Game portfolio: a project selector, not a simulated game. */
+  var selectedGame = null;
+  function gameText(en, zh) { return state.lang === "zh" ? zh : en; }
+  function gameMeta(p) {
+    var g = p.game || {};
+    var rows = [
+      [gameText("Type", "类型"), L(g.type) || L(p.sub)],
+      [gameText("Tools", "工具"), g.tool],
+      [gameText("Role", "职责"), L(g.role)],
+      [gameText("Project", "项目"), (p.team === "team" ? t("team") : t("solo"))],
+      [gameText("Context", "课程"), L(p.context)]
+    ];
+    return '<dl class="game-meta">' + rows.filter(function(r){return r[1];}).map(function(r){
+      return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join("") + '</dl>';
+  }
+  function renderGameGrid(grid) {
+    var projects = PROJECTS.filter(function(p){return p.cat === "game";});
+    if (!projects.length) return;
+    if (!projects.some(function(p){return p.id === selectedGame;})) selectedGame = projects[0].id;
+    grid.innerHTML = '<section class="game-library"><header class="game-library-head"><h2>' +
+      gameText("Select a project", "选择作品") + '</h2><span class="game-index">' +
+      String(projects.length).padStart(2,"0") + ' / ' + gameText("PROJECTS","个项目") +
+      '</span></header><div class="game-library-layout"><div class="game-selector" aria-label="' +
+      gameText("Project selection","作品选择") + '"></div><div class="game-preview" id="game-preview"></div></div></section>';
+    var selector = grid.querySelector(".game-selector"), preview = grid.querySelector(".game-preview");
+    function select(p) {
+      selectedGame = p.id;
+      selector.querySelectorAll("button").forEach(function(b){
+        var on = b.dataset.project === p.id;
+        b.setAttribute("aria-pressed", String(on));
+        b.classList.toggle("on",on);
+      });
+      preview.innerHTML = '<a class="game-preview-image" href="#p/' + esc(p.id) + '"><img src="' +
+        IMG + esc(p.cover) + '" alt="' + esc(L(p.title)) + '"><span class="copy-tag">' + esc(p.copyright) +
+        '</span></a><div class="game-preview-body"><div class="game-kicker">' +
+        gameText("PROJECT / OVERVIEW","作品 / 概览") + '</div><h3>' + esc(L(p.title)) +
+        '</h3><p>' + esc(L(p.sub)) + '</p>' + gameMeta(p) +
+        '<a class="game-cta" href="#p/' + esc(p.id) + '">' + gameText("View project","查看作品") +
+        ' <span aria-hidden="true">↗</span></a></div>';
+    }
+    projects.forEach(function(p,i){
+      var item = el("div",{class:"game-selector-item"});
+      var b = el("button",{type:"button",class:"game-select", "data-project":p.id, "aria-controls":"game-preview"},
+        '<span class="game-select-num">' + String(i+1).padStart(2,"0") + '</span><img loading="lazy" src="' +
+        IMG + esc(p.cover) + '" alt=""><span class="game-select-copy"><strong>' + esc(L(p.title)) +
+        '</strong><small>' + esc(L(p.sub)) + '</small></span><span class="game-chevron" aria-hidden="true">›</span>');
+      b.addEventListener("click",function(){
+        if (window.matchMedia("(max-width: 760px)").matches) { location.hash = "p/" + p.id; return; }
+        select(p);
+      });
+      item.appendChild(b);
+      var mobile = el("a",{class:"game-mobile-link",href:"#p/"+p.id},gameText("View project","查看作品")+' <span aria-hidden="true">↗</span>');
+      item.appendChild(mobile);
+      selector.appendChild(item);
+    });
+    select(byId(selectedGame));
+  }
+
   function renderGrid() {
     var grid = document.getElementById("grid");
     grid.innerHTML = "";
-    PROJECTS.filter(function (p) { return p.cat === state.mode; }).forEach(function (p, i) {
+    if (state.mode === "game") renderGameGrid(grid);
+    else PROJECTS.filter(function (p) { return p.cat === state.mode; }).forEach(function (p, i) {
       var a = el("a", { class: "card", href: "#p/" + p.id });
       a.style.animationDelay = (i * 60) + "ms";
       a.innerHTML =
@@ -87,6 +148,8 @@
       if (p.single) a.addEventListener("click", function (e) { e.preventDefault(); openLightbox(IMG + p.cover, L(p.title) + " · " + L(p.sub) + " · " + p.copyright); });
       grid.appendChild(a);
     });
+    document.getElementById("hero-name").textContent = state.mode === "game" ? gameText("GAME DESIGN", "游戏设计") : gameText("Haoqing (Justin) Pan", "潘昊卿");
+    document.querySelector(".hero .hello").textContent = state.mode === "game" ? gameText("HAOQING PAN / PORTFOLIO 02", "潘昊卿 / 作品集 02") : t("hello");
     document.getElementById("tagline").textContent = L(SITE.modes[state.mode].tagline);
     document.querySelectorAll(".mode-switch button").forEach(function (b) {
       var on = b.dataset.mode === state.mode;
@@ -164,6 +227,7 @@
     var h = '<button type="button" class="back" id="back">← ' + t("back") + "</button>" +
       '<div class="p-head"><h1 class="p-title">' + esc(L(p.title)) + '</h1><p class="p-sub">' + esc(L(p.sub)) + "</p>" +
       '<div class="chips">' + chips(p) + "</div></div>" +
+      (p.cat === "game" ? '<div class="game-detail-meta">' + gameMeta(p) + '</div>' : '') +
       '<div class="credit"><b>' + t("credit") + "</b><span>" + esc(L(p.credit)) + "<br>" + esc(p.copyright) + "</span></div>" +
       '<div class="p-cover">' + figure(p.cover, p) + "</div>";
     (p.sections || []).forEach(function (s) {
@@ -208,7 +272,7 @@
     var wasProject = !proj.hidden;
     if (h === "game" || h === "art" || h === "industrial") state.mode = h;
     else state.mode = "industrial";
-    proj.hidden = true; home.hidden = false;
+    proj.hidden = true; proj.innerHTML = ""; home.hidden = false;
     document.title = "Haoqing (Justin) Pan · Toy & Industrial Design Portfolio";
     renderGrid();
     if (wasProject) window.scrollTo(0, lastHome);

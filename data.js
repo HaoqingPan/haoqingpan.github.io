@@ -272,6 +272,7 @@ window.PROJECTS = [
   /* ---------------- GAME ---------------- */
   {
     id: "coffee-shop", cat: "game", year: null, team: "solo", cover: "coffee-shop-01.jpg",
+    game: { type: { en: "Environment design", zh: "场景设计" }, tool: "Unreal Engine 5", role: { en: "Environment, assets & materials", zh: "场景、资产与材质" } },
     title: { en: "The Coffee Shop", zh: "The Coffee Shop 咖啡店" },
     sub: { en: "Desert diorama in Unreal Engine 5", zh: "Unreal Engine 5 沙漠场景" },
     context: { en: "SCAD · GAME 505", zh: "SCAD · GAME 505" },
@@ -290,6 +291,7 @@ window.PROJECTS = [
   },
   {
     id: "island-escape", cat: "game", year: null, team: "solo", cover: "island-escape-01.jpg",
+    game: { type: { en: "RPG puzzle prototype", zh: "RPG 解谜原型" }, tool: "Processing", role: { en: "Game design, code & art", zh: "游戏设计、编程与美术" } },
     title: { en: "The Island Escape", zh: "The Island Escape 逃离小岛" },
     sub: { en: "RPG puzzle game in Processing", zh: "用 Processing 制作的 RPG 解谜游戏" },
     context: { en: "SCAD · ITGM 522", zh: "SCAD · ITGM 522" },
