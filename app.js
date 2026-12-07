@@ -120,7 +120,10 @@
         '<span class="game-select-num">' + String(i+1).padStart(2,"0") + '</span><img loading="lazy" src="' +
         IMG + esc(p.cover) + '" alt=""><span class="game-select-copy"><strong>' + esc(L(p.title)) +
         '</strong><small>' + esc(L(p.sub)) + '</small></span><span class="game-chevron" aria-hidden="true">›</span>');
-      b.addEventListener("click",function(){select(p);});
+      b.addEventListener("click",function(){
+        if (window.matchMedia("(max-width: 760px)").matches) { location.hash = "p/" + p.id; return; }
+        select(p);
+      });
       item.appendChild(b);
       var mobile = el("a",{class:"game-mobile-link",href:"#p/"+p.id},gameText("View project","查看作品")+' <span aria-hidden="true">↗</span>');
       item.appendChild(mobile);
