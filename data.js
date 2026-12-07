@@ -408,21 +408,73 @@ window.PROJECTS = [
 
   {
     id: "coffee-shop", cat: "game", year: null, team: "solo", cover: "coffee-shop-01.jpg",
-    game: { type: { en: "Environment design", zh: "场景设计" }, tool: "Unreal Engine 5", role: { en: "Environment, assets & materials", zh: "场景、资产与材质" } },
+    game: { type: { en: "Environment design", zh: "场景设计" }, tool: "Unreal Engine 5 · Maya · Substance Painter · Photoshop", role: { en: "Environment, assets & materials", zh: "场景、资产与材质" } },
     title: { en: "The Coffee Shop", zh: "The Coffee Shop 咖啡店" },
     sub: { en: "Desert diorama in Unreal Engine 5", zh: "Unreal Engine 5 沙漠场景" },
     context: { en: "SCAD · GAME 505", zh: "SCAD · GAME 505" },
     credit: { en: "Individual project. Design by Haoqing (Justin) Pan.", zh: "个人项目。设计：Haoqing (Justin) Pan。" },
     copyright: "© 2026 Haoqing (Justin) Pan",
     sections: [
-      { h: { en: "Environment assets", zh: "场景资产" },
-        p: { en: "The goal was a diorama scene in Unreal Engine 5. I built the assets in Maya from my own imagination of a classic coffee shop, then textured them in Substance Painter with a shabby, desert-industrial style, using Photoshop for some materials such as the windows and door.",
-             zh: "目标是在 Unreal Engine 5 中搭建一个微缩场景。我在 Maya 中根据自己对经典咖啡店的想象制作资产，再在 Substance Painter 中做出破旧的沙漠工业风材质，窗户和门等部分材质用 Photoshop 绘制。" },
-        imgs: ["coffee-shop-02.jpg", "coffee-shop-03.jpg", "coffee-shop-04.jpg"] },
-      { h: { en: "Final scene", zh: "最终场景" },
-        p: { en: "A Texas height map forms the background, with all assets plus a cactus placed in the scene. Time is set to sunset to show the lighting on the coffee shop.",
-             zh: "背景使用德州地形的高度图，放入所有资产，并额外制作了仙人掌。时间设定在日落，展示咖啡店的光影效果。" },
-        imgs: ["coffee-shop-01.jpg"] }
+      {
+        "h": {
+          "en": "01 / Project Overview",
+          "zh": "01 / 项目概览"
+        },
+        "p": {
+          "en": "The Coffee Shop is a 3D environment design project developed in Unreal Engine 5. The goal was to create a diorama of a classic coffee shop in a desert setting. My work covers asset modeling, material development, scene assembly and lighting.",
+          "zh": "The Coffee Shop 是一个使用 Unreal Engine 5 制作的三维场景设计项目，目标是在沙漠环境中搭建一座经典咖啡店的微缩场景。我的工作包括资产建模、材质制作、场景整合与灯光设置。"
+        }
+      },
+      {
+        "h": {
+          "en": "02 / Building Design",
+          "zh": "02 / 建筑设计"
+        },
+        "p": {
+          "en": "Assignment 2 focused on the coffee shop building. I modeled the architecture in Maya, including the roof, balcony, windows and signage. Weathered materials were developed in Substance Painter, with Photoshop used for selected materials such as the windows and door. The separate sign study shows multiple views, texture maps and wireframe details.",
+          "zh": "第二次作业主要聚焦咖啡店建筑。我在 Maya 中制作屋顶、阳台、窗户和招牌等资产，在 Substance Painter 中制作具有风化质感的材质，并使用 Photoshop 绘制窗户和门等部分材质。独立招牌展示图包含多角度视图、贴图和线框细节。"
+        },
+        "imgs": [
+          "coffee-shop-03.jpg",
+          "coffee-shop-02.jpg"
+        ]
+      },
+      {
+        "h": {
+          "en": "03 / Vegetation Assets",
+          "zh": "03 / 植被资产"
+        },
+        "p": {
+          "en": "Assignment 3 presents the tree asset from two views, showing the textured trunk, branching structure and foliage. This asset supports the natural setting of the final scene.",
+          "zh": "第三次作业通过两个角度展示树木资产，包括树干材质、树枝结构和树叶细节，为最终场景提供自然环境素材。"
+        },
+        "imgs": [
+          "coffee-shop-04.jpg"
+        ]
+      },
+      {
+        "h": {
+          "en": "04 / Environment Assembly",
+          "zh": "04 / 场景整合"
+        },
+        "p": {
+          "en": "I assembled the building, sign and vegetation in Unreal Engine 5, using a Texas height map for the surrounding terrain and adding cactus assets to establish the desert setting.",
+          "zh": "我在 Unreal Engine 5 中整合建筑、招牌与植被，使用德州地形高度图构建周围环境，并添加仙人掌资产，形成沙漠场景。"
+        }
+      },
+      {
+        "h": {
+          "en": "05 / Final Environment",
+          "zh": "05 / 最终场景"
+        },
+        "p": {
+          "en": "The final assignment combines the textured building, vegetation, terrain and sunset lighting into a complete environment. Illuminated signage and windows contrast with the surrounding desert landscape.",
+          "zh": "最终作业将建筑材质、植被、地形和日落灯光整合为完整场景。亮起的招牌和窗户与周围沙漠环境形成对比。"
+        },
+        "imgs": [
+          "coffee-shop-01.jpg"
+        ]
+      }
     ]
   },
   {
