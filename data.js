@@ -271,6 +271,142 @@ window.PROJECTS = [
 
   /* ---------------- GAME ---------------- */
   {
+    "id": "cave-adventure",
+    "cat": "game",
+    "year": null,
+    "team": "solo",
+    "cover": "cave-adventure-cover.jpg",
+    "video": "cave-adventure.mp4",
+    "title": {
+      "en": "Cave Adventure",
+      "zh": "Cave Adventure 洞穴冒险"
+    },
+    "sub": {
+      "en": "Solo-developed platforming game in Unreal Engine 5",
+      "zh": "Unreal Engine 5 独立制作闯关游戏"
+    },
+    "context": {
+      "en": "SCAD · GAME 712",
+      "zh": "SCAD · GAME 712"
+    },
+    "game": {
+      "type": {
+        "en": "Platformer / Level design",
+        "zh": "平台闯关 / 关卡设计"
+      },
+      "tool": "Unreal Engine 5 · Blueprint · Maya",
+      "role": {
+        "en": "Game design, programming, assets & UI",
+        "zh": "游戏设计、编程、资产与界面"
+      }
+    },
+    "credit": {
+      "en": "Solo project by Haoqing (Justin) Pan. Blueprint assistance: FISH and Professor Cookson. AI-assisted assets and UI; third-party audio and VFX credited below and in the video.",
+      "zh": "潘昊卿个人项目。蓝图制作获得 FISH 与 Cookson 教授帮助。AI 辅助资产与界面，第三方音效与特效来源见下文及视频。"
+    },
+    "copyright": "© Haoqing (Justin) Pan · credited assets retained by their owners",
+    "sections": [
+      {
+        "h": {
+          "en": "Game overview",
+          "zh": "游戏概览"
+        },
+        "p": {
+          "en": "Navigate a cave of platforms and mechanical hazards, collect coins, manage health, and reach the exit. The showcase demonstrates a failed attempt, a restart, and a successful clear.",
+          "zh": "玩家在洞穴平台与机械陷阱之间闯关，收集金币、管理生命值并抵达出口。演示视频包含失败、重新挑战与最终通关。"
+        }
+      },
+      {
+        "h": {
+          "en": "Gameplay & interface",
+          "zh": "玩法与界面"
+        },
+        "p": {
+          "en": "The level combines moving hazards, spikes, cannons and pendulums with health pickups, coins and a timer. The interface includes a main menu, pause menu, game-over and game-clear states.",
+          "zh": "关卡包含移动障碍、地刺、炮台、摆钟、生命恢复道具、金币和计时系统，并设计了主菜单、暂停、失败与通关界面。"
+        }
+      },
+      {
+        "h": {
+          "en": "Development & credits",
+          "zh": "制作与署名"
+        },
+        "p": {
+          "en": "Floor tiles and final door: Maya and Adobe PT. Traps, cannons, pendulums, coins and health pickups: designed by me with Meshy AI assistance. UI: created with ChatGPT assistance. Blueprint code by me, with help from FISH and Professor Cookson. Sounds: Freesound. Fab VFX: Stylish Fire VFX, Realistic Blood VFX, KCISA - Korean Traditional Pattern Effect, RadialBurst, Imortal_Loot_drop_VFX. See the original video credits for details.",
+          "zh": "地板与最终出口门：Maya 建模、Adobe PT 材质制作。陷阱、炮台、摆钟、金币与生命道具：个人设计并使用 Meshy AI 辅助制作。游戏界面：ChatGPT 辅助制作。蓝图代码由本人完成，获得 FISH 与 Cookson 教授帮助。音效来源：Freesound。Fab 特效：Stylish Fire VFX、Realistic Blood VFX、KCISA - Korean Traditional Pattern Effect、RadialBurst、Imortal_Loot_drop_VFX。详情见原视频署名。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "epic-door",
+    "cat": "game",
+    "year": null,
+    "team": "solo",
+    "cover": "epic-door-cover.jpg",
+    "video": "epic-door.mp4",
+    "title": {
+      "en": "Epic Door",
+      "zh": "Epic Door 史诗之门"
+    },
+    "sub": {
+      "en": "Mechanical castle entrance & animated drawbridge",
+      "zh": "机械城堡入口与吊桥动画"
+    },
+    "context": {
+      "en": "SCAD · GAME 710",
+      "zh": "SCAD · GAME 710"
+    },
+    "game": {
+      "type": {
+        "en": "Environment / Mechanical animation",
+        "zh": "场景 / 机械动画"
+      },
+      "role": {
+        "en": "Entrance design & cinematic showcase",
+        "zh": "入口设计与动画展示"
+      }
+    },
+    "credit": {
+      "en": "Justin Pan · Assignment 6: Set Dressing. Third-party music, environment and VFX credits below and in the video.",
+      "zh": "Justin Pan · Assignment 6: Set Dressing。第三方音乐、场景与特效来源见下文及视频。"
+    },
+    "copyright": "© Haoqing (Justin) Pan · credited assets retained by their owners",
+    "sections": [
+      {
+        "h": {
+          "en": "Overview",
+          "zh": "项目概览"
+        },
+        "p": {
+          "en": "A medieval castle entrance featuring large gears, chains, a wooden drawbridge and a gate. The sequence presents the entrance in its environment and demonstrates a character passing through it.",
+          "zh": "中世纪城堡入口结合大型齿轮、链条、木质吊桥和城门。动画展示入口与周围场景，并演示角色通过入口的过程。"
+        }
+      },
+      {
+        "h": {
+          "en": "Animation & presentation",
+          "zh": "动画与展示"
+        },
+        "p": {
+          "en": "Close-ups highlight the mechanical components and the opening sequence, followed by a third-person walkthrough across the bridge and into the castle.",
+          "zh": "通过特写展示机械部件与开启过程，随后使用第三人称角色演示通过吊桥进入城堡。"
+        }
+      },
+      {
+        "h": {
+          "en": "Asset credits",
+          "zh": "素材署名"
+        },
+        "p": {
+          "en": "Music: AIGEI (medieval music). Fab assets: Medieval Castle City, HighPoly_Tree_Model, AUTO Landscape, RotorDownwashFX. Original credits appear at the end of the video.",
+          "zh": "音乐：爱给网 AIGEI（中世纪音乐）。Fab 素材：Medieval Castle City、HighPoly_Tree_Model、AUTO Landscape、RotorDownwashFX。完整原始署名见视频结尾。"
+        }
+      }
+    ]
+  },
+
+  {
     id: "coffee-shop", cat: "game", year: null, team: "solo", cover: "coffee-shop-01.jpg",
     game: { type: { en: "Environment design", zh: "场景设计" }, tool: "Unreal Engine 5", role: { en: "Environment, assets & materials", zh: "场景、资产与材质" } },
     title: { en: "The Coffee Shop", zh: "The Coffee Shop 咖啡店" },
