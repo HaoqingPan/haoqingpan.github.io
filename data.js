@@ -306,15 +306,19 @@ window.PROJECTS = [
   },
 
   /* ---------------- ART ---------------- */
+  /* Temporarily hidden pending replacement:
   { id: "art-water-town", cat: "art", year: null, team: "solo", cover: "art-02.jpg", single: true,
     title: { en: "Water Town", zh: "水乡" }, sub: { en: "Watercolor · 22 × 10 in", zh: "水彩 · 22 × 10 英寸" },
     copyright: "© 2026 Haoqing (Justin) Pan" },
+  */
   { id: "art-aionios", cat: "art", year: null, team: "solo", cover: "art-01.jpg", single: true,
     title: { en: "Xenoblade 3 (Aionios)", zh: "异度神剑 3（Aionios）" }, sub: { en: "Watercolor · 22 × 12 in · fan art", zh: "水彩 · 22 × 12 英寸 · 同人作品" },
     copyright: "© 2026 Haoqing (Justin) Pan" },
+  /* Temporarily hidden pending replacement:
   { id: "art-factory", cat: "art", year: null, team: "solo", cover: "art-03.jpg", single: true,
     title: { en: "Factory", zh: "工厂" }, sub: { en: "Watercolor · 22 × 10 in", zh: "水彩 · 22 × 10 英寸" },
     copyright: "© 2026 Haoqing (Justin) Pan" },
+  */
   { id: "art-pirate-ship", cat: "art", year: null, team: "solo", cover: "art-07.jpg", single: true,
     title: { en: "Pirate Ship", zh: "海盗船" }, sub: { en: "Watercolor · 10 × 22 in", zh: "水彩 · 10 × 22 英寸" },
     copyright: "© 2026 Haoqing (Justin) Pan" },
