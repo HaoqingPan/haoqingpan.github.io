@@ -288,3 +288,8 @@ body[data-mode="game"] :focus-visible { outline:2px solid var(--game-cyan); outl
 @media (prefers-reduced-motion:reduce) {
   body[data-mode="game"] *,body[data-mode="game"] *::before,body[data-mode="game"] *::after { transition:none!important; animation:none!important; }
 }
+
+/* V0.3: preserve image layout and show neutral placeholders while loading. */
+.portfolio-image { background-color: rgba(128,128,128,.07); }
+.p-cover .portfolio-image, .gallery .portfolio-image { max-width:100%; height:auto; }
+.game-preview-image .portfolio-image, .game-select .portfolio-image { object-fit:contain; }
