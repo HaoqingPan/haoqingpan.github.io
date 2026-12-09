@@ -667,7 +667,7 @@ window.PROJECTS = [
         "zh": "游戏设计、编程与二维美术"
       }
     },
-    "play": "island-escape-play.html",
+    "play": "island-escape-play.html?v=0321",
     "credit": {
       "en": "Original individual course project by Haoqing (Justin) Pan. Web adaptation based on the archived Processing source. Original stock references are acknowledged below; unverified player and treasure-map stock sprites are not embedded in the playable adaptation.",
       "zh": "Haoqing (Justin) Pan 个人课程项目。网页版依据存档的 Processing 源码移植。原项目的素材参考见下方；试玩版没有嵌入授权未确认的角色及藏宝图素材。"
@@ -742,8 +742,8 @@ window.PROJECTS = [
           "zh": "06 / 实际游戏展示"
         },
         "p": {
-          "en": "Screenshots below are from the tested HTML5 Canvas adaptation, using the archived illustrated environments and source-based puzzle progression. The adaptation adds touch-friendly controls, clickable map markers, a basic player marker and a replacement clue card; it also fixes restart state. Click Play Game above to load the separate playable page.",
-          "zh": "下方截图来自已测试的 HTML5 Canvas 移植版，沿用存档中的手绘环境及源码解谜流程。网页版增加触屏操作、可点击地图标记、简化角色标记和替代线索卡，并修复重玩状态。点击上方试玩按钮即可加载独立游戏页面。"
+          "en": "Screenshots below are from an earlier tested HTML5 Canvas adaptation, using the archived illustrated environments and source-based puzzle progression. The adaptation adds touch-friendly controls, clickable map markers, a newly drawn animated stick figure and a replacement clue card; it also fixes restart state. Click Play Game above to load the separate playable page.",
+          "zh": "下方截图来自早期已测试的 HTML5 Canvas 移植版，沿用存档中的手绘环境及源码解谜流程。网页版增加触屏操作、可点击地图标记、新绘制的动态火柴人和替代线索卡，并修复重玩状态。点击上方试玩按钮即可加载独立游戏页面。"
         },
         "imgs": [
           "island-v032-volcano.webp",
@@ -766,8 +766,8 @@ window.PROJECTS = [
           "zh": "08 / 署名与移植说明"
         },
         "p": {
-          "en": "Original design, programming and illustrated scenery: Haoqing (Justin) Pan. Original report references Processing documentation, visual inspiration from Pinterest, and Adobe Stock references for the character and treasure map. The playable web adaptation excludes the unverified stock sprites and uses the source's simple marker and a newly drawn clue instead. The original Processing archive is not distributed.",
-          "zh": "原版游戏设计、编程与场景绘画：Haoqing (Justin) Pan。原课程报告引用 Processing 文档、Pinterest 视觉参考，以及 Adobe Stock 角色和藏宝图参考。网页试玩未嵌入授权未确认的库存素材，改用源码中的简化标记及新绘线索卡。原始 Processing 压缩包不公开。"
+          "en": "Original design, programming and illustrated scenery: Haoqing (Justin) Pan. Original report references Processing documentation, visual inspiration from Pinterest, and Adobe Stock references for the character and treasure map. The playable web adaptation excludes the unverified stock sprites and uses a newly drawn stick figure and clue card instead. The original Processing archive is not distributed.",
+          "zh": "原版游戏设计、编程与场景绘画：Haoqing (Justin) Pan。原课程报告引用 Processing 文档、Pinterest 视觉参考，以及 Adobe Stock 角色和藏宝图参考。网页试玩未嵌入授权未确认的库存素材，改用新绘制的火柴人及线索卡。原始 Processing 压缩包不公开。"
         }
       }
     ]
