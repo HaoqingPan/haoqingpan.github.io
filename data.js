@@ -271,6 +271,167 @@ window.PROJECTS = [
 
   /* ---------------- GAME ---------------- */
   {
+    "id": "melody-temple",
+    "cat": "game",
+    "year": null,
+    "team": "team",
+    "cover": "melody-cover-concept.webp",
+    "coverNote": {
+      "en": "Menu concept image",
+      "zh": "主菜单概念效果图"
+    },
+    "video": "melody-showcase.mp4",
+    "videoPoster": "melody-menu.webp",
+    "title": {
+      "en": "Melody Temple",
+      "zh": "键外之音 · Melody Temple"
+    },
+    "sub": {
+      "en": "Stylized action game · Environment & enemy art",
+      "zh": "风格化动作演奏游戏 · 场景与敌人美术"
+    },
+    "context": {
+      "en": "Golden Dolphin Competition",
+      "zh": "金海豚比赛"
+    },
+    "game": {
+      "type": {
+        "en": "3D action / Musical performance",
+        "zh": "3D 动作演奏游戏"
+      },
+      "tool": "Unreal Engine 5",
+      "role": {
+        "en": "3D Environment & Enemy Artist",
+        "zh": "3D 场景与敌人美术"
+      },
+      "teamSize": {
+        "en": "5 members",
+        "zh": "5 人团队"
+      },
+      "contextLabel": {
+        "en": "Competition",
+        "zh": "比赛"
+      }
+    },
+    "credit": {
+      "en": "Five-member competition team. My contribution: environment and enemy modeling and materials; environment materials implemented in UE5. Scene concepts: team-defined direction, GPT-assisted visualization. Gameplay, UI, character artwork, audio and other production are team work.",
+      "zh": "五人比赛团队作品。本人贡献：场景与敌人建模及材质制作，场景材质在 UE5 中实现。场景概念：团队确定方向，GPT 辅助可视化。游戏机制、界面、角色立绘、音频等为团队成果。"
+    },
+    "copyright": "Melody Temple · Team Project",
+    "sections": [
+      {
+        "h": {
+          "en": "01 / Project Overview",
+          "zh": "01 / 项目概览"
+        },
+        "p": {
+          "en": "Melody Temple is a stylized 3D action game created by a five-member team for the Golden Dolphin competition. Inspired by the theme “Don't Press That Key,” the game combines combat, movement and musical performance inside a mechanical pipe organ hall. Players activate the correct notes while managing noise and enemy interference.",
+          "zh": "《键外之音》是五人团队为金海豚比赛制作的风格化 3D 动作演奏游戏。围绕比赛主题“别按那个键”，玩家在机关管风琴大厅中结合战斗、走位与演奏，完成正确的乐谱并应对敌人干扰与噪音压力。"
+        }
+      },
+      {
+        "h": {
+          "en": "02 / My Role",
+          "zh": "02 / 我的职责"
+        },
+        "p": {
+          "en": "I was responsible for 3D environment modeling and materials, as well as enemy character modeling and materials. After the team established the environment direction, I translated the concept into 3D geometry and applied the environment materials directly in Unreal Engine 5. My individual contribution is the 3D art production rather than the team's entire game design or programming.",
+          "zh": "我主要负责场景的三维建模及材质制作，以及敌方角色的建模和材质制作。团队确定场景方向后，我根据概念图进行三维建模，并直接在 Unreal Engine 5 中实现场景材质。个人贡献重点为 3D 美术资产，而非整个团队的游戏设计或程序开发。"
+        },
+        "imgs": [
+          "melody-menu.webp",
+          "melody-gameplay.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "03 / Art Direction & Concept Development",
+          "zh": "03 / 美术方向与概念探索"
+        },
+        "p": {
+          "en": "The team established a stylized visual direction combining classical musical architecture, fantasy and geometric forms. GPT-assisted environment concepts and art-bible references explored an ivory, beige, gold and dark palette. The images below are concept references, not renders of the completed 3D assets.",
+          "zh": "团队确定古典音乐建筑、幻想元素与几何造型相结合的风格化美术方向。通过 GPT 辅助的场景概念图及美术设定参考探索象牙白、暖米色、金色与深色配色。以下均为前期概念参考，不是最终三维模型的渲染图。"
+        },
+        "imgs": [
+          "melody-hall-concept.webp",
+          "melody-cover-concept.webp",
+          "melody-palette-concept.webp",
+          "melody-asset-concept.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "04 / Environment Art — From Concept to Game",
+          "zh": "04 / 场景美术——从概念到实机"
+        },
+        "p": {
+          "en": "I translated the team's approved concept into a modeled game environment, applying materials in UE5. Oversized piano keys, organ-themed architecture, decorative towers and geometric forms establish a consistent visual identity. The keyboard elements also serve the team's gameplay system. The following images show the actual game environment.",
+          "zh": "我将团队确认的概念转化为三维游戏场景，并在 UE5 中完成材质应用。大型琴键、管风琴主题建筑、装饰塔楼与几何造型形成统一的视觉语言。琴键同时服务于团队的玩法系统。以下为实际游戏场景截图。"
+        },
+        "imgs": [
+          "melody-menu.webp",
+          "melody-key-layout.webp",
+          "melody-combat.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "05 / Enemy Assets",
+          "zh": "05 / 敌方角色资产"
+        },
+        "p": {
+          "en": "I produced the 3D models and materials for three enemies: the Chaser, Drum Hammer and Tuning Fork. Their pointed, hammer-shaped and fork-shaped silhouettes distinguish the three types while sharing a consistent geometric style and material palette. The team's level design associates them with pursuit, charged attacks and resonance respectively.",
+          "zh": "我负责追击怪、鼓槌怪和音叉怪三种敌人的三维建模与材质。尖锥、鼓槌及音叉轮廓使它们容易区分，同时保持统一的几何造型及材质风格。团队关卡设计中，三种敌人分别对应追击、蓄力攻击及共振机制。"
+        },
+        "layout": "three",
+        "imgs": [
+          "melody-chaser.webp",
+          "melody-drum-hammer.webp",
+          "melody-tuning-fork.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "06 / Gameplay & Level Structure",
+          "zh": "06 / 玩法与关卡结构"
+        },
+        "p": {
+          "en": "The team's gameplay concept combines movement and combat with musical performance. Players follow the score, activate piano keys and manage noise while dealing with enemies. Different keyboard layouts and interactive elements support the challenge progression.",
+          "zh": "团队将移动、战斗与音乐演奏结合。玩家按照乐谱触发琴键，在敌人干扰下控制噪音；不同琴键布局和交互道具支持关卡挑战的逐步推进。"
+        },
+        "imgs": [
+          "melody-gameplay.webp",
+          "melody-combat.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "07 / Final Game Showcase",
+          "zh": "07 / 最终游戏展示"
+        },
+        "p": {
+          "en": "The following screenshots show the team's game interfaces, including level selection, tutorial dialogue and retry screens. These are presented as collaborative game results, not as individual UI artwork. The full gameplay video is available above.",
+          "zh": "以下展示团队游戏界面，包括关卡选择、教学对话与失败重试。这些属于团队游戏成果，并非本人独立制作的 UI 美术。完整演示视频可在页面上方播放。"
+        },
+        "imgs": [
+          "melody-level-select.webp",
+          "melody-tutorial.webp",
+          "melody-retry.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "08 / Credits",
+          "zh": "08 / 项目署名"
+        },
+        "p": {
+          "en": "Golden Dolphin competition · Five-member team. Haoqing (Justin) Pan: environment modeling and materials, enemy modeling and materials. Environment visual direction: team; concept visualization: GPT-assisted. Other game production and final game presentation: collaborative team work.",
+          "zh": "金海豚比赛 · 五人团队。潘昊卿（Haoqing / Justin Pan）：场景建模与材质、敌人建模与材质。场景视觉方向由团队确定，GPT 辅助概念可视化。其他游戏制作与最终展示均为团队协作成果。"
+        }
+      }
+    ]
+  },
+  {
     "id": "cave-adventure",
     "cat": "game",
     "year": null,
