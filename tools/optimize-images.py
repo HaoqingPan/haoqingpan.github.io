@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 root = Path(__file__).resolve().parents[1]
 data = (root / 'data.js').read_text(encoding='utf-8')
 # Include referenced covers, gallery images and existing video posters.
-refs = set(re.findall(r'["']([^"'\n]+\.(?:jpg|jpeg|png|webp|mp4))["']', data, re.I))
+refs = set(re.findall(r'"([^"\n]+\.(?:jpg|jpeg|png|webp|mp4))"', data, re.I))
 refs = {re.sub(r'\.mp4$', '.jpg', p, flags=re.I) for p in refs}
 out = root / 'optimized'
 out.mkdir(exist_ok=True)
