@@ -1070,7 +1070,7 @@ window.PROJECTS = [
         "zh": "游戏设计、编程与二维美术"
       }
     },
-    "play": "island-escape-play.html?v=0328",
+    "play": "island-escape-play.html?v=0329",
     "credit": {
       "en": "Original individual course project by Haoqing (Justin) Pan. Web adaptation based on the archived Processing source, with ChatGPT-assisted porting, debugging and gameplay usability improvements. Original stock references are acknowledged below; unverified player and treasure-map stock sprites are not embedded in the playable adaptation.",
       "zh": "Haoqing (Justin) Pan 个人课程项目。网页版依据存档的 Processing 源码移植，由 ChatGPT 辅助完成网页移植、问题修复与游戏操作体验优化。原项目的素材参考见下方；试玩版没有嵌入授权未确认的角色及藏宝图素材。"
@@ -1466,7 +1466,7 @@ window.PROJECTS = [
       '<div class="chips">' + chips(p) + "</div></div>" +
       (p.cat === "game" ? '<div class="game-detail-meta">' + gameMeta(p) + '</div>' : '') +
       '<div class="credit"><b>' + t("credit") + "</b><span>" + esc(L(p.credit)) + "<br>" + esc(p.copyright) + "</span></div>" +
-      (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。") + '</p></div><a class="game-cta" href="' + esc(p.play) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '') +
+      (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。") + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '') +
       '<div class="p-cover">' + (p.cat === "game" && p.video ?
         '<section class="game-showcase"><h2>' + gameText("Video showcase","视频展示") +
         '</h2><figure class="fig vid"><video controls playsinline preload="none" poster="' + IMG +
