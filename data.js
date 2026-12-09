@@ -639,18 +639,137 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "island-escape", cat: "game", year: null, team: "solo", cover: "island-escape-01.jpg",
-    game: { type: { en: "RPG puzzle prototype", zh: "RPG 解谜原型" }, tool: "Processing", role: { en: "Game design, code & art", zh: "游戏设计、编程与美术" } },
-    title: { en: "The Island Escape", zh: "The Island Escape 逃离小岛" },
-    sub: { en: "RPG puzzle game in Processing", zh: "用 Processing 制作的 RPG 解谜游戏" },
-    context: { en: "SCAD · ITGM 522", zh: "SCAD · ITGM 522" },
-    credit: { en: "Individual project. Design and code by Haoqing (Justin) Pan.", zh: "个人项目。设计与编程：Haoqing (Justin) Pan。" },
-    copyright: "© 2026 Haoqing (Justin) Pan",
-    sections: [
-      { h: { en: "Game", zh: "游戏" },
-        p: { en: "An RPG puzzle game where the player collects items in the right order to escape the island. Press 1–5 to travel between the beach, plain, house, volcano and lake scenes, click to move, press E to interact and M to open the treasure map. I wrote the code in Processing and drew the art in Photoshop.",
-             zh: "一款 RPG 解谜游戏，玩家需要按正确顺序收集道具才能逃离小岛。按 1–5 键在海滩、平原、房屋、火山和湖泊场景间切换，鼠标点击移动角色，按 E 互动，按 M 打开藏宝图。代码用 Processing 编写，美术用 Photoshop 绘制。" },
-        imgs: ["island-escape-01.jpg", "island-escape-02.jpg", "island-escape-03.jpg", "island-escape-04.jpg"] }
+    "id": "island-escape",
+    "cat": "game",
+    "year": null,
+    "team": "solo",
+    "cover": "island-v032-map.webp",
+    "title": {
+      "en": "The Island Escape",
+      "zh": "The Island Escape 逃离小岛"
+    },
+    "sub": {
+      "en": "2D RPG puzzle adventure · First game project",
+      "zh": "2D RPG 解谜冒险 · 首个游戏项目"
+    },
+    "context": {
+      "en": "SCAD · ITGM 522",
+      "zh": "SCAD · ITGM 522"
+    },
+    "game": {
+      "type": {
+        "en": "2D RPG / Puzzle adventure",
+        "zh": "2D RPG / 解谜冒险"
+      },
+      "tool": "Processing (Java Mode) · Photoshop",
+      "role": {
+        "en": "Game design, programming & 2D art",
+        "zh": "游戏设计、编程与二维美术"
+      }
+    },
+    "play": "island-escape-play.html",
+    "credit": {
+      "en": "Original individual course project by Haoqing (Justin) Pan. Web adaptation based on the archived Processing source. Original stock references are acknowledged below; unverified player and treasure-map stock sprites are not embedded in the playable adaptation.",
+      "zh": "Haoqing (Justin) Pan 个人课程项目。网页版依据存档的 Processing 源码移植。原项目的素材参考见下方；试玩版没有嵌入授权未确认的角色及藏宝图素材。"
+    },
+    "copyright": "Haoqing (Justin) Pan · The Island Escape",
+    "sections": [
+      {
+        "h": {
+          "en": "01 / Project Overview",
+          "zh": "01 / 项目概览"
+        },
+        "p": {
+          "en": "My first RPG puzzle game was inspired by island survival and escape rooms. The player explores an illustrated island, collects and uses items across different areas, and eventually finds a way to escape. This project explores interactive scenes and the relationship between objects, clues and progression.",
+          "zh": "我的首个 RPG 解谜游戏灵感来自岛屿生存与密室逃脱。玩家探索手绘岛屿，在不同区域收集并使用道具，最终寻找逃离小岛的方法。项目重点探索交互场景以及物件、线索和流程之间的关系。"
+        }
+      },
+      {
+        "h": {
+          "en": "02 / Concept Development",
+          "zh": "02 / 概念探索"
+        },
+        "p": {
+          "en": "My early sketches planned a world map, separate environments and a sequence of item-based challenges. The original concept used clickable map regions, but I changed navigation to number keys during development to simplify the implementation.",
+          "zh": "早期草图规划了世界地图、独立场景和一系列道具解谜。原计划点击地图区域进行切换，开发时调整为数字键导航，以简化实现。"
+        },
+        "imgs": [
+          "island-v032-sketches.webp",
+          "island-v032-map-sketch.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "03 / World & 2D Art",
+          "zh": "03 / 世界地图与二维美术"
+        },
+        "p": {
+          "en": "I created a cartoon island with five main areas: the lake, plain, house, beach and volcano, plus two interiors. The visual direction uses simple shapes and bright landscape colors. The map and environments were illustrated in Photoshop and imported into Processing.",
+          "zh": "我绘制了包含湖泊、平原、房屋、海滩和火山五个主要区域及两个室内场景的卡通岛屿。视觉风格采用简单造型与鲜明的风景配色，在 Photoshop 中绘制并导入 Processing。"
+        },
+        "imgs": [
+          "island-v032-palette.webp",
+          "island-v032-map.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "04 / Puzzle & Inventory Design",
+          "zh": "04 / 解谜与背包系统"
+        },
+        "p": {
+          "en": "The player uses the inventory to connect puzzles across different scenes. Items can be collected, selected and used on interactive objects; the appropriate item unlocks the next stage. The original design links the beach, house, plain, volcano and lake into one escape sequence. The walkthrough is intentionally summarized here so visitors can discover the solution themselves.",
+          "zh": "玩家通过背包将不同场景的谜题串联。道具可收集、选择并作用于交互物件，正确道具解锁下一阶段。原设计将海滩、房屋、平原、火山与湖泊连成完整逃脱流程。此处仅简述玩法，便于访客自行探索答案。"
+        },
+        "imgs": [
+          "island-v032-beach.webp",
+          "island-v032-clue.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "05 / Programming & Systems",
+          "zh": "05 / 编程与系统"
+        },
+        "p": {
+          "en": "Built in Processing (Java Mode), the project separates player movement, interactive objects, inventory, scenes, loading, UI and boat behavior into classes. The main sketch manages object states, input, scene transitions and the win condition. This modular structure made the code easier to debug as the number of interactions increased.",
+          "zh": "项目使用 Processing（Java 模式）开发，将角色移动、交互物件、背包、场景、加载界面、UI 和船只行为拆分为不同的类。主程序负责物件状态、输入、场景切换及胜利判定。模块化结构使交互数量增加时更容易调试。"
+        }
+      },
+      {
+        "h": {
+          "en": "06 / Gameplay Showcase",
+          "zh": "06 / 实际游戏展示"
+        },
+        "p": {
+          "en": "Screenshots below are from the tested HTML5 Canvas adaptation, using the archived illustrated environments and source-based puzzle progression. The adaptation adds touch-friendly controls, clickable map markers, a basic player marker and a replacement clue card; it also fixes restart state. Click Play Game above to load the separate playable page.",
+          "zh": "下方截图来自已测试的 HTML5 Canvas 移植版，沿用存档中的手绘环境及源码解谜流程。网页版增加触屏操作、可点击地图标记、简化角色标记和替代线索卡，并修复重玩状态。点击上方试玩按钮即可加载独立游戏页面。"
+        },
+        "imgs": [
+          "island-v032-volcano.webp",
+          "island-v032-win.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "07 / Challenges & Reflection",
+          "zh": "07 / 开发挑战与反思"
+        },
+        "p": {
+          "en": "My biggest challenge was managing increasingly complex code and scene interactions. Separating the systems into classes and simplifying map navigation improved maintainability. I learned object-oriented programming, collision detection, ArrayLists and scene management. Future improvements include more consistent item sizes, a wider variety of puzzles and better production planning.",
+          "zh": "开发中的主要挑战是越来越复杂的代码和场景交互。通过拆分类及简化地图导航，我改善了代码的可维护性，并学习了面向对象编程、碰撞检测、ArrayList 与场景管理。未来可改善道具尺寸一致性、增加谜题类型并优化开发计划。"
+        }
+      },
+      {
+        "h": {
+          "en": "08 / Credits & Adaptation",
+          "zh": "08 / 署名与移植说明"
+        },
+        "p": {
+          "en": "Original design, programming and illustrated scenery: Haoqing (Justin) Pan. Original report references Processing documentation, visual inspiration from Pinterest, and Adobe Stock references for the character and treasure map. The playable web adaptation excludes the unverified stock sprites and uses the source's simple marker and a newly drawn clue instead. The original Processing archive is not distributed.",
+          "zh": "原版游戏设计、编程与场景绘画：Haoqing (Justin) Pan。原课程报告引用 Processing 文档、Pinterest 视觉参考，以及 Adobe Stock 角色和藏宝图参考。网页试玩未嵌入授权未确认的库存素材，改用源码中的简化标记及新绘线索卡。原始 Processing 压缩包不公开。"
+        }
+      }
     ]
   },
 

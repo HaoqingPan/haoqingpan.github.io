@@ -299,3 +299,10 @@ body[data-mode="game"] .game-select-copy .game-cover-note { color:var(--game-cya
 body[data-mode="game"] .gallery.melody-three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; columns:auto; align-items:start; }
 body[data-mode="game"] .gallery.melody-three .fig { margin:0; }
 @media (max-width:600px) { body[data-mode="game"] .gallery.melody-three { grid-template-columns:1fr; } }
+
+/* V0.3.2 playable project link: the game is never embedded or preloaded on portfolio pages. */
+body[data-mode="game"] .game-play-panel { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:20px 0; padding:20px; border:1px solid var(--line); background:var(--card); border-left:3px solid var(--accent); }
+body[data-mode="game"] .game-play-panel h2 { font-size:clamp(20px,3vw,26px); margin:0 0 6px; }
+body[data-mode="game"] .game-play-panel p { color:var(--ink-2); }
+body[data-mode="game"] .game-play-panel .game-cta { flex-shrink:0; }
+@media(max-width:600px){body[data-mode="game"] .game-play-panel { flex-direction:column; align-items:stretch; } }
