@@ -667,7 +667,7 @@ window.PROJECTS = [
         "zh": "游戏设计、编程与二维美术"
       }
     },
-    "play": "island-escape-play.html?v=0325",
+    "play": "island-escape-play.html?v=0326",
     "credit": {
       "en": "Original individual course project by Haoqing (Justin) Pan. Web adaptation based on the archived Processing source, with ChatGPT-assisted porting, debugging and gameplay usability improvements. Original stock references are acknowledged below; unverified player and treasure-map stock sprites are not embedded in the playable adaptation.",
       "zh": "Haoqing (Justin) Pan 个人课程项目。网页版依据存档的 Processing 源码移植，由 ChatGPT 辅助完成网页移植、问题修复与游戏操作体验优化。原项目的素材参考见下方；试玩版没有嵌入授权未确认的角色及藏宝图素材。"
