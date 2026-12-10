@@ -1,0 +1,22 @@
+name: Generate Reclaim the Colors cover
+on:
+  push:
+    branches: [reclaim-menu-cover-build]
+    paths: ['.github/workflows/reclaim-menu-cover.yml']
+permissions:
+  contents: write
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original gameplay menu frame
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -ss 0.5 -i assets/img/reclaim-gameplay.mp4 -frames:v 1 -vf 'scale=960:-2' -c:v libwebp -quality 82 assets/img/reclaim-menu.webp
+          test -s assets/img/reclaim-menu.webp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/img/reclaim-menu.webp
+          git commit -m "Extract menu cover from original gameplay recording"
+          git push origin HEAD:reclaim-menu-cover-build
