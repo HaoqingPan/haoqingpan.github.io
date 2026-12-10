@@ -492,11 +492,26 @@ window.PROJECTS = [
           "zh": "新增规则 · 波次间商店强化"
         },
         "p": {
-          "en": "Our addition was a roguelite-inspired upgrade shop. After each cleared wave, players can spend earned currency on weapons or upgrades such as increased movement speed. Later waves bring more enemies and new enemy types. Each run continues through increasingly difficult waves until the player runs out of lives.",
-          "zh": "我们加入了受 Roguelite 启发的商店强化规则。每清完一波，玩家可以用获得的货币购买武器，或选择移动速度等能力强化。后续波次会增加敌人数量，并逐步引入更多敌人种类。玩家可以持续挑战难度递增的波次，直至生命耗尽。"
+          "en": "Our addition was a roguelite-inspired upgrade shop. After each cleared wave, players can spend earned currency on weapons or upgrades such as increased movement speed. Later waves bring more enemies and new enemy types. Each run continues through increasingly difficult waves until the player runs out of lives. The screenshots pair the shop entry for the sniper with a close-up of the same game prop in Unreal Engine.",
+          "zh": "我们加入了受 Roguelite 启发的商店强化规则。每清完一波，玩家可以用获得的货币购买武器，或选择移动速度等能力强化。后续波次会增加敌人数量，并逐步引入更多敌人种类。玩家可以持续挑战难度递增的波次，直至生命耗尽。 下图把商店里的狙击道具条目和同一件道具在 Unreal Engine 中的近景并排展示。"
         },
         "imgs": [
-          "assets/img/toy-riot-shop.webp"
+          "assets/img/toy-riot-shop.webp",
+          "assets/img/toy-riot-sniper-prop.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "Titan and Tank concept sketches",
+          "zh": "Titan 与坦克机器人手绘设定"
+        },
+        "p": {
+          "en": "The early drawings establish the two robots’ silhouettes. Titan has broad shoulders and spiked hands, while the Tank Robot has a screen face and a tracked base. Both designs can be compared with the 3D models below.",
+          "zh": "早期手绘确定了两种机器人的轮廓。Titan 有宽厚的肩部和带刺的双手，坦克机器人则用屏幕脸和履带底盘区分。下方的三维模型保留了这些特征。"
+        },
+        "imgs": [
+          "assets/img/toy-riot-titan-sketch.webp",
+          "assets/img/toy-riot-tank-sketch.webp"
         ]
       },
       {
@@ -511,6 +526,50 @@ window.PROJECTS = [
         "imgs": [
           "assets/img/toy-riot-character-models.webp"
         ]
+      },
+      {
+        "h": {
+          "en": "Wireframe and Unreal Engine preview",
+          "zh": "线框与引擎材质预览"
+        },
+        "p": {
+          "en": "The modeling viewport shows the mesh structure and proportions of the character and vehicle lineup. The Unreal Engine test scene shows a selection of those assets with materials and lighting.",
+          "zh": "建模视窗展示了角色与车辆阵列的网格结构和比例。Unreal Engine 测试场景展示了部分资产加上材质和灯光后的效果。"
+        },
+        "imgs": [
+          "assets/img/toy-riot-character-wireframe.webp",
+          "assets/img/toy-riot-character-engine.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "Enemy concept studies",
+          "zh": "敌人概念草图"
+        },
+        "p": {
+          "en": "The original sketch sheets include Shooter and Mother of Shooter together, plus a separate Mother of Tank study.",
+          "zh": "原始设定稿包括 Shooter 与 Mother of Shooter 的同页草图，以及一张单独的 Mother of Tank 草图。"
+        },
+        "imgs": [
+          "assets/img/toy-riot-shooter-concepts.webp",
+          "assets/img/toy-riot-tank-mother-concept.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "Game weapon prop variants",
+          "zh": "游戏武器道具变体"
+        },
+        "p": {
+          "en": "Three Unreal Engine previews show how the toy-weapon assets vary in silhouette while keeping a consistent visual style.",
+          "zh": "三张 Unreal Engine 预览并排展示玩具武器道具的不同轮廓，以及它们统一的视觉风格。"
+        },
+        "imgs": [
+          "assets/img/toy-riot-weapon-prop-01.webp",
+          "assets/img/toy-riot-weapon-prop-02.webp",
+          "assets/img/toy-riot-weapon-prop-03.webp"
+        ],
+        "layout": "three"
       },
       {
         "h": {
