@@ -1085,12 +1085,12 @@ window.PROJECTS = [
     "sections": [
       {
         "h": {
-          "en": "Concept & story",
-          "zh": "概念与故事"
+          "en": "01 / Project Overview",
+          "zh": "01 / 项目概览"
         },
         "p": {
-          "en": "Grey rain washes the color from a city. Restoring it reveals the children’s memories: they bring a painted cat to life in the city and find it again inside a windmill in their village.",
-          "zh": "灰雨洗掉了城市的色彩。恢复色彩的过程揭开孩子们的记忆：他们在城市里给画中的猫点睛，让它活过来，随后又在村庄的风车里找到它。"
+          "en": "Reclaim the Colors is a short-form browser puzzle adventure about recovering the colors and memories of a place. Grey rain has washed the city out. Children and a painted cat connect two playable environments: the City and the Village at night. The final build takes about ten minutes across both levels, with minimal text and two possible endings per level. My design question was how a simple restoration gesture could become a meaningful choice rather than a purely decorative activity.",
+          "zh": "《夺回色彩》是一款围绕恢复场景色彩与记忆的短篇网页解谜游戏。灰雨洗去城市的色彩，孩子们与一只画中的猫串联起城市和夜晚村庄两个关卡。最终版本双关卡总时长约十分钟，每关有两种结局，尽量减少文字。我的设计问题是：如何让简单的恢复色彩动作成为有意义的选择，而非单纯的装饰性互动？"
         },
         "imgs": [
           "assets/img/reclaim-overview.webp"
@@ -1098,22 +1098,42 @@ window.PROJECTS = [
       },
       {
         "h": {
-          "en": "Mechanics & level design",
-          "zh": "机制与关卡设计"
+          "en": "02 / Initial Concept & Instructor Feedback",
+          "zh": "02 / 初始概念与教授反馈"
         },
         "p": {
-          "en": "Drag a limited eraser through the city or use a lantern in the night village. Each level has six mechanisms that restore large areas, such as the fire hydrant or the moon. Restoring the same area again fades it toward white or turns night into day. Too much restoration triggers a hidden ending.",
-          "zh": "在城市里拖动橡皮擦，在夜晚村庄里用提灯照亮场景。两种工具都有用量限制。每关各有六个机关，例如消火栓和月亮，可一次恢复大片区域。重复恢复会让色彩褪白或使夜晚变成白天，过量恢复会触发隐藏结局。"
+          "en": "Before October 25, I drew a 12-panel storyboard covering the menu, level selection, a grey city, free erasing, a cat poster that opens a memory, further memories on a bridge, and a three-star completion screen. My instructor found the concept promising but said it lacked gameplay. I recognized that unrestricted erasing gave players no resistance, meaningful choices or different outcomes; the experience resembled an interactive picture book. The text prompt and star rating also worked against my goal of an experience driven by discovery with minimal text.",
+          "zh": "10月25日前，我绘制了12格故事板，包括主菜单、关卡选择、灰色城市、自由擦除、触发记忆的猫咪海报、桥上的记忆片段以及三星结算界面。教授认为概念有潜力，但缺少实际玩法。我意识到无限制的擦除没有阻力、选择或不同结果，整体更像交互式绘本。文字提示和星级评分也与我希望通过探索驱动、尽量减少文字的体验不符。"
         }
       },
       {
         "h": {
-          "en": "Development",
-          "zh": "开发过程"
+          "en": "03 / Mechanic Redesign: From Coloring to Decision-Making",
+          "zh": "03 / 机制重设计：从填色到取舍"
         },
         "p": {
-          "en": "The October 25 storyboard began with text prompts and a star score. The two-level November build used a wordless tutorial, a finite tool budget, visual hints and memory scenes. I directed Claude’s implementation and tested the builds on laptop and phone.",
-          "zh": "10 月 25 日的故事板采用文字提示和星级评分。11 月完成的双关卡版本改用无字教程、有限工具用量、视觉提示和记忆片段。我指导 Claude 实现，并在笔记本电脑和手机上测试各版。"
+          "en": "On October 25–26, I redesigned the interaction around a limited tool, scene mechanisms and the risk of over-restoration. My first mechanism was the cat poster: uncovering its memory releases a cat that spreads color. Claude suggested other street objects; I selected the hydrant, water tower, flag, pigeons and train, and decided how they restore the scene. Hidden objects have sound clues that become louder as the tool approaches. Repeated restoration fades an object and eventually turns it white or into daylight. I removed the star rating and text prompt and introduced a hidden ending. Players must observe, uncover and activate mechanisms before spending the rest of their tool, then decide when to stop.",
+          "zh": "10月25–26日，我围绕有限工具、场景机关和过度恢复风险重新设计玩法。第一个机关是我提出的猫咪海报：触发记忆后，猫会跑出来传播色彩。Claude 提供其他街道物件的建议，我选择消火栓、水塔、旗帜、鸽子和列车，并决定各自的作用。隐藏机关的声音会随工具接近而增强。重复恢复会使物件褪色，最终变白或进入白昼。我移除星级评分和文字提示，加入隐藏结局。玩家需要先观察、发现并触发机关，再合理消耗剩余工具，决定何时停手。"
+        }
+      },
+      {
+        "h": {
+          "en": "04 / Design Differentiation",
+          "zh": "04 / 游戏差异化"
+        },
+        "p": {
+          "en": "The development log compares the game with de Blob, GRIS, Ōkami and conventional coloring apps. Unlike de Blob and coloring apps, more restoration is not always better. Unlike GRIS, the player directly restores color rather than acquiring it through story progression. Compared with Ōkami, the order of mechanisms matters more than the drawn gesture. These are comparison titles, not directly used reference assets. I replaced scores with intrinsic rewards: memories, chain reactions, layered music and interactive menu discoveries.",
+          "zh": "开发日志将本作与《de Blob》《GRIS》《大神》及传统填色应用进行比较。不同于《de Blob》和填色应用，恢复得越多并不一定越好；不同于《GRIS》，色彩由玩家直接恢复，而非随叙事推进获得；相较《大神》，本作更强调机关顺序而不是笔刷手势。这些是差异化比较对象，并非直接使用的参考素材。游戏以记忆、机关连锁反应、逐层丰富的音乐及可互动的菜单奖励取代评分。"
+        }
+      },
+      {
+        "h": {
+          "en": "05 / Level 1 Prototype & Resource Balancing",
+          "zh": "05 / 第一关原型与资源平衡"
+        },
+        "p": {
+          "en": "October 26–28 (v1–v7): the first playable HTML5 Canvas build featured an elevated-train street, six mechanisms, two eraser refills, the cat memory and a bridge memory. Claude implemented an eraser-budget calculation based on the area that must be erased manually, the cost of uncovering objects and a margin, multiplied by 1.5. A simulation indicated roughly one-quarter of the eraser remained when mechanisms were used first. Early tests exposed excess manual erasing and unintended whitening between mechanisms. I enlarged mechanism coverage and restricted whitening to player-erased areas. The October 28 POC feedback identified excessive length, insufficient differentiation and insufficient playtest evidence.",
+          "zh": "10月26–28日（v1–v7）：首个可玩 HTML5 Canvas 原型包含高架列车街道、六个机关、两个橡皮擦补充点、猫咪记忆及桥上记忆。Claude 实现了基于手动擦除面积、发现机关的消耗与余量的预算公式，再乘以1.5。模拟显示优先使用机关时约可剩余四分之一橡皮擦。早期测试发现手动擦除面积过大，以及机关之间意外互相褪白。我扩大机关覆盖范围，并限制只有玩家擦除的区域才会褪白。10月28日概念原型提交后的反馈指出游戏偏长、差异化不足及测试证据不充分。"
         },
         "imgs": [
           "assets/img/reclaim-development.webp"
@@ -1121,12 +1141,32 @@ window.PROJECTS = [
       },
       {
         "h": {
-          "en": "Playtesting & iteration",
-          "zh": "玩家测试与迭代"
+          "en": "06 / Iteration After the POC",
+          "zh": "06 / 概念原型后的迭代"
         },
         "p": {
-          "en": "Ten classmates and friends tested the early city build and later both levels. Four did not click revealed mechanisms, three missed a village window, and two were unsure that over-erasing caused whitening. I added a periodic window glow and made the tutorial appear on every start. The tap cue and whitening rule remained unclear for some players.",
-          "zh": "10 名同学和朋友先测试城市早期版本，随后测试两关。4 人没有点击已经显露的机关，3 人错过村庄的一扇窗，2 人不确定过度擦除会导致褪白。我加入了窗户的周期性微光，并让教程在每次开始时出现。仍有玩家没有理解点击提示和褪白规则。"
+          "en": "November 2–3 (v8–v10): I made the tutorial play every time Level 1 starts because players had skipped it and become confused. I tested screen shake, a red border and a ghost-hand reset prompt but rejected them as too intrusive. Instead, the screen dims one second after the eraser runs out and the reset button glows. On phones, resetting changed from a long press to two taps. I streamlined the white ending so it fades automatically, and added two collectible ending indicators to each level card.",
+          "zh": "11月2–3日（v8–v10）：由于玩家跳过教程后不知如何操作，我让第一关每次开始都播放教程。我测试了屏幕震动、红色边框和幽灵手势重置提示，但认为它们过于强制，因此选择资源用尽一秒后画面变暗、重玩按钮亮起的方案。手机重玩由长按改为点击两次。我简化白色结局的自动淡出流程，并在每张关卡卡片下加入两种结局的收集标记。"
+        }
+      },
+      {
+        "h": {
+          "en": "07 / Level 2: Extending the Mechanic and Narrative",
+          "zh": "07 / 第二关：机制与叙事扩展"
+        },
+        "p": {
+          "en": "November 7–9 (v11–v13): I moved the story to a village at night, replacing the eraser with a lantern and grey-to-color restoration with a warm night scene. Six mechanisms include the moon, two windows, chimney, fireflies and windmill memory; a street lamp and market stall replenish the lantern. Three doors reveal parents waving to their children. The final narrative connects the two levels: children paint eyes onto an unfinished cat picture, then find the living cat in the windmill and take it home. Over-restoration changes night into day; the hidden ending shows a sunrise and a yellow sketch burning away like paper.",
+          "zh": "11月7–9日（v11–v13）：我将故事延伸到夜晚村庄，用提灯替代橡皮擦，以温暖的夜景替代灰色恢复。六个机关包括月亮、两扇窗、烟囱、萤火虫及风车记忆；路灯和集市摊位补充提灯资源。三个可敲响的门让父母出来向孩子挥手。最终叙事将两关串联：孩子给未完成的猫咪画像画上眼睛，让猫获得生命，之后在风车里找到它并带回家。过度照亮将夜晚变为白昼；隐藏结局呈现日出及像纸张一样燃烧消失的黄色草图。"
+        }
+      },
+      {
+        "h": {
+          "en": "08 / Playtesting & Design Decisions",
+          "zh": "08 / 玩家测试与设计决策"
+        },
+        "p": {
+          "en": "Ten classmates and friends tested the early city build and later both levels, followed by an instructor playtest. I increased starting resources by about 10% after requests for more room for error, with further Level 2 adjustments. When players could not find the next area after using all mechanisms, I chose one ring after 3.5 seconds of inactivity rather than multiple immediate hints. Three players missed a village window; a faint glow every 25 seconds, one at a time, was less intrusive than constant glow. I also rejected a cooler night palette after it made the scene look patchy. Four players did not click revealed mechanisms and two were unsure about whitening; those issues remained incompletely resolved.",
+          "zh": "10位同学和朋友测试了早期城市版本及后续双关卡版本，之后教授也进行了试玩。根据玩家希望增加容错空间的反馈，我将初始工具资源提高约10%，并进一步调整第二关。玩家使用全部机关后不知道下一步擦哪里，我选择闲置3.5秒后只显示一个圆环，而非立即显示多处提示。3名玩家错过村庄窗户，我选择每25秒逐一出现微光，而非持续发光。我也否决了导致夜景配色斑驳的冷色方案。4名玩家没有点击已显露机关，2名玩家不清楚褪白规则；这些问题尚未完全解决。"
         },
         "imgs": [
           "assets/img/reclaim-playtesting.webp"
@@ -1134,8 +1174,18 @@ window.PROJECTS = [
       },
       {
         "h": {
-          "en": "Rewards & reinforcement",
-          "zh": "奖励与强化"
+          "en": "09 / Final Iteration: Teaching Without Text",
+          "zh": "09 / 最终迭代：无文字教学"
+        },
+        "p": {
+          "en": "November 10–11 (v14–v27): instructor feedback highlighted unclear clicking, unnoticed over-restoration and weak narrative continuity. I added a short wordless sequence showing a house go from grey to color, faded color and white; a dashed ring and ghost eraser guide the first hydrant, followed by a gold ring and tapping hand. Motion, smoke, wind, meows and faint glows signal hidden mechanisms; a six-mechanism counter makes progress visible. I refined the cat story, rebuilt the menu from my layout sketch and added interactive cat and windmill rewards. The final course build was completed November 11.",
+          "zh": "11月10–11日（v14–v27）：教授试玩指出点击规则不明确、过度恢复难以察觉，以及叙事连贯性不足。我加入无文字短动画，演示房屋由灰色变彩色、褪色再到白色；虚线圆环和虚影橡皮擦引导首个消火栓，随后以金色圆环和点击手势提示交互。通过运动、烟雾、风、猫叫及微光提示机关，六机关计数器让进度可见。我完善猫咪故事，依据自己的布局草图重制菜单，并加入可互动的猫与风车奖励。最终课程版本于11月11日完成。"
+        }
+      },
+      {
+        "h": {
+          "en": "10 / Ludological Analysis: Rewards & Reinforcement",
+          "zh": "10 / 游戏理论分析：奖励与强化"
         },
         "p": {
           "en": "Mechanisms immediately restore large areas and add a layer of music, encouraging players to search. Ending cards also reward over-restoration, while stopping early has no payoff. A bonus memory for conserving the tool would make restraint visible and worthwhile.",
@@ -1144,8 +1194,8 @@ window.PROJECTS = [
       },
       {
         "h": {
-          "en": "Mechanics, Dynamics & Aesthetics",
-          "zh": "MDA：机制、动态与体验"
+          "en": "11 / Ludological Analysis: MDA",
+          "zh": "11 / 游戏理论分析：MDA"
         },
         "p": {
           "en": "The search for mechanisms supported discovery, and the cat’s memory scenes supported narrative. Delayed whitening feedback weakened the intended tension, and two testers found Level 2 too easy. The analysis proposed clearer feedback and a smoother difficulty curve.",
@@ -1154,12 +1204,32 @@ window.PROJECTS = [
       },
       {
         "h": {
-          "en": "Semiotics & reflection",
-          "zh": "符号学与反思"
+          "en": "12 / Ludological Analysis: Semiotics",
+          "zh": "12 / 游戏理论分析：符号学"
         },
         "p": {
           "en": "Players understood that grey signaled lost memories and that smoke, motion and glow drew attention to mechanisms. The ring and tapping hand were less reliable, and the daytime ending could read as success. I would make newly revealed mechanisms pulse until tapped and pair over-restoration with immediate visual and audio feedback.",
           "zh": "玩家能读懂灰色代表失去的记忆，烟雾、动作和微光也能引导他们寻找机关。圆环与点击手势的提示效果较弱，白昼结局还可能被理解为成功。下一步可以让显露的机关持续闪动直到被点击，并为过度恢复添加即时的视听反馈。"
+        }
+      },
+      {
+        "h": {
+          "en": "13 / Reflection & Next Steps",
+          "zh": "13 / 设计反思与未来改进"
+        },
+        "p": {
+          "en": "The final prototype supported discovery and narrative, but the central goal of restraint was not fully achieved. Over-restoration still earned a collectible ending, while stopping in time offered no explicit reward. Level 2 was preferred by most testers but some found it too easy. My analysis proposes rewarding conserved resources with a bonus memory, making harmful restoration immediately visible and audible, clarifying when players can stop, and improving the difficulty curve. These are proposed improvements, not features claimed to be in the current playable build.",
+          "zh": "最终原型实现了探索与叙事体验，但克制这一核心目标尚未充分实现。过度恢复仍会获得可收集结局，而及时停手没有明确奖励。多数测试者更喜欢第二关，但部分人认为难度过低。我在分析中提出用额外记忆奖励节省资源、为有害恢复提供即时视听反馈、明确可以停止的时机，并改善难度曲线。这些是未来改进建议，并非当前试玩版本已经实现的功能。"
+        }
+      },
+      {
+        "h": {
+          "en": "14 / AI-Assisted Development & Credits",
+          "zh": "14 / AI 辅助开发与署名"
+        },
+        "p": {
+          "en": "My responsibilities were the original premise, characters, story, hand-drawn storyboard and layouts, selection of mechanics, playtesting and approval or rejection of every revision. Claude Opus 5.5 wrote all game code, generated the code-drawn artwork, animation and synthesized audio, helped brainstorm some mechanisms and hints, ran automated browser tests, packaged the web build and assisted with course documentation. I directed implementation, played each build on laptop and phone, and chose changes based on observation. ChatGPT assisted the final analysis presentation outline and the portfolio presentation. The game uses Caveat and Caveat Brush under SIL Open Font License 1.1, with no other external image or sound assets shipped. Source: GAME714 Assignment 5 Development Log and Assignment 6 Ludological Analysis.",
+          "zh": "我负责原创概念、角色、故事、手绘故事板与布局、机制选择、玩家测试，以及对每次迭代的批准或否决。Claude Opus 5.5 编写全部游戏代码，以代码绘制美术、动画并合成音频，协助构思部分机关和提示、运行自动化浏览器测试、打包网页版本及整理课程文档。我指导实现，在笔记本及手机上试玩各版本，并根据观察决定调整。ChatGPT 协助最终理论分析演示大纲及作品集展示内容。游戏采用 SIL Open Font License 1.1 授权的 Caveat 和 Caveat Brush 字体，未打包其他外部图像或声音素材。资料来源：GAME714 Assignment 5 开发日志与 Assignment 6 游戏理论分析。"
         }
       }
     ]
