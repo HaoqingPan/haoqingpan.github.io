@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reclaim the Colors</title>
+<style>
+  body { margin: 0; min-height: 100dvh; background: #25211f; color: #f5f0e5; font: 1rem system-ui, sans-serif; }
+  main { width: min(100% - 1.5rem, 80rem); margin-inline: auto; }
+  nav, footer { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; padding: .65rem 0; }
+  nav a { margin-inline-end: auto; }
+  a { color: inherit; }
+  button { min-height: 44px; padding: 0 .8rem; border: 1px solid #ad9b84; border-radius: .4rem; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+  button[aria-pressed="true"] { color: #25211f; background: #f2c14e; }
+  iframe { display: block; width: 100%; border: 0; aspect-ratio: 16 / 9; max-height: 78dvh; background: #1c1917; }
+  p { margin: .65rem 0; line-height: 1.5; }
+</style>
+<main>
+  <nav aria-label="Portfolio and language">
+    <a id="return" href="index.html#p/reclaim-the-colors">← Back to project</a>
+    <button type="button" data-lang="en" lang="en">EN</button>
+    <button type="button" data-lang="zh" lang="zh">中文</button>
+  </nav>
+  <p id="controls"></p>
+  <iframe src="games/reclaim-the-colors/index.html" title="Reclaim the Colors" allow="autoplay"></iframe>
+  <footer>
+    <a id="source" href="games/reclaim-the-colors/README.md">Source and AI credits</a>
+    <a id="license" href="games/reclaim-the-colors/FONT-LICENSE-OFL.txt">Font license</a>
+  </footer>
+</main>
+<script>
+  const copy = {
+    en: ["← Back to project", "Drag with a mouse or finger to erase grey or light the village. Click or tap revealed mechanisms. Start = begin, Levels = level select, Continue = resume, Tutorial = replay instructions, Menu = main menu.", "Source and AI credits", "Font license", "Reclaim the Colors"],
+    zh: ["← 返回作品集项目", "用鼠标或手指拖动，擦去灰色或照亮村庄。点击显露的机关。Start 开始游戏，Levels 选择关卡，Continue 继续，Tutorial 重看教程，Menu 返回主菜单。", "源文件说明与 AI 署名", "字体授权", "夺回色彩"]
+  };
+  const buttons = document.querySelectorAll("[data-lang]");
+  function setLanguage(language) {
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+    const [back, controls, source, license, title] = copy[language];
+    document.title = title;
+    document.querySelector("iframe").title = title;
+    document.querySelector("#return").textContent = back;
+    document.querySelector("#controls").textContent = controls;
+    document.querySelector("#source").textContent = source;
+    document.querySelector("#license").textContent = license;
+    buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.lang === language));
+    try { localStorage.setItem("lang", language); } catch (error) {}
+  }
+  let saved;
+  try { saved = localStorage.getItem("lang"); } catch (error) {}
+  const requested = new URLSearchParams(location.search).get("lang");
+  const preferred = Object.hasOwn(copy, requested) ? requested : saved;
+  setLanguage(preferred === "zh" ? "zh" : "en");
+  buttons.forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.lang)));
+</script>
+</html>

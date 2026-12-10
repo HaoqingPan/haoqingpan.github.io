@@ -1042,6 +1042,129 @@ window.PROJECTS = [
     ]
   },
   {
+    "id": "reclaim-the-colors",
+    "cat": "game",
+    "year": 2026,
+    "team": "solo",
+    "cover": "assets/img/reclaim-overview.webp",
+    "title": {
+      "en": "Reclaim the Colors",
+      "zh": "Reclaim the Colors 夺回色彩"
+    },
+    "sub": {
+      "en": "Short-form puzzle adventure · AI-assisted development",
+      "zh": "短篇解谜冒险 · AI 辅助开发"
+    },
+    "context": {
+      "en": "SCAD · GAME714 · Fall 2026",
+      "zh": "SCAD · GAME714 · 2026 秋季"
+    },
+    "game": {
+      "type": {
+        "en": "Browser puzzle adventure",
+        "zh": "网页解谜冒险"
+      },
+      "tool": "HTML5 Canvas · JavaScript · Web Audio API",
+      "role": {
+        "en": "Game design, narrative, levels & playtesting",
+        "zh": "游戏设计、叙事、关卡与玩家测试"
+      }
+    },
+    "play": "reclaim-the-colors-play.html",
+    "playIntro": {
+      "en": "Restore color and memories in a city and a night village. The original game loads when opened.",
+      "zh": "在城市和夜晚村庄中恢复色彩与记忆。点击后加载原版游戏。"
+    },
+    "video": "assets/img/reclaim-gameplay.mp4",
+    "videoPoster": "assets/img/reclaim-overview.webp",
+    "credit": {
+      "en": "Haoqing (Justin) Pan designed the story, rules, layouts and sketches, ran playtests and directed revisions. Claude Opus 5.5 implemented the game code, procedural art, animation and audio. ChatGPT helped outline the final analysis presentation.",
+      "zh": "潘昊卿负责故事、规则、关卡布局和手绘草图，组织测试并决定迭代。Claude Opus 5.5 实现游戏代码、程序绘制的美术、动画和音频。ChatGPT 协助起草最终分析演示的大纲。"
+    },
+    "copyright": "Haoqing (Justin) Pan · Reclaim the Colors",
+    "sections": [
+      {
+        "h": {
+          "en": "Concept & story",
+          "zh": "概念与故事"
+        },
+        "p": {
+          "en": "Grey rain washes the color from a city. Restoring it reveals the children’s memories: they bring a painted cat to life in the city and find it again inside a windmill in their village.",
+          "zh": "灰雨洗掉了城市的色彩。恢复色彩的过程揭开孩子们的记忆：他们在城市里给画中的猫点睛，让它活过来，随后又在村庄的风车里找到它。"
+        },
+        "imgs": [
+          "assets/img/reclaim-overview.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "Mechanics & level design",
+          "zh": "机制与关卡设计"
+        },
+        "p": {
+          "en": "Drag a limited eraser through the city or use a lantern in the night village. Each level has six mechanisms that restore large areas, such as the fire hydrant or the moon. Restoring the same area again fades it toward white or turns night into day. Too much restoration triggers a hidden ending.",
+          "zh": "在城市里拖动橡皮擦，在夜晚村庄里用提灯照亮场景。两种工具都有用量限制。每关各有六个机关，例如消火栓和月亮，可一次恢复大片区域。重复恢复会让色彩褪白或使夜晚变成白天，过量恢复会触发隐藏结局。"
+        }
+      },
+      {
+        "h": {
+          "en": "Development",
+          "zh": "开发过程"
+        },
+        "p": {
+          "en": "The October 25 storyboard began with text prompts and a star score. The two-level November build used a wordless tutorial, a finite tool budget, visual hints and memory scenes. I directed Claude’s implementation and tested the builds on laptop and phone.",
+          "zh": "10 月 25 日的故事板采用文字提示和星级评分。11 月完成的双关卡版本改用无字教程、有限工具用量、视觉提示和记忆片段。我指导 Claude 实现，并在笔记本电脑和手机上测试各版。"
+        },
+        "imgs": [
+          "assets/img/reclaim-development.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "Playtesting & iteration",
+          "zh": "玩家测试与迭代"
+        },
+        "p": {
+          "en": "Ten classmates and friends tested the early city build and later both levels. Four did not click revealed mechanisms, three missed a village window, and two were unsure that over-erasing caused whitening. I added a periodic window glow and made the tutorial appear on every start. The tap cue and whitening rule remained unclear for some players.",
+          "zh": "10 名同学和朋友先测试城市早期版本，随后测试两关。4 人没有点击已经显露的机关，3 人错过村庄的一扇窗，2 人不确定过度擦除会导致褪白。我加入了窗户的周期性微光，并让教程在每次开始时出现。仍有玩家没有理解点击提示和褪白规则。"
+        },
+        "imgs": [
+          "assets/img/reclaim-playtesting.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "Rewards & reinforcement",
+          "zh": "奖励与强化"
+        },
+        "p": {
+          "en": "Mechanisms immediately restore large areas and add a layer of music, encouraging players to search. Ending cards also reward over-restoration, while stopping early has no payoff. A bonus memory for conserving the tool would make restraint visible and worthwhile.",
+          "zh": "触发机关后立即恢复大片色彩并加入一层音乐，鼓励玩家搜索。隐藏结局卡片也会奖励过度恢复，而及时停手没有反馈。用额外的记忆片段奖励节省工具用量，可以让玩家看见克制带来的结果。"
+        }
+      },
+      {
+        "h": {
+          "en": "Mechanics, Dynamics & Aesthetics",
+          "zh": "MDA：机制、动态与体验"
+        },
+        "p": {
+          "en": "The search for mechanisms supported discovery, and the cat’s memory scenes supported narrative. Delayed whitening feedback weakened the intended tension, and two testers found Level 2 too easy. The analysis proposed clearer feedback and a smoother difficulty curve.",
+          "zh": "寻找机关带来探索感，猫的记忆片段推动叙事。延迟出现的褪白反馈削弱了预期的紧张感，两名玩家也觉得第二关过于容易。报告提出加强即时反馈，并调整难度曲线。"
+        }
+      },
+      {
+        "h": {
+          "en": "Semiotics & reflection",
+          "zh": "符号学与反思"
+        },
+        "p": {
+          "en": "Players understood that grey signaled lost memories and that smoke, motion and glow drew attention to mechanisms. The ring and tapping hand were less reliable, and the daytime ending could read as success. I would make newly revealed mechanisms pulse until tapped and pair over-restoration with immediate visual and audio feedback.",
+          "zh": "玩家能读懂灰色代表失去的记忆，烟雾、动作和微光也能引导他们寻找机关。圆环与点击手势的提示效果较弱，白昼结局还可能被理解为成功。下一步可以让显露的机关持续闪动直到被点击，并为过度恢复添加即时的视听反馈。"
+        }
+      }
+    ]
+  },
+  {
     "id": "island-escape",
     "cat": "game",
     "year": null,
@@ -1466,7 +1589,7 @@ window.PROJECTS = [
       '<div class="chips">' + chips(p) + "</div></div>" +
       (p.cat === "game" ? '<div class="game-detail-meta">' + gameMeta(p) + '</div>' : '') +
       '<div class="credit"><b>' + t("credit") + "</b><span>" + esc(L(p.credit)) + "<br>" + esc(p.copyright) + "</span></div>" +
-      (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。") + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '') +
+      (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + (p.playIntro ? esc(L(p.playIntro)) : gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。")) + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '') +
       '<div class="p-cover">' + (p.cat === "game" && p.video ?
         '<section class="game-showcase"><h2>' + gameText("Video showcase","视频展示") +
         '</h2><figure class="fig vid"><video controls playsinline preload="none" poster="' + IMG +

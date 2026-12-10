@@ -251,7 +251,7 @@
       '<div class="chips">' + chips(p) + "</div></div>" +
       (p.cat === "game" ? '<div class="game-detail-meta">' + gameMeta(p) + '</div>' : '') +
       '<div class="credit"><b>' + t("credit") + "</b><span>" + esc(L(p.credit)) + "<br>" + esc(p.copyright) + "</span></div>" +
-      (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。") + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '') +
+      (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + (p.playIntro ? esc(L(p.playIntro)) : gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。")) + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '') +
       '<div class="p-cover">' + (p.cat === "game" && p.video ?
         '<section class="game-showcase"><h2>' + gameText("Video showcase","视频展示") +
         '</h2><figure class="fig vid"><video controls playsinline preload="none" poster="' + IMG +
