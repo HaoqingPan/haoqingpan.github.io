@@ -11,9 +11,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install imageio-ffmpeg Pillow
       - name: Extract original gameplay menu frame
         run: |
-          ffmpeg -hide_banner -loglevel error -y -ss 0.5 -i assets/img/reclaim-gameplay.mp4 -frames:v 1 -vf 'scale=960:-2' -c:v libwebp -quality 82 assets/img/reclaim-menu.webp
+          python -c "import imageio_ffmpeg, subprocess; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'error', '-y', '-ss', '0.5', '-i', 'assets/img/reclaim-gameplay.mp4', '-frames:v', '1', '-vf', 'scale=960:-2', '/tmp/reclaim-menu.png'], check=True)"
+          python -c "from PIL import Image; Image.open('/tmp/reclaim-menu.png').convert('RGB').save('assets/img/reclaim-menu.webp', quality=82, method=6)"
           test -s assets/img/reclaim-menu.webp
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
