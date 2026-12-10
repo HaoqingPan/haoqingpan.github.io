@@ -639,6 +639,212 @@ window.PROJECTS = [
     ]
   },
   {
+    "id": "mechacheirus",
+    "cat": "game",
+    "year": 2026,
+    "team": "solo",
+    "cover": "assets/img/mechacheirus-cover.webp",
+    "title": {
+      "en": "Mechacheirus — Project G: KiKaiJu",
+      "zh": "Mechacheirus — Project G: KiKaiJu"
+    },
+    "sub": {
+      "en": "Biomechanical creature design · Hard-surface 3D modeling",
+      "zh": "生物机械怪兽设计 · 硬表面三维建模"
+    },
+    "context": {
+      "en": "SCAD · GAME730 · Fall 2026",
+      "zh": "SCAD · GAME730 · 2026 秋季"
+    },
+    "game": {
+      "type": {
+        "en": "Creature design / 3D character asset",
+        "zh": "怪兽角色设计 / 三维角色资产"
+      },
+      "tool": "Maya · Unreal Engine 5.8",
+      "role": {
+        "en": "Original concept, character design & final 3D modeling",
+        "zh": "原创概念、角色设计与最终三维建模"
+      }
+    },
+    "video": "assets/img/mechacheirus-turntable.mp4",
+    "videoPoster": "assets/img/mechacheirus-cover.webp",
+    "credit": {
+      "en": "Original drawing and all final 3D modeling: Haoqing (Justin) Pan. ChatGPT assisted with the 2D layout and presentation; Tripo AI supplied a visual reference only. Li Yijun assisted with materials, Sequencer setup and lighting in Unreal Engine 5.8.",
+      "zh": "原创绘画与全部最终三维建模：潘昊卿。ChatGPT 协助二维设定与展示排版；Tripo AI 生成的模型仅作为视觉参考。Li Yijun 协助 Unreal Engine 5.8 中的材质调整、Sequencer 设置及灯光。"
+    },
+    "copyright": "Haoqing (Justin) Pan · Mechacheirus",
+    "sections": [
+      {
+        "h": {
+          "en": "01 / Final Character Showcase",
+          "zh": "01 / 最终角色展示"
+        },
+        "p": {
+          "en": "Mechacheirus is a biomechanical dinosaur-inspired creature created for my original game concept, Project G: KiKaiJu. The final GAME730 character asset combines a long segmented neck and tail, angular metal armor, large three-clawed forelimbs, broad mechanical feet and illuminated red and cyan accents. The project develops a character from its narrative purpose through 2D design, independent 3D modeling and final real-time rendering. The turntable above showcases the finished asset; this is a character modeling project, not a completed playable game.",
+          "zh": "Mechacheirus 是我为原创游戏概念《Project G: KiKaiJu》设计的恐龙型生物机械怪兽。GAME730 最终角色资产结合分节长颈与尾部、几何金属装甲、巨型三爪前肢、宽大机械足以及红色与青色发光细节。从叙事定位到二维设定、独立三维建模和实时渲染，本项目展示了完整的角色资产制作过程。上方旋转视频呈现最终模型；本项目为角色建模作品，并非已开发完成的可玩游戏。"
+        },
+        "imgs": [
+          "assets/img/mechacheirus-perspective.webp",
+          "assets/img/mechacheirus-cover.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "02 / Original Game Concept — Project G: KiKaiJu",
+          "zh": "02 / 原创游戏概念 — Project G: KiKaiJu"
+        },
+        "p": {
+          "en": "Project G: KiKaiJu is a proposed third-person action game centered on creating, customizing and battling giant biomechanical monsters. Each KiKaiJu begins with a biological animal core; players combine armor, mechanical components, weapons and abilities in a hangar before entering tournament battles. The concept connects monster customization with combat configurations and story progression. The character asset is an exploration of what an individual creature within that proposed system might look like.",
+          "zh": "《Project G: KiKaiJu》是一款拟议中的第三人称动作游戏，围绕巨型生物机械怪兽的创造、改装和战斗展开。每只 KiKaiJu 以动物为生物核心，玩家在机库中组合装甲、机械部件、武器和技能，再进入竞技场。游戏概念将怪兽改装、战斗配置和故事推进结合起来。本角色资产探索该系统中一只具体怪兽的视觉表现。"
+        }
+      },
+      {
+        "h": {
+          "en": "03 / Worldbuilding",
+          "zh": "03 / 世界观设定"
+        },
+        "p": {
+          "en": "In the proposed story, humanity develops G-Particles to address a resource crisis, but an accident enlarges animals and destabilizes civilization. The Planetary Observers intervene and combine enlarged organisms with advanced mechanical technologies, turning Earth into a testing ground for biomechanical weapons. The KiKaiJu Tournament publicly functions as entertainment while secretly evaluating military designs. The protagonist works undercover as an engineer for a KiKaiJu corporation and supports a human resistance and the Planetary Alliance.",
+          "zh": "在拟议的故事中，人类为解决资源危机而研发 G 粒子，事故却使动物巨大化并造成文明危机。外星文明 Planetary Observers 介入，将巨大化生物与先进机械技术结合，使地球成为生物机械武器的试验场。KiKaiJu Tournament 表面上是娱乐赛事，实际上用于评估军事设计。主角以工程师身份潜入怪兽制造企业，同时协助人类抵抗组织与 Planetary Alliance。"
+        }
+      },
+      {
+        "h": {
+          "en": "04 / Character Background — D-Type Research",
+          "zh": "04 / 角色背景 — D-Type 研究计划"
+        },
+        "p": {
+          "en": "The early character profile establishes Titan Genesis Corporation and its D-Type research program: as living animal resources decline, the company reconstructs extinct dinosaurs as alternative biological cores. The early fictional development plan moves from a technology test unit to an experimental tournament prototype and eventually a standardized production model. This background informs the redesigned creature's mechanical design. The early profile also explores trust between a handler and a creature, memory loss and reunion; these remain narrative development ideas rather than finalized Mechacheirus specifications.",
+          "zh": "早期角色档案建立了 Titan Genesis Corporation 及其 D-Type 研究计划：随着现存动物资源减少，企业尝试复原灭绝恐龙作为新的生物核心。早期虚构研发路线从技术测试机发展至竞技实验原型，再设想标准化量产机。该背景为重新设计后的怪兽提供机械造型依据。早期设定还探索操控者与怪兽的信任、记忆丧失及重逢；这些属于叙事开发思路，而非最终 Mechacheirus 的确定参数。"
+        }
+      },
+      {
+        "h": {
+          "en": "05 / Concept Evolution — Mecha Tyranex to Mechacheirus",
+          "zh": "05 / 概念演变 — 从 Mecha Tyranex 到 Mechacheirus"
+        },
+        "p": {
+          "en": "The October 6 profile originally described Mecha Tyranex, a reconstructed Tyrannosaurus rex-based prototype. I subsequently changed the biological inspiration and developed the final design under the name Mechacheirus. The revised silhouette shifts emphasis from a heavy tyrannosaur head toward a beak-like head, long segmented neck, enlarged three-clawed forelimbs and a tapering mechanical tail. I retained the D-Type research premise and biomechanical design language, but the old species, measurements and model identifiers are not presented as final Mechacheirus specifications.",
+          "zh": "10月6日的早期角色档案原本描述基于复原霸王龙的实验原型 Mecha Tyranex。随后我更换了生物原型，并以 Mechacheirus 为名完成最终设计。新造型由厚重霸王龙头部转向喙状头部、分节长颈、巨大的三爪前肢及逐渐收细的机械尾巴。我保留 D-Type 研究背景和生物机械设计语言，但不将原版物种、尺寸和型号编号直接套用到最终 Mechacheirus 上。"
+        },
+        "imgs": [
+          "assets/img/mechacheirus-line-sheet.webp",
+          "assets/img/mechacheirus-color-turnaround.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "06 / 2D Character Development",
+          "zh": "06 / 二维角色开发"
+        },
+        "p": {
+          "en": "I began with an original drawing and developed a model sheet that communicates the creature from side, front, rear and three-quarter views. ChatGPT assisted in refining my drawing and developing the 2D character layout. These views establish the overall silhouette, proportions, joint locations, armor layering and visual rhythm before modeling.",
+          "zh": "我从原创绘画出发，发展出包含侧视、正视、背视和四分之三视角的角色设定图。ChatGPT 协助完善我的原始绘画并发展二维角色布局。这些视图在建模之前确定整体轮廓、比例、关节位置、装甲层次和视觉节奏。"
+        },
+        "imgs": [
+          "assets/img/mechacheirus-line-sheet.webp",
+          "assets/img/mechacheirus-color-turnaround.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "07 / Mechanical Details",
+          "zh": "07 / 机械结构细节"
+        },
+        "p": {
+          "en": "The detail sheets break down the head, segmented neck, triangular dorsal spikes, mechanical tail and its claw-like tip. Separate studies show the layered forearm armor, three-clawed hand and the leg armor in side and front views. Repeated segments give the creature a consistent visual structure while the large back spikes and forelimbs distinguish its silhouette. These are visual design studies rather than claims that the model already has functional weapon systems or a complete animation rig.",
+          "zh": "细节设定图拆解了头部、分节颈部、三角形背刺、机械尾巴及其钳状末端；其他图则展示层叠前臂装甲、三爪手部以及腿部装甲的正侧视图。重复的机械分节建立统一的视觉结构，大型背刺及前肢强化角色识别度。以上属于视觉设计研究，不代表模型已经实现可用武器系统或完整动画骨骼。"
+        },
+        "imgs": [
+          "assets/img/mechacheirus-head-tail.webp",
+          "assets/img/mechacheirus-arms-legs.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "08 / Color Exploration",
+          "zh": "08 / 配色探索"
+        },
+        "p": {
+          "en": "The 2D layout explores four schemes: black and green, silver and blue, test-unit colors, and an early-type dark red scheme. The final render develops the silver-and-blue direction, combining metallic plates with glossy blue-teal body panels and warm red-orange emissive elements. Cool body tones and warm luminous details separate the main structure from its mechanical accents.",
+          "zh": "二维设定探索了黑绿、银蓝、测试机配色和早期型深红四种方案。最终渲染沿用银蓝方向，结合金属装甲、亮面蓝青色主体和红橙色自发光细节。冷色主体与暖色发光部件形成对比，区分整体结构与机械细节。"
+        },
+        "imgs": [
+          "assets/img/mechacheirus-colors.webp",
+          "assets/img/mechacheirus-color-turnaround.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "09 / Independent 3D Modeling Process",
+          "zh": "09 / 独立三维建模过程"
+        },
+        "p": {
+          "en": "I used a Tripo AI-generated 3D reference to examine the character in three dimensions, then completed all final 3D modeling myself. The process comparison deliberately shows the gray generated reference beside my colored model, from both the front-side and rear-side perspectives. My modeling work includes the segmented tail and neck, dorsal spikes, layered armor, forelimbs and feet. The reference was used for visualization; it is not the final modeled asset.",
+          "zh": "我使用 Tripo AI 生成的三维参考来观察角色的立体造型，随后自行完成全部最终三维建模。过程对比图从正侧及后侧角度并列展示灰色 AI 参考模型与本人制作的彩色模型。我的建模内容包括分节尾部和颈部、背刺、层叠装甲、前肢和足部。AI 模型仅用于视觉参考，不是最终提交的模型资产。"
+        },
+        "imgs": [
+          "assets/img/mechacheirus-model-reference.webp",
+          "assets/img/mechacheirus-model-rear.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "10 / Materials, Lighting & Rendering",
+          "zh": "10 / 材质、灯光与渲染"
+        },
+        "p": {
+          "en": "I imported the model parts into Unreal Engine 5.8 and developed the presentation using metallic armor, blue-teal panels and emissive accents. The Content Browser and viewport images document material preparation and lighting checks from different angles. My classmate Li Yijun assisted with material adjustments, Sequencer setup and lighting in UE5. The final images and turntable communicate the reflective surfaces and illuminated mechanical details against a dark environment.",
+          "zh": "我将模型部件导入 Unreal Engine 5.8，并使用金属装甲、蓝青色面板和自发光细节完成展示。内容浏览器及视口截图记录了材质准备，以及不同视角的灯光检查。同学 Li Yijun 协助 UE5 中的材质调整、Sequencer 设置及灯光。最终渲染图与旋转视频通过深色环境突出反射材质和发光机械细节。"
+        },
+        "imgs": [
+          "assets/img/mechacheirus-ue-materials.webp",
+          "assets/img/mechacheirus-ue-lighting.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "11 / Final 3D Layout",
+          "zh": "11 / 最终三维角色设定图"
+        },
+        "p": {
+          "en": "The finished 3D layout presents the creature across five angles, including front, rear and both side views. The individual renders make it possible to inspect the armored silhouette, shoulder joints, claws, dorsal spikes and segmented tail without changing the original design. The turntable provides a continuous view of the final asset.",
+          "zh": "最终三维设定图以五个角度展示怪兽，包括正面、背面与左右侧面。独立渲染图便于观察装甲轮廓、肩部关节、利爪、背刺与分节尾巴，并保持原始设计。旋转视频提供连续视角的最终资产展示。"
+        },
+        "imgs": [
+          "assets/img/mechacheirus-3d-layout.webp",
+          "assets/img/mechacheirus-front.webp",
+          "assets/img/mechacheirus-back.webp",
+          "assets/img/mechacheirus-side.webp"
+        ]
+      },
+      {
+        "h": {
+          "en": "12 / IP & Collectible Product Potential",
+          "zh": "12 / IP 与收藏产品潜力"
+        },
+        "p": {
+          "en": "My original game treatment proposes an extension from digital customization to articulated figures and model kits. Interchangeable armor, weapons and mechanical parts could make different KiKaiJu designs into a recognizable product family. Mechacheirus provides an example of the visual language for that concept. Physical modularity and manufacturing feasibility are future design directions, not tested properties of the current 3D asset.",
+          "zh": "原创游戏提案设想将数字改装系统延伸到可动人偶及拼装模型，通过可替换装甲、武器和机械部件建立具有识别度的怪兽产品系列。Mechacheirus 展示了这一概念的视觉语言。实体模块化及制造可行性属于未来设计方向，并非当前三维资产已经验证的特性。"
+        }
+      },
+      {
+        "h": {
+          "en": "13 / Credits & AI Disclosure",
+          "zh": "13 / 署名与 AI 使用说明"
+        },
+        "p": {
+          "en": "Original game concept, original drawing and all final 3D modeling: Haoqing (Justin) Pan. ChatGPT assisted with modification of the original drawing, the 2D character layout, presentation wording and layout, and compositing, background removal and brightness adjustments for the 3D sheet. Tripo AI generated a visual 3D reference only. Materials, lighting, final rendering and turntable were set up in Unreal Engine 5.8; Li Yijun assisted with material adjustments, Sequencer and lighting. This is an individual GAME730 course project under Professor Greg Johnson. Source documents: Character Model Sheet, early Character Profile, Project G: KiKaiJu Treatment, and GAME730 Process and Credits.",
+          "zh": "原创游戏概念、原始绘画及全部最终三维建模：潘昊卿。ChatGPT 协助修改原始绘画、发展二维角色设定、展示文案与排版，以及三维设定图的图像合成、去背景和亮度调整。Tripo AI 仅生成三维视觉参考。材质、灯光、最终渲染及旋转视频在 Unreal Engine 5.8 中完成；Li Yijun 协助材质调整、Sequencer 及灯光。本项目为 Greg Johnson 教授指导下的 GAME730 个人课程作品。资料来源：二维角色设定图、早期角色档案、《Project G: KiKaiJu》游戏提案及 GAME730 制作过程与署名报告。"
+        },
+        "imgs": [
+          "assets/img/mechacheirus-credits.webp"
+        ]
+      }
+    ]
+  },
+  {
     "id": "reclaim-the-colors",
     "cat": "game",
     "year": 2026,
