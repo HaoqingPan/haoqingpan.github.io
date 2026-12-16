@@ -246,6 +246,47 @@ body[data-mode="game"] .grid { display:block; }
 body[data-mode="game"] .game-library-head { display:flex; align-items:center; gap:20px; margin:0 0 18px; }
 body[data-mode="game"] .game-library-head h2 { font-size:clamp(22px,3vw,32px); border-left:4px solid var(--accent); padding-left:12px; }
 body[data-mode="game"] .game-library-head::after { content:""; height:1px; background:var(--line); flex:1; }
+body[data-mode="game"] .game-controls {
+  order:1;
+  display:flex;
+  gap:6px;
+}
+body[data-mode="game"] .game-step {
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:var(--card);
+  color:var(--game-cyan);
+  box-shadow:inset 0 -3px var(--bg);
+  cursor:pointer;
+}
+body[data-mode="game"] .game-step:not(:disabled):hover { border-color:var(--game-cyan); }
+body[data-mode="game"] .game-step:not(:disabled):active {
+  translate:0 2px;
+  box-shadow:none;
+  background:var(--accent-soft);
+}
+body[data-mode="game"] .game-step:disabled { opacity:.45; cursor:default; }
+body[data-mode="game"] .game-pixel-arrow {
+  display:block;
+  width:14px;
+  height:12px;
+  background:currentColor;
+  clip-path:polygon(42.86% 0,57.14% 0,57.14% 25%,71.43% 25%,71.43% 50%,85.71% 50%,85.71% 75%,100% 75%,100% 100%,0 100%,0 75%,14.29% 75%,14.29% 50%,28.57% 50%,28.57% 25%,42.86% 25%);
+}
+body[data-mode="game"] .game-step[data-step="1"] .game-pixel-arrow { transform:rotate(180deg); }
+body[data-mode="game"] .game-selection-status {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
 body[data-mode="game"] .game-library-layout { display:grid; grid-template-columns:minmax(230px, .85fr) minmax(0,2fr); gap:20px; align-items:start; }
 body[data-mode="game"] .game-selector { display:grid; gap:12px; }
 body[data-mode="game"] .game-select { display:grid; grid-template-columns:auto 1fr auto; width:100%; gap:9px; text-align:left; padding:12px; background:var(--card); border:1px solid var(--line); border-radius:4px; transition:border-color .18s, background .18s; }
@@ -254,7 +295,17 @@ body[data-mode="game"] .game-select-num { color:var(--ink-3); font:600 12px/1.6 
 body[data-mode="game"] .game-select-copy { grid-column:2; grid-row:1; min-width:0; }
 body[data-mode="game"] .game-select-copy strong { display:block; font-size:16px; }
 body[data-mode="game"] .game-select-copy small { display:block; font-size:12px; color:var(--ink-2); }
-body[data-mode="game"] .game-chevron { grid-column:3; grid-row:1; color:var(--accent); font-size:24px; line-height:1; }
+body[data-mode="game"] .game-chevron {
+  grid-column:3;
+  grid-row:1;
+  align-self:start;
+  margin:5px 3px 0 0;
+  color:var(--ink-3);
+  transform:rotate(90deg);
+}
+body[data-mode="game"] .game-select:hover .game-chevron,
+body[data-mode="game"] .game-select:focus-visible .game-chevron,
+body[data-mode="game"] .game-select.on .game-chevron { color:var(--game-cyan); }
 body[data-mode="game"] .game-select:hover, body[data-mode="game"] .game-select.on { border-color:var(--accent); background:var(--accent-soft); }
 body[data-mode="game"] .game-select.on { box-shadow:inset 3px 0 var(--accent); }
 body[data-mode="game"] .game-select.on .game-select-num { color:var(--game-cyan); }
@@ -289,7 +340,8 @@ body[data-mode="game"] :focus-visible { outline:2px solid var(--game-cyan); outl
 @media (max-width:760px) {
   body[data-mode="game"] .hero { padding-top:48px; }
   body[data-mode="game"] .game-library-layout { grid-template-columns:1fr; }
-  body[data-mode="game"] .game-preview { display:none; }
+  body[data-mode="game"] .game-preview,
+  body[data-mode="game"] .game-controls { display:none; }
   body[data-mode="game"] .game-selector-item { background:var(--card); border:1px solid var(--line); padding:12px; }
   body[data-mode="game"] .game-select { border:0; background:transparent; padding:0; }
   body[data-mode="game"] .game-select.on { box-shadow:none; background:transparent; }
@@ -1884,37 +1936,67 @@ window.PROJECTS = [
     var projects = PROJECTS.filter(function(p){return p.cat === "game";});
     if (!projects.length) return;
     if (!projects.some(function(p){return p.id === selectedGame;})) selectedGame = projects[0].id;
+    var compact = window.matchMedia("(max-width: 760px)");
+    var buttons = [];
     grid.innerHTML = '<section class="game-library"><header class="game-library-head"><h2>' +
       gameText("Select a project", "选择作品") + '</h2><span class="game-index">' +
       String(projects.length).padStart(2,"0") + ' / ' + gameText("PROJECTS","个项目") +
-      '</span></header><div class="game-library-layout"><div class="game-selector" aria-label="' +
+      '</span><div class="game-controls" role="group" aria-label="' + gameText("Browse projects", "切换作品") + '">' +
+      '<button class="game-step" type="button" data-step="-1" aria-controls="game-preview" title="' +
+      gameText("Previous project", "上一个作品") + '" aria-label="' + gameText("Previous project", "上一个作品") +
+      '"><span class="game-pixel-arrow" aria-hidden="true"></span></button>' +
+      '<button class="game-step" type="button" data-step="1" aria-controls="game-preview" title="' +
+      gameText("Next project", "下一个作品") + '" aria-label="' + gameText("Next project", "下一个作品") +
+      '"><span class="game-pixel-arrow" aria-hidden="true"></span></button></div>' +
+      '<span class="game-selection-status" role="status"></span></header>' +
+      '<div class="game-library-layout"><div class="game-selector" aria-label="' +
       gameText("Project selection","作品选择") + '"></div><div class="game-preview" id="game-preview"></div></div></section>';
     var selector = grid.querySelector(".game-selector"), preview = grid.querySelector(".game-preview");
-    function select(p) {
+    var status = grid.querySelector(".game-selection-status");
+    function select(p, announce) {
       selectedGame = p.id;
-      selector.querySelectorAll("button").forEach(function(b){
+      if (announce) status.textContent = L(p.title);
+      buttons.forEach(function(b){
         var on = b.dataset.project === p.id;
         b.setAttribute("aria-pressed", String(on));
         b.classList.toggle("on",on);
       });
       preview.innerHTML = '<a class="game-preview-image" href="#p/' + esc(p.id) + '">' +
-        imageTag(p.cover, "detail", L(p.title), !window.matchMedia("(max-width: 760px)").matches) + '<span class="copy-tag">' + esc(L(p.coverNote) || p.copyright) +
+        imageTag(p.cover, "detail", L(p.title), !compact.matches) + '<span class="copy-tag">' + esc(L(p.coverNote) || p.copyright) +
         '</span></a><div class="game-preview-body"><div class="game-kicker">' +
         gameText("PROJECT / OVERVIEW","作品 / 概览") + '</div><h3>' + esc(L(p.title)) +
         '</h3><p>' + esc(L(p.sub)) + '</p>' + gameMeta(p) +
         '<a class="game-cta" href="#p/' + esc(p.id) + '">' + gameText("View project","查看作品") +
         ' <span aria-hidden="true">↗</span></a></div>';
     }
+    function adjacent(index, step) {
+      return (index + step + projects.length) % projects.length;
+    }
+    grid.querySelectorAll(".game-step").forEach(function(button){
+      button.disabled = projects.length === 1;
+      button.addEventListener("click", function(){
+        var current = projects.findIndex(function(p){ return p.id === selectedGame; });
+        select(projects[adjacent(current, Number(button.dataset.step))], true);
+      });
+    });
     projects.forEach(function(p,i){
       var item = el("div",{class:"game-selector-item"});
       var b = el("button",{type:"button",class:"game-select", "data-project":p.id, "aria-controls":"game-preview"},
         '<span class="game-select-num">' + String(i+1).padStart(2,"0") + '</span>' +
-        imageTag(p.cover, "thumb", "", i === 0 && window.matchMedia("(max-width: 760px)").matches) + '<span class="game-select-copy"><strong>' + esc(L(p.title)) +
-        '</strong><small>' + esc(L(p.sub)) + '</small>' + (p.coverNote ? '<small class="game-cover-note">' + esc(L(p.coverNote)) + '</small>' : '') + '</span><span class="game-chevron" aria-hidden="true">›</span>');
+        imageTag(p.cover, "thumb", "", i === 0 && compact.matches) + '<span class="game-select-copy"><strong>' + esc(L(p.title)) +
+        '</strong><small>' + esc(L(p.sub)) + '</small>' + (p.coverNote ? '<small class="game-cover-note">' + esc(L(p.coverNote)) + '</small>' : '') + '</span><span class="game-chevron game-pixel-arrow" aria-hidden="true"></span>');
       b.addEventListener("click",function(){
-        if (window.matchMedia("(max-width: 760px)").matches) { location.hash = "p/" + p.id; return; }
-        select(p);
+        if (compact.matches) { location.hash = "p/" + p.id; return; }
+        select(p, true);
       });
+      b.addEventListener("keydown", function(event){
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+        event.preventDefault();
+        var next = adjacent(i, event.key === "ArrowUp" ? -1 : 1);
+        buttons[next].focus();
+        if (!compact.matches) select(projects[next], true);
+      });
+      buttons.push(b);
       item.appendChild(b);
       var mobile = el("a",{class:"game-mobile-link",href:"#p/"+p.id},gameText("View project","查看作品")+' <span aria-hidden="true">↗</span>');
       item.appendChild(mobile);
