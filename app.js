@@ -36,7 +36,7 @@
       chinaContact: "China", usContact: "United States", copy: "Copy", viewLinkedIn: "View profile",
       copied: "Copied", copyFailed: "Please copy manually", subject: "Portfolio message from ",
       footer: "All works shown are by Haoqing (Justin) Pan or the credited team. All rights reserved.",
-      resumeDownload: "Download resume (PDF)", inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
+      portfolioTabs: "Portfolio sections", resumeDownload: "Download resume (PDF)", inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
     },
     zh: {
       brandName: "潘昊卿 Haoqing (Justin) Pan", navWork: "作品", navAbout: "关于我", navContact: "联系我",
@@ -50,7 +50,7 @@
       chinaContact: "中国大陆", usContact: "美国", copy: "复制", viewLinkedIn: "查看个人主页",
       copied: "已复制", copyFailed: "请手动复制", subject: "来自作品集的留言：",
       footer: "本站展示的所有作品均由潘昊卿（Haoqing (Justin) Pan）或署名团队创作，保留所有权利。",
-      resumeDownload: "下载英文简历（PDF）", inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
+      portfolioTabs: "作品集分类", resumeDownload: "下载英文简历（PDF）", inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
     }
   };
 
@@ -85,6 +85,7 @@
     lb.setAttribute("aria-label", t("imagePreview"));
     lbClose.setAttribute("aria-label", t("closePreview"));
     document.getElementById("hero-name").textContent = state.lang === "zh" ? "潘昊卿" : "Haoqing (Justin) Pan";
+    document.querySelector(".mode-switch").setAttribute("aria-label", t("portfolioTabs"));
     document.querySelectorAll(".mode-switch button").forEach(function (b) {
       b.textContent = L(SITE.modes[b.dataset.mode].label);
     });
@@ -122,6 +123,9 @@
   function renderGameGrid(grid) {
     var projects = PROJECTS.filter(function(p){return p.cat === "game";});
     if (!projects.length) return;
+    var featured = SITE.modes.game.featured[0].id;
+    var firstIndex = projects.findIndex(function (p) { return p.id === featured; });
+    if (firstIndex > 0) projects.unshift(projects.splice(firstIndex, 1)[0]);
     if (!projects.some(function(p){return p.id === selectedGame;})) selectedGame = projects[0].id;
     var compact = window.matchMedia("(max-width: 760px)");
     var buttons = [];
@@ -253,8 +257,11 @@
     (state.mode === "art" ? modeSwitch : headline).after(tagline);
     modeSwitch.querySelectorAll("button").forEach(function (b) {
       var on = b.dataset.mode === state.mode;
-      b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
     });
+    document.getElementById("work").setAttribute("aria-labelledby", "mode-tab-" + state.mode);
     document.body.dataset.mode = state.mode;
     renderHomeFeatures(hero, grid, mode);
     renderAbout();
@@ -357,7 +364,7 @@
   /* ---------- project page ---------- */
   function figure(src, p, extraClass, description) {
     if (/\.mp4$/i.test(src)) {
-      return '<figure class="fig vid"><video src="' + esc(IMG + src) + '" poster="' + esc(IMG + variant(src.replace(/\.mp4$/i, ".jpg"), "detail")) + '" controls playsinline preload="none"></video><figcaption>' + esc(p.copyright) + "</figcaption></figure>";
+      return '<figure class="fig vid"><video src="' + esc(IMG + src) + '" poster="' + esc(IMG + variant(src.replace(/\.mp4$/i, ".jpg"), "detail")) + '" controls playsinline preload="none" aria-label="' + esc(description || L(p.title)) + '"></video><figcaption>' + esc(p.copyright) + "</figcaption></figure>";
     }
     var label = description || L(p.title);
     return '<figure class="fig ' + (extraClass || "") + '" data-src="' + esc(IMG + src) + '">' +
@@ -468,8 +475,24 @@
   }
   window.addEventListener("hashchange", route);
 
-  document.querySelectorAll(".mode-switch button").forEach(function (b) {
-    b.addEventListener("click", function () { location.hash = b.dataset.mode; });
+  var modeTabs = Array.from(document.querySelectorAll(".mode-switch [role=tab]"));
+  modeTabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () { location.hash = tab.dataset.mode; });
+    tab.addEventListener("keydown", function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      var nextIndex;
+      switch (event.key) {
+        case "ArrowLeft": nextIndex = (index - 1 + modeTabs.length) % modeTabs.length; break;
+        case "ArrowRight": nextIndex = (index + 1) % modeTabs.length; break;
+        case "Home": nextIndex = 0; break;
+        case "End": nextIndex = modeTabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      var next = modeTabs[nextIndex];
+      next.focus({preventScroll: true});
+      next.click();
+    });
   });
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
