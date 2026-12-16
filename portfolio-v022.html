@@ -112,6 +112,17 @@ a { color: inherit; }
 /* ---------- about ---------- */
 .about, .contact { max-width: 1320px; margin: 0 auto; padding: clamp(48px, 7vw, 90px) clamp(18px, 4vw, 48px) 0; }
 .section-title { font-size: clamp(30px, 4.4vw, 52px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 26px; }
+.about-heading {
+  display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;
+  gap: 10px 18px; margin-bottom: 22px;
+}
+.about-heading .section-title { margin-bottom: 0; }
+.resume-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 7px 12px;
+  border: 1px solid var(--line); border-radius: 5px;
+  background: var(--card); color: var(--ink); text-decoration: none; font-weight: 650;
+}
+.resume-link:hover { border-color: var(--accent); }
 .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
 .about-text { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 30px; font-size: 17px; }
 .about-text p + p { margin-top: 14px; }
@@ -424,7 +435,7 @@ body[data-mode="industrial"] :focus-visible {
   outline: 2px solid var(--industrial-orange-dark);
   outline-offset: 4px;
 }
-body[data-mode="industrial"] .hero {
+body:is([data-mode="industrial"], [data-mode="game"]) .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   grid-template-areas: "label feature" "name feature" "tagline feature" "modes feature";
@@ -481,86 +492,43 @@ body[data-mode="industrial"] .mode-switch button.on {
   box-shadow: inset 0 -2px var(--accent);
   transform: none;
 }
-body[data-mode="industrial"] .industrial-feature {
-  grid-area: feature;
-  display: block;
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  overflow: hidden;
-  text-decoration: none;
-  background: var(--white);
+.featured-projects { grid-area: feature; min-width: 0; align-self: center; }
+.featured-projects h2 { margin: 0 0 10px; font-size: 16px; line-height: 1.2; }
+.featured-projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+.featured-project {
+  display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line);
+  border-radius: 5px; overflow: hidden; background: var(--card); color: var(--ink); text-decoration: none;
 }
-body[data-mode="industrial"] .industrial-feature-image {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  position: relative;
-  height: clamp(320px, 35vw, 470px);
-  padding: 20px;
+.featured-project:hover { border-color: var(--accent); }
+.featured-project-image {
+  flex: none; display: grid; grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0;
+  aspect-ratio: 4 / 3; background: var(--white);
 }
-body[data-mode="industrial"] .industrial-feature-image::before,
-body[data-mode="industrial"] .industrial-feature-image::after {
-  position: absolute;
-  width: 23px;
-  height: 23px;
-  content: "";
-  pointer-events: none;
+.featured-project-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.featured-project-caption {
+  display: flex; flex: 1; justify-content: space-between; align-items: flex-start;
+  gap: 5px; padding: clamp(8px, 1.1vw, 15px); border-top: 1px solid var(--line);
 }
-body[data-mode="industrial"] .industrial-feature-image::before {
-  top: 15px;
-  left: 15px;
-  border-top: 2px solid var(--accent);
-  border-left: 2px solid var(--accent);
+.featured-project-caption div { min-width: 0; }
+.featured-project-caption strong {
+  display: block; overflow-wrap: anywhere; font-size: clamp(14px, 1.35vw, 20px); line-height: 1.18;
 }
-body[data-mode="industrial"] .industrial-feature-image::after {
-  right: 15px;
-  bottom: 15px;
-  border-right: 2px solid var(--line);
-  border-bottom: 2px solid var(--line);
+.featured-project-caption small { display: block; margin-top: 4px; color: var(--ink-2); line-height: 1.35; font-size: 12px; }
+.featured-project-caption > span { color: var(--accent); font-weight: 800; line-height: 1.25; }
+body[data-mode="industrial"] .featured-project-caption > span { color: var(--industrial-orange-dark); }
+
+.case-highlights { margin-top: 38px; }
+.case-highlights > h2 { font-size: clamp(24px, 3vw, 32px); }
+.case-highlights .sec { margin-top: 20px; padding-top: 16px; }
+.case-highlights h3 { margin-bottom: 6px; font-size: clamp(18px, 2vw, 23px); }
+.case-process { margin-top: 36px; }
+.case-process > summary {
+  cursor: pointer; padding: 12px 16px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--card); font-weight: 700;
 }
-body[data-mode="industrial"] .industrial-feature-image img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-  background: var(--white);
-}
-body[data-mode="industrial"] .industrial-feature-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: clamp(15px, 2.2vw, 24px);
-  background: var(--ink);
-  color: var(--white);
-}
-body[data-mode="industrial"] .industrial-feature-caption strong {
-  display: block;
-  font-size: clamp(22px, 2.55vw, 36px);
-  letter-spacing: -.03em;
-  line-height: 1.1;
-}
-body[data-mode="industrial"] .industrial-feature-caption small {
-  display: block;
-  margin-top: 7px;
-  color: #dfd7ca;
-  font-size: 14px;
-}
-body[data-mode="industrial"] .industrial-feature-arrow {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  color: var(--ink);
-  background: #ff996e;
-  border-radius: 3px;
-  font-size: 22px;
-}
-body[data-mode="industrial"] .industrial-feature:hover .industrial-feature-arrow {
-  background: var(--white);
-}
+.case-process > summary:hover { border-color: var(--accent); }
+.case-process .sec:first-of-type { margin-top: 30px; }
+
 body[data-mode="industrial"] .work { scroll-margin-top: 90px; }
 body[data-mode="industrial"] .industrial-work-title {
   display: flex;
@@ -628,13 +596,12 @@ body[data-mode="industrial"] .fig { border-radius: 4px; }
 body[data-mode="industrial"] .btn:hover { background: var(--industrial-orange-dark); }
 
 @media (max-width: 850px) {
-  body[data-mode="industrial"] .hero {
+  body:is([data-mode="industrial"], [data-mode="game"]) .hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "label" "name" "tagline" "modes" "feature";
     grid-template-rows: auto;
   }
-  body[data-mode="industrial"] .industrial-feature { margin-top: 26px; }
-  body[data-mode="industrial"] .industrial-feature-image { height: clamp(250px, 68vw, 410px); }
+  .featured-projects { margin-top: 24px; }
 }
 @media (max-width: 600px) {
   body[data-mode="industrial"] .grid { grid-template-columns: 1fr; }
@@ -684,7 +651,10 @@ body[data-mode="industrial"] .btn:hover { background: var(--industrial-orange-da
   </section>
 
   <section id="about" class="about">
-    <h2 class="section-title" data-i18n="aboutTitle">About me</h2>
+    <div class="about-heading">
+      <h2 class="section-title" data-i18n="aboutTitle">About me</h2>
+      <a class="resume-link" href="haoqing-pan-resume.pdf" download data-i18n="resumeDownload">Download resume (PDF)</a>
+    </div>
     <div class="about-grid">
       <div class="about-text" id="about-text"></div>
       <div class="about-side">
@@ -755,6 +725,10 @@ window.SITE = {
       label: { en: "Industrial Designer", zh: "工业设计师" },
       short: { en: "Industrial", zh: "工业设计" },
       heroLabel: { en: "Industrial Design", zh: "工业设计" },
+      featured: [
+        { id: "orato", label: { en: "Product design · Research to prototype", zh: "产品设计 · 调研到原型" } },
+        { id: "cross-black-king", label: { en: "Toy design · Articulation and modularity", zh: "玩具设计 · 可动与模块化" } }
+      ],
       tagline: {
         en: "I design products around how they’ll be used, bringing the care for structure and feel that I love in toy design to every project.",
         zh: "我会从实际使用的场景出发设计产品，尤其喜欢玩具设计，也会把其中对结构和手感的讲究带进每一个设计。"
@@ -774,6 +748,10 @@ window.SITE = {
       label: { en: "Game Designer", zh: "游戏设计师" },
       short: { en: "Game", zh: "游戏设计" },
       heroLabel: { en: "Game Design", zh: "游戏设计" },
+      featured: [
+        { id: "reclaim-the-colors", title: { en: "Reclaim the Colors", zh: "夺回色彩" }, label: { en: "Game design · Playable", zh: "玩法设计 · 可试玩" } },
+        { id: "mechacheirus", title: "Mechacheirus", label: { en: "Game art · 3D character modeling", zh: "游戏美术 · 3D 角色建模" } }
+      ],
       tagline: {
         en: "I like coming up with original mechanics and putting them into the games I make, and I enjoy creating 3D models and materials.",
         zh: "我喜欢构思原创玩法，并把它们带进自己做的游戏，也喜欢制作 3D 模型和材质资产。"
@@ -926,6 +904,23 @@ window.PROJECTS = [
     context: { en: "CCAD · Senior thesis", zh: "CCAD · 本科毕业设计" },
     credit: { en: "Individual project. Design by Haoqing (Justin) Pan.", zh: "个人项目。设计：Haoqing (Justin) Pan。" },
     copyright: "© 2024 Haoqing (Justin) Pan",
+    highlights: [
+      {
+        h: { en: "48 sketches, three directions", zh: "从 48 张草图筛到三个方向" },
+        p: { en: "I narrowed 48 mechanical kaiju sketches to three directions and used the same basic frame to compare silhouettes and play features.", zh: "我从 48 张机械怪兽草图里选出三个方向，再让它们共用同一套基础骨架，比较轮廓和把玩方式。" },
+        imgs: ["cbk-thumbnails-48.jpg"]
+      },
+      {
+        h: { en: "A shared inner skeleton", zh: "共用内部骨架" },
+        p: { en: "I designed a shared skeleton with common joint connections so the armor could be swapped while the figure stayed poseable.", zh: "我用内部骨架统一关节和连接方式，让人偶在保留可动性的同时可以更换外甲。" },
+        imgs: ["cbk-volume-model.jpg", "cbk-volume-drawing.jpg"]
+      },
+      {
+        h: { en: "From CAD to a physical prototype", zh: "从 CAD 到实物原型" },
+        p: { en: "After refining the armor over the skeleton in CAD, I 3D-printed the prototype and showed it with pose animations at the CCAD thesis exhibition.", zh: "我在 CAD 中围绕骨架调整外甲，再把它做成 3D 打印原型，和姿态演示一起带到 CCAD 毕业设计展。" },
+        imgs: ["cross-black-king-hd-exhibition.jpg"]
+      }
+    ],
     sections: [
       { h: { en: "Idea", zh: "创意" },
         p: { en: "My senior thesis at CCAD: an action figure based on my own monster design. Cross Black King draws on the classic kaiju Black King and mecha-kaiju such as Mechagodzilla, reimagined as a robot kaiju built with human technology. I simplified parts of the body into a classic kaiju silhouette while keeping plastic-model design details.",
@@ -2185,7 +2180,7 @@ window.PROJECTS = [
       chinaContact: "China", usContact: "United States", copy: "Copy", viewLinkedIn: "View profile",
       copied: "Copied", copyFailed: "Please copy manually", subject: "Portfolio message from ",
       footer: "All works shown are by Haoqing (Justin) Pan or the credited team. All rights reserved.",
-      inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
+      resumeDownload: "Download resume (PDF)", inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
     },
     zh: {
       brandName: "潘昊卿 Haoqing (Justin) Pan", navWork: "作品", navAbout: "关于我", navContact: "联系我",
@@ -2199,7 +2194,7 @@ window.PROJECTS = [
       chinaContact: "中国大陆", usContact: "美国", copy: "复制", viewLinkedIn: "查看个人主页",
       copied: "已复制", copyFailed: "请手动复制", subject: "来自作品集的留言：",
       footer: "本站展示的所有作品均由潘昊卿（Haoqing (Justin) Pan）或署名团队创作，保留所有权利。",
-      inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
+      resumeDownload: "下载英文简历（PDF）", inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
     }
   };
 
@@ -2341,25 +2336,32 @@ window.PROJECTS = [
     select(byId(selectedGame));
   }
 
-  function renderIndustrialHome(hero, grid) {
-    var oldFeature = hero.querySelector(".industrial-feature");
+  function renderHomeFeatures(hero, grid, mode) {
+    var oldFeature = hero.querySelector(".featured-projects");
     var oldTitle = document.getElementById("industrial-work-title");
     if (oldFeature) oldFeature.remove();
     if (oldTitle) oldTitle.remove();
-    if (state.mode !== "industrial") return;
+    if (state.mode === "industrial") {
+      grid.before(el("h2", { id: "industrial-work-title", class: "industrial-work-title" },
+        gameText("Industrial Design Projects", "工业设计项目")));
+    }
+    if (!mode.featured || !mode.featured.length) return;
 
-    var chinese = state.lang === "zh";
-    grid.before(el("h2", { id: "industrial-work-title", class: "industrial-work-title" },
-      chinese ? "工业设计项目" : "Industrial Design Projects"));
-
-    var project = byId("cross-black-king");
-    if (!project || project.cat !== "industrial" || project.single) return;
-    var featured = el("a", { class: "industrial-feature", href: "#p/" + project.id });
-    featured.innerHTML = '<div class="industrial-feature-image">' + imageTag(project.cover, "detail", "", true) +
-      '</div><div class="industrial-feature-caption"><div><strong>' + esc(L(project.title)) +
-      '</strong><small>' + esc(L(project.sub)) + '</small></div>' +
-      '<span class="industrial-feature-arrow" aria-hidden="true">↗</span></div>';
-    hero.appendChild(featured);
+    var featured = el("section", { class: "featured-projects", "aria-labelledby": "featured-title" });
+    featured.appendChild(el("h2", { id: "featured-title" }, gameText("Featured projects", "精选项目")));
+    var cards = el("div", { class: "featured-projects-grid" });
+    mode.featured.forEach(function (entry, index) {
+      var project = byId(entry.id);
+      if (!project) return;
+      cards.appendChild(el("a", { class: "featured-project", href: "#p/" + project.id },
+        '<div class="featured-project-image">' + imageTag(project.cover, "detail", "", index === 0) +
+        '</div><div class="featured-project-caption"><div><strong>' + esc(L(entry.title || project.title)) +
+        '</strong><small>' + esc(L(entry.label)) + '</small></div><span aria-hidden="true">↗</span></div>'));
+    });
+    if (cards.childElementCount) {
+      featured.appendChild(cards);
+      hero.appendChild(featured);
+    }
   }
 
   function renderGrid() {
@@ -2398,7 +2400,7 @@ window.PROJECTS = [
       b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
     });
     document.body.dataset.mode = state.mode;
-    renderIndustrialHome(hero, grid);
+    renderHomeFeatures(hero, grid, mode);
     renderAbout();
   }
   function renderAbout() {
@@ -2514,6 +2516,19 @@ window.PROJECTS = [
         return '<div><dt>' + esc(L(member.name)) + '</dt><dd>' + esc(L(member.role)) + '</dd></div>';
       }).join("") + '</dl></section>';
   }
+  function renderProjectSections(p, sections, heading) {
+    return sections.map(function (section) {
+      var label = L(section.h);
+      var markup = '<section class="sec"><' + heading + '>' + esc(label) + '</' + heading + '><p>' + esc(L(section.p)) + "</p>";
+      if (section.imgs && section.imgs.length) {
+        markup += '<div class="gallery' + (section.layout === "three" ? " melody-three" : section.imgs.length === 1 ? " one" : section.imgs.length === 2 || section.imgs.length === 4 ? " two" : "") +
+          '">' + section.imgs.map(function (src, index) {
+            return figure(src, p, "", label + (section.imgs.length > 1 ? " · " + (index + 1) : ""));
+          }).join("") + "</div>";
+      }
+      return markup + "</section>";
+    }).join("");
+  }
   function renderProject(p) {
     var v = document.getElementById("project-view");
     var list = PROJECTS.filter(function (x) { return x.cat === p.cat && !x.single; });
@@ -2535,15 +2550,12 @@ window.PROJECTS = [
       '<div class="chips">' + chips(p) + "</div></div>" +
       (p.cat === "game" ? playable + summary + cover + '<div class="game-detail-meta">' + gameMeta(p) + '</div>' + attribution :
         summary ? summary + cover + attribution : attribution + cover);
-    (p.sections || []).forEach(function (s) {
-      h += '<section class="sec"><h2>' + esc(L(s.h)) + "</h2><p>" + esc(L(s.p)) + "</p>";
-      if (s.imgs && s.imgs.length) {
-        h += '<div class="gallery' + (s.layout === "three" ? " melody-three" : s.imgs.length === 1 ? " one" : s.imgs.length === 2 || s.imgs.length === 4 ? " two" : "") + '">' + s.imgs.map(function (src, index) {
-          return figure(src, p, "", L(s.h) + (s.imgs.length > 1 ? " · " + (index + 1) : ""));
-        }).join("") + "</div>";
-      }
-      h += "</section>";
-    });
+    var sections = renderProjectSections(p, p.sections || [], "h2");
+    if (p.highlights && p.highlights.length) {
+      h += '<section class="case-highlights"><h2>' + gameText("Key design decisions", "关键设计决策") + "</h2>" +
+        renderProjectSections(p, p.highlights, "h3") + '</section><details class="case-process"><summary>' +
+        gameText("Full design process", "完整设计过程") + "</summary>" + sections + "</details>";
+    } else h += sections;
     if (nxt && nxt !== p) h += '<a class="next" href="#p/' + nxt.id + '"><span><small>' + t("next") + "</small><strong>" + esc(L(nxt.title)) + '</strong></span><span class="arrow">→</span></a>';
     v.innerHTML = h;
     // All video showcases are click-to-play; no autoplay or metadata preload.

@@ -23,6 +23,10 @@ window.SITE = {
       label: { en: "Industrial Designer", zh: "工业设计师" },
       short: { en: "Industrial", zh: "工业设计" },
       heroLabel: { en: "Industrial Design", zh: "工业设计" },
+      featured: [
+        { id: "orato", label: { en: "Product design · Research to prototype", zh: "产品设计 · 调研到原型" } },
+        { id: "cross-black-king", label: { en: "Toy design · Articulation and modularity", zh: "玩具设计 · 可动与模块化" } }
+      ],
       tagline: {
         en: "I design products around how they’ll be used, bringing the care for structure and feel that I love in toy design to every project.",
         zh: "我会从实际使用的场景出发设计产品，尤其喜欢玩具设计，也会把其中对结构和手感的讲究带进每一个设计。"
@@ -42,6 +46,10 @@ window.SITE = {
       label: { en: "Game Designer", zh: "游戏设计师" },
       short: { en: "Game", zh: "游戏设计" },
       heroLabel: { en: "Game Design", zh: "游戏设计" },
+      featured: [
+        { id: "reclaim-the-colors", title: { en: "Reclaim the Colors", zh: "夺回色彩" }, label: { en: "Game design · Playable", zh: "玩法设计 · 可试玩" } },
+        { id: "mechacheirus", title: "Mechacheirus", label: { en: "Game art · 3D character modeling", zh: "游戏美术 · 3D 角色建模" } }
+      ],
       tagline: {
         en: "I like coming up with original mechanics and putting them into the games I make, and I enjoy creating 3D models and materials.",
         zh: "我喜欢构思原创玩法，并把它们带进自己做的游戏，也喜欢制作 3D 模型和材质资产。"
@@ -194,6 +202,23 @@ window.PROJECTS = [
     context: { en: "CCAD · Senior thesis", zh: "CCAD · 本科毕业设计" },
     credit: { en: "Individual project. Design by Haoqing (Justin) Pan.", zh: "个人项目。设计：Haoqing (Justin) Pan。" },
     copyright: "© 2024 Haoqing (Justin) Pan",
+    highlights: [
+      {
+        h: { en: "48 sketches, three directions", zh: "从 48 张草图筛到三个方向" },
+        p: { en: "I narrowed 48 mechanical kaiju sketches to three directions and used the same basic frame to compare silhouettes and play features.", zh: "我从 48 张机械怪兽草图里选出三个方向，再让它们共用同一套基础骨架，比较轮廓和把玩方式。" },
+        imgs: ["cbk-thumbnails-48.jpg"]
+      },
+      {
+        h: { en: "A shared inner skeleton", zh: "共用内部骨架" },
+        p: { en: "I designed a shared skeleton with common joint connections so the armor could be swapped while the figure stayed poseable.", zh: "我用内部骨架统一关节和连接方式，让人偶在保留可动性的同时可以更换外甲。" },
+        imgs: ["cbk-volume-model.jpg", "cbk-volume-drawing.jpg"]
+      },
+      {
+        h: { en: "From CAD to a physical prototype", zh: "从 CAD 到实物原型" },
+        p: { en: "After refining the armor over the skeleton in CAD, I 3D-printed the prototype and showed it with pose animations at the CCAD thesis exhibition.", zh: "我在 CAD 中围绕骨架调整外甲，再把它做成 3D 打印原型，和姿态演示一起带到 CCAD 毕业设计展。" },
+        imgs: ["cross-black-king-hd-exhibition.jpg"]
+      }
+    ],
     sections: [
       { h: { en: "Idea", zh: "创意" },
         p: { en: "My senior thesis at CCAD: an action figure based on my own monster design. Cross Black King draws on the classic kaiju Black King and mecha-kaiju such as Mechagodzilla, reimagined as a robot kaiju built with human technology. I simplified parts of the body into a classic kaiju silhouette while keeping plastic-model design details.",
