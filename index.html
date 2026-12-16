@@ -734,8 +734,8 @@ window.SITE = {
       label: { en: "Industrial Designer", zh: "工业设计师" },
       short: { en: "Industrial", zh: "工业设计" },
       tagline: {
-        en: "Collectible, playable toys and products, from research and sketches to 3D models and prototypes.",
-        zh: "设计可收藏、好玩的玩具与产品，从调研、草图一路做到 3D 建模和实物原型。"
+        en: "I design products around how people use them, bringing the same attention to fit and feel that makes toy design my favorite kind of work.",
+        zh: "我从实际使用出发设计产品，尤其喜欢做玩具，也把其中对结构和手感的讲究带进每一个设计。"
       },
       about: {
         "en": [
@@ -752,8 +752,8 @@ window.SITE = {
       label: { en: "Game Designer", zh: "游戏设计师" },
       short: { en: "Game", zh: "游戏设计" },
       tagline: {
-        en: "Game environments, 3D assets and playable prototypes.",
-        zh: "游戏场景、3D 资产与可玩的游戏原型。"
+        en: "I build game experiences around original core mechanics and especially enjoy 3D modeling and creating materials.",
+        zh: "我从原创核心玩法出发设计整款游戏，尤其喜欢为角色和场景做 3D 建模与材质。"
       },
       about: {
         "en": [
@@ -2338,15 +2338,20 @@ window.PROJECTS = [
       if (p.single) a.addEventListener("click", function (e) { e.preventDefault(); openLightbox(IMG + p.cover, L(p.title) + " · " + L(p.sub) + " · " + p.copyright); });
       grid.appendChild(a);
     });
-    document.getElementById("hero-name").textContent = state.mode === "game" ? gameText("GAME DESIGN", "游戏设计") : gameText("Haoqing (Justin) Pan", "潘昊卿");
-    document.querySelector(".hero .hello").textContent = state.mode === "game" ? gameText("HAOQING PAN / PORTFOLIO 02", "潘昊卿 / 作品集 02") : t("hello");
-    document.getElementById("tagline").textContent = L(SITE.modes[state.mode].tagline);
-    document.querySelectorAll(".mode-switch button").forEach(function (b) {
+    var hero = document.querySelector(".hero");
+    var headline = document.getElementById("hero-name");
+    var tagline = document.getElementById("tagline");
+    var modeSwitch = hero.querySelector(".mode-switch");
+    headline.textContent = state.mode === "game" ? gameText("GAME DESIGN", "游戏设计") : gameText("Haoqing (Justin) Pan", "潘昊卿");
+    hero.querySelector(".hello").textContent = state.mode === "game" ? gameText("HAOQING PAN / PORTFOLIO 02", "潘昊卿 / 作品集 02") : t("hello");
+    tagline.textContent = L(SITE.modes[state.mode].tagline);
+    (state.mode === "art" ? modeSwitch : headline).after(tagline);
+    modeSwitch.querySelectorAll("button").forEach(function (b) {
       var on = b.dataset.mode === state.mode;
       b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
     });
     document.body.dataset.mode = state.mode;
-    renderIndustrialHome(document.querySelector(".hero"), grid);
+    renderIndustrialHome(hero, grid);
     renderAbout();
   }
   function renderAbout() {

@@ -223,15 +223,20 @@
       if (p.single) a.addEventListener("click", function (e) { e.preventDefault(); openLightbox(IMG + p.cover, L(p.title) + " · " + L(p.sub) + " · " + p.copyright); });
       grid.appendChild(a);
     });
-    document.getElementById("hero-name").textContent = state.mode === "game" ? gameText("GAME DESIGN", "游戏设计") : gameText("Haoqing (Justin) Pan", "潘昊卿");
-    document.querySelector(".hero .hello").textContent = state.mode === "game" ? gameText("HAOQING PAN / PORTFOLIO 02", "潘昊卿 / 作品集 02") : t("hello");
-    document.getElementById("tagline").textContent = L(SITE.modes[state.mode].tagline);
-    document.querySelectorAll(".mode-switch button").forEach(function (b) {
+    var hero = document.querySelector(".hero");
+    var headline = document.getElementById("hero-name");
+    var tagline = document.getElementById("tagline");
+    var modeSwitch = hero.querySelector(".mode-switch");
+    headline.textContent = state.mode === "game" ? gameText("GAME DESIGN", "游戏设计") : gameText("Haoqing (Justin) Pan", "潘昊卿");
+    hero.querySelector(".hello").textContent = state.mode === "game" ? gameText("HAOQING PAN / PORTFOLIO 02", "潘昊卿 / 作品集 02") : t("hello");
+    tagline.textContent = L(SITE.modes[state.mode].tagline);
+    (state.mode === "art" ? modeSwitch : headline).after(tagline);
+    modeSwitch.querySelectorAll("button").forEach(function (b) {
       var on = b.dataset.mode === state.mode;
       b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
     });
     document.body.dataset.mode = state.mode;
-    renderIndustrialHome(document.querySelector(".hero"), grid);
+    renderIndustrialHome(hero, grid);
     renderAbout();
   }
   function renderAbout() {
