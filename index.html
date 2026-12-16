@@ -873,7 +873,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "twig", cat: "industrial", year: 2026, team: "solo", cover: "twig-hd-05.jpg", fit: "contain",
+    id: "twig", cat: "industrial", year: 2026, team: "solo", cover: "twig-hd-05.jpg", cardCover: "twig-hd-01.jpg", fit: "contain",
     title: { en: "Twig", zh: "Twig" },
     sub: { en: "Moldable phone stand", zh: "可塑形手机支架" },
     context: { en: "SCAD · IDUS 718", zh: "SCAD · IDUS 718" },
@@ -2378,7 +2378,7 @@ window.PROJECTS = [
       var a = el("a", { class: "card", href: "#p/" + p.id });
       a.style.animationDelay = (i * 60) + "ms";
       a.innerHTML =
-        '<div class="thumb' + (p.fit === "contain" ? " contain" : "") + '">' + imageTag(p.cover, "thumb", L(p.title), i === 0 && state.mode !== "industrial") +
+        '<div class="thumb' + (p.fit === "contain" ? " contain" : "") + '">' + imageTag(p.cardCover || p.cover, "thumb", L(p.title), i === 0 && state.mode !== "industrial") +
         '<span class="copy-tag">' + esc(p.copyright) + "</span></div>" +
         '<div class="card-body"><div class="card-title">' + esc(L(p.title)) + "</div>" +
         '<div class="card-sub">' + esc(L(p.sub)) + "</div>" +
