@@ -25,12 +25,12 @@ window.SITE = {
       },
       about: {
         "en": [
-          "I grew up loving toys, especially model kits. My favorite part is watching a pile of parts become something I can hold and play with. I’m just as curious about how the pieces fit together and what makes a joint move.",
-          "I bring that curiosity into sketching, 3D modeling, and physical prototyping. I think about how each step of assembly feels, how the finished toy feels in your hands, and what you can do with it once it’s built."
+          "I grew up building model kits, and that’s where I first got curious about how parts fit together and move. When I design a product, I start by observing who will use it, how it fits into their day, and what could make it easier to use.",
+          "I sketch different approaches, then use 3D models and physical prototypes to test size, feel, and how the parts work together. I consider materials, manufacturing processes, and cost as I refine the design, so the product feels right in use and can be made as intended."
         ],
         "zh": [
-          "我从小就喜欢玩具，尤其是拼装玩具。把一堆零件一点点装成可以把玩的玩具，是我最享受的过程。我也总想弄清楚，零件为什么这样连接，关节又是怎么动起来的。",
-          "设计玩具时，我会把这种好奇心带到草图、3D 建模和实物原型里。我在意拼装时每一步是否顺手，也在意玩具装好后拿在手里是什么感觉、还能怎么玩。"
+          "小时候拼装玩具时，我总想弄清楚零件是怎么连接、怎么动起来的。现在做产品设计，我会先观察谁在用、在什么场景下用，以及哪些地方可以做得更顺手。",
+          "我先用草图比较不同方案，再通过 3D 建模和实物原型验证尺寸、手感和结构。我也会把材料、制造工艺和成本放进设计取舍里，让产品用起来顺手，也能按设计落地。"
         ]
       }
     },
