@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="game-fullscreen.css">
+<script src="game-fullscreen.js" defer></script>
 <title>Reclaim the Colors</title>
 <style>
   body { margin: 0; min-height: 100dvh; background: #25211f; color: #f5f0e5; font: 1rem system-ui, sans-serif; }
@@ -13,6 +15,16 @@
   button[aria-pressed="true"] { color: #25211f; background: #f2c14e; }
   iframe { display: block; width: 100%; border: 0; aspect-ratio: 16 / 9; max-height: 78dvh; background: #1c1917; }
   p { margin: .65rem 0; line-height: 1.5; }
+  .is-expanded iframe { height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; }
+  @media (pointer: coarse) { main { width: min(100% - 1rem, 80rem); } }
+  @media (min-aspect-ratio: 2 / 1) and (max-height: 560px) {
+    .game-shell.is-expanded {
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
+      column-gap: 6px;
+    }
+    .game-shell.is-expanded iframe { grid-area: 1 / 1; }
+    .game-shell.is-expanded .game-view-toolbar { grid-area: 1 / 2; align-self: start; }
+  }
 </style>
 <main>
   <nav aria-label="Portfolio and language">
@@ -21,7 +33,13 @@
     <button type="button" data-lang="zh" lang="zh">中文</button>
   </nav>
   <p id="controls"></p>
-  <iframe src="games/reclaim-the-colors/index.html" title="Reclaim the Colors" allow="autoplay"></iframe>
+  <div class="game-shell" data-game-shell style="--game-view-bg: #1f1e1b">
+  <div class="game-view-toolbar" data-game-toolbar hidden>
+    <button class="game-view-toggle" type="button" data-fullscreen-toggle></button>
+    <p class="game-view-hint" data-orientation-hint></p>
+  </div>
+    <iframe src="games/reclaim-the-colors/index.html" title="Reclaim the Colors" allow="autoplay; fullscreen 'none'"></iframe>
+  </div>
   <footer>
     <a id="source" href="games/reclaim-the-colors/README.md">Source and AI credits</a>
     <a id="license" href="games/reclaim-the-colors/FONT-LICENSE-OFL.txt">Font license</a>
