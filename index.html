@@ -725,6 +725,16 @@ window.SITE = {
       tagline: {
         en: "Collectible, playable toys and products, from research and sketches to 3D models and prototypes.",
         zh: "设计可收藏、好玩的玩具与产品，从调研、草图一路做到 3D 建模和实物原型。"
+      },
+      about: {
+        "en": [
+          "I grew up loving toys, especially model kits. My favorite part is watching a pile of parts become something I can hold and play with. I’m just as curious about how the pieces fit together and what makes a joint move.",
+          "I bring that curiosity into sketching, 3D modeling, and physical prototyping. I think about how each step of assembly feels, how the finished toy feels in your hands, and what you can do with it once it’s built."
+        ],
+        "zh": [
+          "我从小就喜欢玩具，尤其是拼装玩具。把一堆零件一点点装成可以把玩的玩具，是我最享受的过程。我也总想弄清楚，零件为什么这样连接，关节又是怎么动起来的。",
+          "设计玩具时，我会把这种好奇心带到草图、3D 建模和实物原型里。我在意拼装时每一步是否顺手，也在意玩具装好后拿在手里是什么感觉、还能怎么玩。"
+        ]
       }
     },
     game: {
@@ -733,6 +743,16 @@ window.SITE = {
       tagline: {
         en: "Game environments, 3D assets and playable prototypes.",
         zh: "游戏场景、3D 资产与可玩的游戏原型。"
+      },
+      about: {
+        "en": [
+          "When I play games, I pay close attention to what makes the mechanics fun. I’m especially drawn to RPGs. In open worlds, I like taking my time, discovering how the setting works and piecing together the story as I explore.",
+          "When I make games, I start with an original mechanic and think about what players do, what choices they make, and why they’d want to try again. I also enjoy 3D modeling and material work, shaping characters and environments that support how the game plays."
+        ],
+        "zh": [
+          "玩游戏时，我最在意的是玩法本身有没有趣。我尤其喜欢 RPG，也喜欢按自己的节奏慢慢逛开放世界，在探索中了解它的世界观和故事。",
+          "自己做游戏时，我喜欢从原创的核心玩法入手，琢磨玩家会做什么、会怎样选择，以及为什么还想再试一次。我也喜欢做 3D 建模和材质，让角色与场景的视觉细节和玩法相互呼应。"
+        ]
       }
     },
     art: {
@@ -2151,7 +2171,7 @@ window.PROJECTS = [
       b.textContent = L(SITE.modes[b.dataset.mode].label);
     });
     document.getElementById("footer-copy").textContent = "© 2026 Haoqing (Justin) Pan. " + t("footer");
-    renderAbout(); renderChannels();
+    renderChannels();
   }
 
   /* ---------- home ---------- */
@@ -2300,9 +2320,11 @@ window.PROJECTS = [
     });
     document.body.dataset.mode = state.mode;
     renderIndustrialHome(document.querySelector(".hero"), grid);
+    renderAbout();
   }
   function renderAbout() {
-    document.getElementById("about-text").innerHTML = SITE.about[state.lang].map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    var bio = SITE.modes[state.mode].about || SITE.about;
+    document.getElementById("about-text").innerHTML = L(bio).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
     document.getElementById("edu").innerHTML = SITE.education.map(function (e) {
       return "<li><b>" + esc(L(e.school)) + "</b><span>" + esc(L(e.degree)) + "</span><br><span>" + esc(L(e.years)) + "</span></li>";
     }).join("");

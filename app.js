@@ -82,7 +82,7 @@
       b.textContent = L(SITE.modes[b.dataset.mode].label);
     });
     document.getElementById("footer-copy").textContent = "© 2026 Haoqing (Justin) Pan. " + t("footer");
-    renderAbout(); renderChannels();
+    renderChannels();
   }
 
   /* ---------- home ---------- */
@@ -231,9 +231,11 @@
     });
     document.body.dataset.mode = state.mode;
     renderIndustrialHome(document.querySelector(".hero"), grid);
+    renderAbout();
   }
   function renderAbout() {
-    document.getElementById("about-text").innerHTML = SITE.about[state.lang].map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    var bio = SITE.modes[state.mode].about || SITE.about;
+    document.getElementById("about-text").innerHTML = L(bio).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
     document.getElementById("edu").innerHTML = SITE.education.map(function (e) {
       return "<li><b>" + esc(L(e.school)) + "</b><span>" + esc(L(e.degree)) + "</span><br><span>" + esc(L(e.years)) + "</span></li>";
     }).join("");
