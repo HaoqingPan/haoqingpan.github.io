@@ -125,7 +125,9 @@ a { color: inherit; }
 .form-err { color: #c0392b; font-size: 14px; min-height: 0; }
 .form-err:empty { display: none; }
 .form-note { color: var(--ink-3); font-size: 13px; }
-.channels { list-style: none; display: grid; gap: 12px; align-content: start; }
+.channels { display: grid; gap: 20px; align-content: start; }
+.channel-heading { margin-bottom: 8px; font-size: 15px; }
+.channel-list { display: grid; gap: 8px; list-style: none; }
 .channel {
   display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line);
   border-radius: 18px; padding: 16px 18px; text-decoration: none; width: 100%; text-align: left;
@@ -135,7 +137,8 @@ a { color: inherit; }
 .ch-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; flex: none; }
 .ch-icon svg { width: 22px; height: 22px; stroke: var(--ink); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ch-label { display: block; font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
-.ch-value { display: block; font-weight: 600; font-size: 15px; word-break: break-all; }
+.ch-value { display: block; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.ch-action { margin-left: auto; flex: none; color: var(--ink-2); font-size: 12px; }
 
 /* ---------- project page ---------- */
 #project-view { max-width: 1100px; margin: 0 auto; padding: 20px clamp(18px, 4vw, 48px) 40px; }

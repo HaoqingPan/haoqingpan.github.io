@@ -10,10 +10,13 @@ window.SITE = {
   contact: {
     email: "1425632349phq@gmail.com",
     phone: "+1 614-282-1568",
-    // Paste your LinkedIn profile URL and WeChat ID here.
-    // Empty values are hidden on the site.
-    linkedin: "",
-    wechat: ""
+    china: {
+      email: "1425632349@qq.com",
+      phone: "+86 133 8166 9231",
+      wechat: "13381669231",
+      qq: "1425632349"
+    },
+    linkedin: ""
   },
   modes: {
     industrial: {
