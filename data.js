@@ -20,8 +20,8 @@ window.SITE = {
       label: { en: "Industrial Designer", zh: "工业设计师" },
       short: { en: "Industrial", zh: "工业设计" },
       tagline: {
-        en: "Collectible, playable toys and products, from research and sketches to 3D models and prototypes.",
-        zh: "设计可收藏、好玩的玩具与产品，从调研、草图一路做到 3D 建模和实物原型。"
+        en: "I design products around how people use them, bringing the same attention to fit and feel that makes toy design my favorite kind of work.",
+        zh: "我从实际使用出发设计产品，尤其喜欢做玩具，也把其中对结构和手感的讲究带进每一个设计。"
       },
       about: {
         "en": [
@@ -38,8 +38,8 @@ window.SITE = {
       label: { en: "Game Designer", zh: "游戏设计师" },
       short: { en: "Game", zh: "游戏设计" },
       tagline: {
-        en: "Game environments, 3D assets and playable prototypes.",
-        zh: "游戏场景、3D 资产与可玩的游戏原型。"
+        en: "I build game experiences around original core mechanics and especially enjoy 3D modeling and creating materials.",
+        zh: "我从原创核心玩法出发设计整款游戏，尤其喜欢为角色和场景做 3D 建模与材质。"
       },
       about: {
         "en": [
