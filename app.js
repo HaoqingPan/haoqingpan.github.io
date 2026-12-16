@@ -232,7 +232,7 @@
       var a = el("a", { class: "card", href: "#p/" + p.id });
       a.style.animationDelay = (i * 60) + "ms";
       a.innerHTML =
-        '<div class="thumb' + (p.fit === "contain" ? " contain" : "") + '">' + imageTag(p.cover, "thumb", L(p.title), i === 0 && state.mode !== "industrial") +
+        '<div class="thumb' + (p.fit === "contain" ? " contain" : "") + '">' + imageTag(p.cardCover || p.cover, "thumb", L(p.title), i === 0 && state.mode !== "industrial") +
         '<span class="copy-tag">' + esc(p.copyright) + "</span></div>" +
         '<div class="card-body"><div class="card-title">' + esc(L(p.title)) + "</div>" +
         '<div class="card-sub">' + esc(L(p.sub)) + "</div>" +

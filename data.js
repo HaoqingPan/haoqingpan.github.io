@@ -171,7 +171,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "twig", cat: "industrial", year: 2026, team: "solo", cover: "twig-hd-05.jpg", fit: "contain",
+    id: "twig", cat: "industrial", year: 2026, team: "solo", cover: "twig-hd-05.jpg", cardCover: "twig-hd-01.jpg", fit: "contain",
     title: { en: "Twig", zh: "Twig" },
     sub: { en: "Moldable phone stand", zh: "可塑形手机支架" },
     context: { en: "SCAD · IDUS 718", zh: "SCAD · IDUS 718" },
