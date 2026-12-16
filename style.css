@@ -148,6 +148,9 @@ a { color: inherit; }
 .p-title { font-size: clamp(38px, 6.4vw, 76px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
 .p-sub { font-size: clamp(18px, 2.2vw, 23px); color: var(--ink-2); margin-top: 8px; }
 .p-head .chips { margin-top: 18px; }
+.case-summary { margin: 0 0 24px; padding-left: 14px; border-left: 3px solid var(--accent); }
+.case-summary h2 { font-size: 1rem; margin-bottom: 4px; }
+.case-summary p { max-width: 66ch; color: var(--ink-2); }
 .credit {
   display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line);
   border-left: 5px solid var(--accent); border-radius: 0 16px 16px 0; padding: 14px 18px; font-size: 15px;

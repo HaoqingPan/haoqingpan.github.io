@@ -22,7 +22,7 @@ window.SITE = {
     industrial: {
       label: { en: "Industrial Designer", zh: "工业设计师" },
       short: { en: "Industrial", zh: "工业设计" },
-      heroLabel: { en: "Toy & Industrial Design", zh: "玩具与工业设计" },
+      heroLabel: { en: "Industrial Design", zh: "工业设计" },
       tagline: {
         en: "I design products around how they’ll be used, bringing the care for structure and feel that I love in toy design to every project.",
         zh: "我会从实际使用的场景出发设计产品，尤其喜欢玩具设计，也会把其中对结构和手感的讲究带进每一个设计。"
@@ -102,6 +102,10 @@ window.PROJECTS = [
     id: "orato", cat: "industrial", year: 2025, team: "team", cover: "orato-01.jpg",
     title: { en: "Orato", zh: "Orato" },
     sub: { en: "Tactile companion for public speaking", zh: "演讲焦虑触感辅助器" },
+    summary: {
+      en: "After surveying 42 people and observing speakers, Yile Wu and I paired a ring-style slide control with a squeezable grip so speakers could still gesture. We used a full-scale prototype to check whether the thumb could comfortably reach the controls.",
+      zh: "收集 42 份问卷并观察演讲后，我和吴宜乐把戒指式翻页控制与可挤压的握把结合，希望演讲者操作时仍能自然做手势。我们用等比例原型检查拇指能否够到按键。"
+    },
     context: { en: "SCAD · IDUS 713", zh: "SCAD · IDUS 713" },
     members: [
       { name: {"en":"Haoqing (Justin) Pan","zh":"潘昊卿（Haoqing Pan）"}, role: {"en":"Research, concept design, CAD modeling, rendering and physical prototyping","zh":"调研、概念设计、CAD 建模、渲染与实物原型"} },
@@ -1053,6 +1057,10 @@ window.PROJECTS = [
     "sub": {
       "en": "Short-form puzzle adventure · AI-assisted development",
       "zh": "短篇解谜冒险 · AI 辅助开发"
+    },
+    "summary": {
+      "en": "I limited the available tools so players had to choose between restoring color by hand and finding mechanisms that restore larger areas. When three playtesters missed the village windows, I added brief glows that appear one at a time every 25 seconds.",
+      "zh": "我限制了工具的用量，让玩家决定是自己一点点恢复颜色，还是寻找能成片复色的机关。试玩时，3 位玩家错过了夜晚村庄的窗户机关，于是我让窗户每隔 25 秒依次泛起微光。"
     },
     "context": {
       "en": "SCAD · GAME714",

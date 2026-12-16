@@ -376,14 +376,16 @@
         esc(variant(p.videoPoster || p.cover, "detail")) + '" aria-label="' + esc(L(p.title)) + '"><source src="' + IMG + esc(p.video) +
         '" type="video/mp4"></video><figcaption>' + esc(p.copyright) + '</figcaption></figure></section>' :
         figure(p.cover, p, "cover-priority")) + "</div>";
+    var summary = p.summary ? '<section class="case-summary"><h2>' +
+      gameText("Design summary", "设计摘要") + '</h2><p>' + esc(L(p.summary)) + "</p></section>" : "";
     var attribution = renderTeam(p) +
       '<div class="credit"><b>' + t("credit") + "</b><span>" +
       (p.credit ? esc(L(p.credit)) + "<br>" : "") + esc(p.copyright) + "</span></div>";
     var h = '<button type="button" class="back" id="back">← ' + t("back") + "</button>" +
       '<div class="p-head"><h1 class="p-title">' + esc(L(p.title)) + '</h1><p class="p-sub">' + esc(L(p.sub)) + "</p>" +
       '<div class="chips">' + chips(p) + "</div></div>" +
-      (p.cat === "game" ? playable + cover + '<div class="game-detail-meta">' + gameMeta(p) + '</div>' + attribution :
-        attribution + cover);
+      (p.cat === "game" ? playable + summary + cover + '<div class="game-detail-meta">' + gameMeta(p) + '</div>' + attribution :
+        summary ? summary + cover + attribution : attribution + cover);
     (p.sections || []).forEach(function (s) {
       h += '<section class="sec"><h2>' + esc(L(s.h)) + "</h2><p>" + esc(L(s.p)) + "</p>";
       if (s.imgs && s.imgs.length) {
