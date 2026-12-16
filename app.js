@@ -88,7 +88,7 @@
   /* ---------- home ---------- */
   function chips(p) {
     var h = "";
-    if (p.year) h += '<span class="chip">' + p.year + "</span>";
+    if (p.year && p.cat !== "game") h += '<span class="chip">' + p.year + "</span>";
     if (p.context) h += '<span class="chip">' + esc(L(p.context)) + "</span>";
     if (p.cat !== "art") h += '<span class="chip ' + (p.team === "team" ? "team" : "") + '">' + t(p.team === "team" ? "team" : "solo") + "</span>";
     return h;
@@ -105,6 +105,7 @@
       [gameText("Role", "职责"), L(g.role)],
       [gameText("Project", "项目"), (p.team === "team" ? t("team") : t("solo"))],
       [gameText("Team size", "团队人数"), L(g.teamSize)],
+      [gameText("Completed", "完成时间"), L(g.completion) || (p.year ? String(p.year) : "")],
       [L(g.contextLabel) || gameText("Context", "课程"), L(p.context)]
     ];
     return '<dl class="game-meta">' + rows.filter(function(r){return r[1];}).map(function(r){
@@ -163,7 +164,7 @@
       var b = el("button",{type:"button",class:"game-select", "data-project":p.id, "aria-controls":"game-preview"},
         '<span class="game-select-num">' + String(i+1).padStart(2,"0") + '</span>' +
         imageTag(p.cover, "thumb", "", i === 0 && compact.matches) + '<span class="game-select-copy"><strong>' + esc(L(p.title)) +
-        '</strong><small>' + esc(L(p.sub)) + '</small>' + (p.coverNote ? '<small class="game-cover-note">' + esc(L(p.coverNote)) + '</small>' : '') + '</span><span class="game-chevron game-pixel-arrow" aria-hidden="true"></span>');
+        '</strong><small>' + esc(L(p.sub)) + (p.year ? ' · ' + p.year : '') + '</small>' + (p.coverNote ? '<small class="game-cover-note">' + esc(L(p.coverNote)) + '</small>' : '') + '</span><span class="game-chevron game-pixel-arrow" aria-hidden="true"></span>');
       b.addEventListener("click",function(){
         if (compact.matches) { location.hash = "p/" + p.id; return; }
         select(p, true);
@@ -297,6 +298,13 @@
     }
     return '<figure class="fig ' + (extraClass || "") + '" data-src="' + esc(IMG + src) + '">' + imageTag(src, "detail", L(p.title), extraClass === "cover-priority") + '<figcaption>' + esc(p.copyright) + "</figcaption></figure>";
   }
+  function renderTeam(p) {
+    if (!p.members || !p.members.length) return "";
+    return '<section class="project-team"><h2>' + gameText("Team & contributions", "团队与分工") +
+      '</h2><dl>' + p.members.map(function (member) {
+        return '<div><dt>' + esc(L(member.name)) + '</dt><dd>' + esc(L(member.role)) + '</dd></div>';
+      }).join("") + '</dl></section>';
+  }
   function renderProject(p) {
     var v = document.getElementById("project-view");
     var list = PROJECTS.filter(function (x) { return x.cat === p.cat && !x.single; });
@@ -305,7 +313,9 @@
       '<div class="p-head"><h1 class="p-title">' + esc(L(p.title)) + '</h1><p class="p-sub">' + esc(L(p.sub)) + "</p>" +
       '<div class="chips">' + chips(p) + "</div></div>" +
       (p.cat === "game" ? '<div class="game-detail-meta">' + gameMeta(p) + '</div>' : '') +
-      '<div class="credit"><b>' + t("credit") + "</b><span>" + esc(L(p.credit)) + "<br>" + esc(p.copyright) + "</span></div>" +
+      renderTeam(p) +
+      '<div class="credit"><b>' + t("credit") + "</b><span>" +
+      (p.credit ? esc(L(p.credit)) + "<br>" : "") + esc(p.copyright) + "</span></div>" +
       (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + (p.playIntro ? esc(L(p.playIntro)) : gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。")) + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '') +
       '<div class="p-cover">' + (p.cat === "game" && p.video ?
         '<section class="game-showcase"><h2>' + gameText("Video showcase","视频展示") +
