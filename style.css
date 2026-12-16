@@ -150,6 +150,17 @@ a { color: inherit; }
   border-left: 5px solid var(--accent); border-radius: 0 16px 16px 0; padding: 14px 18px; font-size: 15px;
 }
 .credit b { white-space: nowrap; }
+.project-team {
+  margin-bottom: 12px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); font-size: 15px;
+}
+.project-team h2 { font-size: 1rem; margin-bottom: 6px; }
+.project-team dl > div { padding: 8px 0; border-top: 1px solid var(--line); }
+.project-team dt { font-weight: 650; overflow-wrap: anywhere; }
+.project-team dd { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+@media (min-width: 641px) {
+  .project-team dl > div { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr); gap: 12px; }
+}
 .p-cover { margin: 28px 0 8px; }
 .sec { margin-top: 54px; }
 .sec h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 10px; }

@@ -98,10 +98,10 @@ window.PROJECTS = [
     title: { en: "Orato", zh: "Orato" },
     sub: { en: "Tactile companion for public speaking", zh: "演讲焦虑触感辅助器" },
     context: { en: "SCAD · IDUS 713", zh: "SCAD · IDUS 713" },
-    credit: {
-      en: "2-person team: Haoqing Pan and Yile Wu. My role: research, concepts, CAD, rendering and physical prototypes.",
-      zh: "2 人团队：Haoqing Pan、Yile Wu。我负责：调研、概念、CAD 建模、渲染和实物原型。"
-    },
+    members: [
+      { name: {"en":"Haoqing (Justin) Pan","zh":"潘昊卿（Haoqing Pan）"}, role: {"en":"Research, concept design, CAD modeling, rendering and physical prototyping","zh":"调研、概念设计、CAD 建模、渲染与实物原型"} },
+      { name: "Yile Wu", role: {"en":"Team member","zh":"团队成员"} }
+    ],
     copyright: "© 2025 Haoqing (Justin) Pan & Yile Wu",
     sections: [
       { h: { en: "The problem", zh: "问题" },
@@ -293,7 +293,7 @@ window.PROJECTS = [
   {
     "id": "melody-temple",
     "cat": "game",
-    "year": null,
+    "year": 2026,
     "team": "team",
     "cover": "melody-menu.webp",
     "coverNote": {
@@ -333,9 +333,12 @@ window.PROJECTS = [
         "zh": "比赛"
       }
     },
+    "members": [
+      { "name": {"en":"Haoqing (Justin) Pan","zh":"潘昊卿（Haoqing Pan）"}, "role": {"en":"Environment and enemy modeling and materials, including environment materials in UE5","zh":"场景与敌人建模及材质制作，在 UE5 中实现场景材质"} }
+    ],
     "credit": {
-      "en": "Five-member competition team. My contribution: environment and enemy modeling and materials; environment materials implemented in UE5. Scene concepts: team-defined direction, GPT-assisted visualization. Gameplay, UI, character artwork, audio and other production are team work.",
-      "zh": "五人比赛团队作品。本人贡献：场景与敌人建模及材质制作，场景材质在 UE5 中实现。场景概念：团队确定方向，GPT 辅助可视化。游戏机制、界面、角色立绘、音频等为团队成果。"
+      "en": "The five-person team developed the gameplay, UI, character illustrations and audio. The team set the visual direction for the environments, with ChatGPT assisting in concept visualization.",
+      "zh": "五人团队共同完成游戏机制、界面、角色立绘和音频等内容。场景概念由团队确定方向，ChatGPT 辅助可视化。"
     },
     "copyright": "Melody Temple · Team Project",
     "sections": [
@@ -454,7 +457,7 @@ window.PROJECTS = [
   {
     "id": "toy-riot",
     "cat": "game",
-    "year": null,
+    "year": 2026,
     "team": "team",
     "cover": "assets/img/toy-riot-cover.webp",
     "video": "assets/img/toy-riot-gameplay.mp4",
@@ -472,6 +475,7 @@ window.PROJECTS = [
       "zh": "SCAD · GAME 712"
     },
     "game": {
+      "completion": {"en":"May 2026","zh":"2026 年 5 月"},
       "type": {
         "en": "Endless wave survival / Twin-stick shooter",
         "zh": "无限波次生存 / 双摇杆射击"
@@ -486,9 +490,13 @@ window.PROJECTS = [
         "zh": "2 人团队"
       }
     },
+    "members": [
+      { "name": {"en":"Haoqing (Justin) Pan","zh":"潘昊卿（Haoqing Pan）"}, "role": {"en":"Character modeling, environment art and game UI","zh":"角色建模、场景美术与游戏 UI"} },
+      { "name": "Chaohong Hu", "role": {"en":"Programming","zh":"程序开发"} }
+    ],
     "credit": {
-      "en": "Haoqing (Justin) Pan: character modeling, environments and UI. Chaohong Hu: programming. The game's credits also list Mesh AI and ChatGPT for art, Map TrackMarkers and Weapon Bullet VFX for effects, and Freesound for audio.",
-      "zh": "潘昊卿（Haoqing / Justin Pan）：角色建模、场景制作与游戏 UI。Chaohong Hu：程序。游戏内署名还列出美术辅助工具 Mesh AI 与 ChatGPT、特效 Map TrackMarkers 与 Weapon Bullet VFX，以及音效来源 Freesound。"
+      "en": "Game credits include Mesh AI and ChatGPT for art assistance, Map TrackMarkers and Weapon Bullet VFX for effects, and Freesound for audio.",
+      "zh": "游戏内署名还列出美术辅助工具 Mesh AI 与 ChatGPT、特效 Map TrackMarkers 与 Weapon Bullet VFX，以及音效来源 Freesound。"
     },
     "copyright": "Toy Riot · SCAD GAME 712 team project",
     "sections": [
@@ -828,10 +836,11 @@ window.PROJECTS = [
       "zh": "生物机械怪兽设计 · 硬表面三维建模"
     },
     "context": {
-      "en": "SCAD · GAME730 · Fall 2026",
-      "zh": "SCAD · GAME730 · 2026 秋季"
+      "en": "SCAD · GAME730",
+      "zh": "SCAD · GAME730"
     },
     "game": {
+      "completion": {"en":"Fall 2026","zh":"2026 年秋季"},
       "type": {
         "en": "Creature design / 3D character asset",
         "zh": "怪兽角色设计 / 三维角色资产"
@@ -1034,10 +1043,11 @@ window.PROJECTS = [
       "zh": "短篇解谜冒险 · AI 辅助开发"
     },
     "context": {
-      "en": "SCAD · GAME714 · Fall 2026",
-      "zh": "SCAD · GAME714 · 2026 秋季"
+      "en": "SCAD · GAME714",
+      "zh": "SCAD · GAME714"
     },
     "game": {
+      "completion": {"en":"Fall 2026","zh":"2026 年秋季"},
       "type": {
         "en": "Browser puzzle adventure",
         "zh": "网页解谜冒险"
