@@ -205,18 +205,17 @@ window.PROJECTS = [
     highlights: [
       {
         h: { en: "48 sketches, three directions", zh: "从 48 张草图筛到三个方向" },
-        p: { en: "I narrowed 48 mechanical kaiju sketches to three directions and used the same basic frame to compare silhouettes and play features.", zh: "我从 48 张机械怪兽草图里选出三个方向，再让它们共用同一套基础骨架，比较轮廓和把玩方式。" },
+        p: { en: "I narrowed 48 mechanical kaiju sketches to three directions, comparing their silhouettes and play features at similar body proportions.", zh: "我从 48 张机械怪兽草图中选出三个方向，在相近的身体比例下比较轮廓和把玩方式。" },
         imgs: ["cbk-thumbnails-48.jpg"]
       },
       {
-        h: { en: "A shared inner skeleton", zh: "共用内部骨架" },
-        p: { en: "I designed a shared skeleton with common joint connections so the armor could be swapped while the figure stayed poseable.", zh: "我用内部骨架统一关节和连接方式，让人偶在保留可动性的同时可以更换外甲。" },
-        imgs: ["cbk-volume-drawing.jpg", "cross-black-king-pose.mp4"]
+        h: { en: "An internal frame and consistent connections", zh: "内骨架与连接设计" },
+        p: { en: "My goal was to give the figure an articulated frame beneath the armor and use the same way of attaching parts wherever possible. That would simplify assembly and make future part swaps easier.", zh: "我希望在外甲下设计一套可动的内骨架，并尽量让不同部件用同一种方式连接到骨架上，方便拆装，也为今后更换部件留出余地。" }
       },
       {
         h: { en: "From CAD to a physical prototype", zh: "从 CAD 到实物原型" },
-        p: { en: "After refining the armor over the skeleton in CAD, I 3D-printed the prototype and showed it with pose animations at the CCAD thesis exhibition.", zh: "我在 CAD 中围绕骨架调整外甲，再把它做成 3D 打印原型，和姿态演示一起带到 CCAD 毕业设计展。" },
-        imgs: ["cross-black-king-hd-exhibition.jpg"]
+        p: { en: "I refined the figure in CAD, 3D-printed a prototype, and presented it at the CCAD thesis exhibition alongside an animation showing the figure in different poses.", zh: "我在 CAD 中推敲人偶的造型，再将方案做成 3D 打印原型。CCAD 毕业设计展上，我展出了实物原型和展示不同姿势的动画。" },
+        imgs: ["cross-black-king-hd-exhibition.jpg", "cross-black-king-pose.mp4"]
       }
     ],
     sections: [
@@ -229,24 +228,27 @@ window.PROJECTS = [
              zh: "通过市场调研和用户问卷确定方向后，我先画了 48 个机械怪兽的缩略草图，探索不同的武器、尾巴和轮廓，其中包括陆地、海洋、天空和太空作战等不同版本。" },
         imgs: ["cbk-thumbnails-48.jpg"] },
       { h: { en: "Three directions", zh: "三个方向" },
-        p: { en: "The strongest ideas became three directions on the same base frame. Normal: Godzilla-like, with interactive points and mech shapes. SP Weapon: specialized weapons, creative but risked looking strange. F Type: a different monster base with its own unique features.",
-             zh: "最好的几个想法被整理成三个方向，都建立在同一个基础骨架上。Normal：接近哥斯拉的体型，带有可互动部位和机甲造型。SP Weapon：特化武器，有创意但可能显得奇怪。F Type：换成不同的怪兽原型，加入独特的特征。" },
+        p: { en: "The strongest ideas became three directions, explored at similar body proportions. Normal: Godzilla-like, with interactive points and mech shapes. SP Weapon: specialized weapons, creative but risked looking strange. F Type: a different monster base with its own unique features.",
+             zh: "我从草图中挑出三个方向，在相近的身体比例下继续推敲。Normal：接近哥斯拉的体型，带有可互动部位和机甲造型。SP Weapon：特化武器，有创意但可能显得奇怪。F Type：换成不同的怪兽原型，加入独特的特征。" },
         imgs: ["cbk-dir-normal.jpg", "cbk-dir-sp-weapon.jpg", "cbk-dir-f-type.jpg"] },
+      { h: { en: "Form and proportion references", zh: "形体与比例参考" },
+        p: { en: "The block model and the multi-view drawing helped me compare the figure’s overall volumes, proportions, and silhouette before developing the armor details.",
+             zh: "我用简化的体块模型和多视图图纸推敲人偶的整体体量、比例与轮廓，再继续细化外甲。" },
+        imgs: ["cbk-volume-model.jpg", "cbk-volume-drawing.jpg"] },
       { h: { en: "Developing the details", zh: "细节推敲" },
-        p: { en: "Each direction was refined over the base frame, testing play features such as missile pods, beam blades, chest lasers, spike missiles, claws and three-toed feet.",
-             zh: "每个方向都在基础骨架上继续细化，测试各种可玩的功能，比如导弹舱、光束刃、胸部激光、尖刺导弹、爪子和三趾脚。" },
+        p: { en: "Using the form studies as a reference, I refined each direction and explored play features such as missile pods, beam blades, chest lasers, spike missiles, claws and three-toed feet.",
+             zh: "我以形体研究为参考继续细化各个方向，探索导弹舱、光束刃、胸部激光、尖刺导弹、爪子和三趾脚等把玩细节。" },
         imgs: ["cbk-iteration-1.jpg", "cbk-iteration-2.jpg", "cbk-iteration-3.jpg", "cbk-iteration-4.jpg", "cbk-iteration-5.jpg"] },
       { h: { en: "Part studies and critique", zh: "部件推敲与评图" },
         p: { en: "I then broke the figure into parts (head, arms, tail, torso and legs) and drew several options for each. The sheets were pinned up for class critique, where classmates marked their favorites, and the most-voted parts were combined into the final design.",
              zh: "接着我把人偶拆成头部、手臂、尾巴、躯干和腿部，每个部位画了多个方案。这些草图贴在墙上进行课堂评图，同学们在喜欢的方案上做标记，得票最多的部件最终组合成了定稿设计。" },
         imgs: ["cbk-parts-1.jpg", "cbk-parts-2.jpg", "cbk-parts-3.jpg", "cbk-critique-board.jpg", "cbk-critique-votes.jpg"] },
-      { h: { en: "Design tenets and inner skeleton", zh: "设计原则与内部骨架" },
-        p: { en: "Four tenets guided the figure. Customize: parts are exchangeable and easy to split from or assemble onto the main body. Modular: parts share the same joints and connections, so they are easy to make and manufacture. Articulating: joints move and curve, so the toy can hold many poses and looks. Interactive: playful features that customers can touch and enjoy. An inner skeleton system makes this possible, increasing articulation and letting parts and joints be customized.",
-             zh: "四条原则指导了这个人偶的设计。可定制：零件可以替换，能方便地从主体上拆下或装上。模块化：零件共用相同的关节和连接方式，便于制作和量产。可动：关节可以活动和弯曲，摆出各种姿势和造型。可互动：加入顾客可以触摸、把玩的趣味功能。实现这些的关键是内部骨架系统，它提升了可动性，也让零件和关节都可以定制。" },
-        imgs: ["cbk-volume-model.jpg", "cbk-volume-drawing.jpg"] },
+      { h: { en: "Design goals for the internal frame", zh: "内骨架的设计目标" },
+        p: { en: "I wanted the figure to be customizable, modular, poseable, and enjoyable to handle. My approach was to design an internal frame with movable joints, then make the attachment method for the outer parts as consistent as practical. That would reduce the number of different connections and make it easier to take the figure apart or replace parts later.",
+             zh: "我希望人偶兼顾可定制、模块化、可动与把玩体验。我的构想是在外甲下设计一套带可动关节的内骨架，同时尽量统一外部部件接到骨架上的方式，减少不同接口的数量，为拆装和后续换件留出余地。" } },
       { h: { en: "CAD, render and prototype", zh: "建模、渲染与原型" },
-        p: { en: "The armor was modeled in CAD over the skeleton and refined through several rounds, then 3D-printed as a prototype. The planned material is shiny hard PVC, durable and affordable for family products, with a metallic coating that gives a strong, heavy mechanical feel, and ABS for the joints. With the inner skeleton, the figure can hold fighting, running and beam-firing poses. Final renders and product animations were created for the thesis presentation.",
-             zh: "外甲在 CAD 中基于骨架建模，经过多轮修改后 3D 打印出原型。计划使用的材料是有光泽的硬质 PVC，耐用又便宜，适合家庭消费产品，表面加金属色涂装，营造厚重、坚固的机械感；关节部分使用 ABS。有了内部骨架，人偶可以摆出战斗、奔跑和发射光束等姿势。最终渲染图和产品动画为毕业答辩制作。" },
+        p: { en: "I refined the figure’s armor in CAD over several rounds and 3D-printed a prototype. For production, I proposed gloss hard PVC with a metallic finish for the armor and ABS for the joints. The renders and pose animation show fighting, running, and beam-firing poses explored for the thesis presentation.",
+             zh: "我在 CAD 中多轮细化人偶的外甲，并制作了 3D 打印原型。量产方案设想用带金属色涂装的光泽硬质 PVC 制作外甲、用 ABS 制作关节。为毕业答辩制作的渲染和姿态动画展示了战斗、奔跑和发射光束等姿势。" },
         imgs: ["cross-black-king-turntable.mp4", "cbk-cad-process.jpg", "cbk-cad-render.jpg", "cbk-render-1.jpg", "cbk-render-2.jpg", "cbk-render-3.jpg", "cbk-render-4.jpg", "cross-black-king-08.jpg"] },
       { h: { en: "Thesis exhibition", zh: "毕业设计展" },
         p: { en: "Cross Black King was shown at the CCAD senior thesis exhibition with a project poster, the product animation and the 3D-printed prototype.",
