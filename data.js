@@ -16,7 +16,7 @@ window.SITE = {
       wechat: "13381669231",
       qq: "1425632349"
     },
-    linkedin: ""
+    linkedin: "https://www.linkedin.com/in/%E6%98%8A%E5%8D%BF-%E6%BD%98-54692a308/"
   },
   modes: {
     industrial: {
