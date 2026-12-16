@@ -100,7 +100,7 @@ window.PROJECTS = [
     context: { en: "SCAD · IDUS 713", zh: "SCAD · IDUS 713" },
     members: [
       { name: {"en":"Haoqing (Justin) Pan","zh":"潘昊卿（Haoqing Pan）"}, role: {"en":"Research, concept design, CAD modeling, rendering and physical prototyping","zh":"调研、概念设计、CAD 建模、渲染与实物原型"} },
-      { name: "Yile Wu", role: {"en":"Team member","zh":"团队成员"} }
+      { name: {"en":"Yile Wu","zh":"吴宜乐"}, role: {"en":"Contributed throughout the project, focusing on research, product design, modeling and rendering","zh":"参与项目各阶段，主要承担调研、产品设计、建模与效果图渲染"} }
     ],
     copyright: "© 2025 Haoqing (Justin) Pan & Yile Wu",
     sections: [
@@ -315,6 +315,7 @@ window.PROJECTS = [
       "zh": "金海豚比赛"
     },
     "game": {
+      "completion": {"en":"July 2026","zh":"2026 年 7 月"},
       "type": {
         "en": "3D action / Musical performance",
         "zh": "3D 动作演奏游戏"
@@ -334,11 +335,15 @@ window.PROJECTS = [
       }
     },
     "members": [
-      { "name": {"en":"Haoqing (Justin) Pan","zh":"潘昊卿（Haoqing Pan）"}, "role": {"en":"Environment and enemy modeling and materials, including environment materials in UE5","zh":"场景与敌人建模及材质制作，在 UE5 中实现场景材质"} }
+      { "name": {"en":"Haoqing (Justin) Pan","zh":"潘昊卿（Haoqing Pan）"}, "role": {"en":"Environment and enemy modeling and materials, including environment materials in UE5","zh":"场景与敌人建模及材质制作，在 UE5 中实现场景材质"} },
+      { "name": {"en":"Li Yijun","zh":"李亦君"}, "role": {"en":"Game design, project management and programming","zh":"项目策划、项目管理与程序开发"} },
+      { "name": {"en":"Yu Quanlin (Charlie)","zh":"余泉霖（Charlie）"}, "role": {"en":"Level design and programming","zh":"关卡策划与程序开发"} },
+      { "name": {"en":"Cai Longen","zh":"蔡龙恩"}, "role": {"en":"2D art and UI design","zh":"2D 美术与 UI 设计"} },
+      { "name": {"en":"Qirui","zh":"祺锐"}, "role": {"en":"Player character modeling, texturing and programming","zh":"主角建模、贴图与程序开发"} }
     ],
     "credit": {
-      "en": "The five-person team developed the gameplay, UI, character illustrations and audio. The team set the visual direction for the environments, with ChatGPT assisting in concept visualization.",
-      "zh": "五人团队共同完成游戏机制、界面、角色立绘和音频等内容。场景概念由团队确定方向，ChatGPT 辅助可视化。"
+      "en": "Audio was a team contribution. The team set the visual direction for the environments, with ChatGPT assisting in concept visualization.",
+      "zh": "音频由团队共同完成。场景概念由团队确定方向，ChatGPT 辅助可视化。"
     },
     "copyright": "Melody Temple · Team Project",
     "sections": [
@@ -840,7 +845,7 @@ window.PROJECTS = [
       "zh": "SCAD · GAME730"
     },
     "game": {
-      "completion": {"en":"Fall 2026","zh":"2026 年秋季"},
+      "completion": {"en":"November 2026","zh":"2026 年 11 月"},
       "type": {
         "en": "Creature design / 3D character asset",
         "zh": "怪兽角色设计 / 三维角色资产"
@@ -1047,7 +1052,7 @@ window.PROJECTS = [
       "zh": "SCAD · GAME714"
     },
     "game": {
-      "completion": {"en":"Fall 2026","zh":"2026 年秋季"},
+      "completion": {"en":"November 2026","zh":"2026 年 11 月"},
       "type": {
         "en": "Browser puzzle adventure",
         "zh": "网页解谜冒险"
