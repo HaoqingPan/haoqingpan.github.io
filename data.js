@@ -19,9 +19,10 @@ window.SITE = {
     industrial: {
       label: { en: "Industrial Designer", zh: "工业设计师" },
       short: { en: "Industrial", zh: "工业设计" },
+      heroLabel: { en: "Toy & Industrial Design", zh: "玩具与工业设计" },
       tagline: {
-        en: "I design products around how people use them, bringing the same attention to fit and feel that makes toy design my favorite kind of work.",
-        zh: "我从实际使用出发设计产品，尤其喜欢做玩具，也把其中对结构和手感的讲究带进每一个设计。"
+        en: "I design products around how they’ll be used, bringing the care for structure and feel that I love in toy design to every project.",
+        zh: "我会从实际使用的场景出发设计产品，尤其喜欢玩具设计，也会把其中对结构和手感的讲究带进每一个设计。"
       },
       about: {
         "en": [
@@ -37,9 +38,10 @@ window.SITE = {
     game: {
       label: { en: "Game Designer", zh: "游戏设计师" },
       short: { en: "Game", zh: "游戏设计" },
+      heroLabel: { en: "Game Design", zh: "游戏设计" },
       tagline: {
-        en: "I build game experiences around original core mechanics and especially enjoy 3D modeling and creating materials.",
-        zh: "我从原创核心玩法出发设计整款游戏，尤其喜欢为角色和场景做 3D 建模与材质。"
+        en: "I like coming up with original mechanics and putting them into the games I make, and I enjoy creating 3D models and materials.",
+        zh: "我喜欢构思原创玩法，并把它们带进自己做的游戏，也喜欢制作 3D 模型和材质资产。"
       },
       about: {
         "en": [
