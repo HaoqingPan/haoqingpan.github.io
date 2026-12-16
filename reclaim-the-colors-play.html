@@ -56,7 +56,9 @@
     const [back, controls, source, license, title] = copy[language];
     document.title = title;
     document.querySelector("iframe").title = title;
-    document.querySelector("#return").textContent = back;
+    const returnLink = document.querySelector("#return");
+    returnLink.textContent = back;
+    returnLink.href = "./?lang=" + language + "#p/reclaim-the-colors";
     document.querySelector("#controls").textContent = controls;
     document.querySelector("#source").textContent = source;
     document.querySelector("#license").textContent = license;
@@ -68,6 +70,12 @@
   const requested = new URLSearchParams(location.search).get("lang");
   const preferred = Object.hasOwn(copy, requested) ? requested : saved;
   setLanguage(preferred === "zh" ? "zh" : "en");
-  buttons.forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.lang)));
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const language = button.dataset.lang;
+    const url = new URL(location.href);
+    url.searchParams.set("lang", language);
+    history.replaceState(history.state, "", url);
+    setLanguage(language);
+  }));
 </script>
 </html>
