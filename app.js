@@ -184,6 +184,28 @@
     select(byId(selectedGame));
   }
 
+  function renderIndustrialHome(hero, grid) {
+    var oldFeature = hero.querySelector(".industrial-feature");
+    var oldTitle = document.getElementById("industrial-work-title");
+    if (oldFeature) oldFeature.remove();
+    if (oldTitle) oldTitle.remove();
+    if (state.mode !== "industrial") return;
+
+    var chinese = state.lang === "zh";
+    hero.querySelector(".hello").textContent = chinese ? "玩具与工业设计" : "Toy & Industrial Design";
+    grid.before(el("h2", { id: "industrial-work-title", class: "industrial-work-title" },
+      chinese ? "工业设计项目" : "Industrial Design Projects"));
+
+    var project = byId("cross-black-king");
+    if (!project || project.cat !== "industrial" || project.single) return;
+    var featured = el("a", { class: "industrial-feature", href: "#p/" + project.id });
+    featured.innerHTML = '<div class="industrial-feature-image">' + imageTag(project.cover, "detail", "", true) +
+      '</div><div class="industrial-feature-caption"><div><strong>' + esc(L(project.title)) +
+      '</strong><small>' + esc(L(project.sub)) + '</small></div>' +
+      '<span class="industrial-feature-arrow" aria-hidden="true">↗</span></div>';
+    hero.appendChild(featured);
+  }
+
   function renderGrid() {
     var grid = document.getElementById("grid");
     grid.innerHTML = "";
@@ -192,7 +214,7 @@
       var a = el("a", { class: "card", href: "#p/" + p.id });
       a.style.animationDelay = (i * 60) + "ms";
       a.innerHTML =
-        '<div class="thumb' + (p.fit === "contain" ? " contain" : "") + '">' + imageTag(p.cover, "thumb", L(p.title), i === 0) +
+        '<div class="thumb' + (p.fit === "contain" ? " contain" : "") + '">' + imageTag(p.cover, "thumb", L(p.title), i === 0 && state.mode !== "industrial") +
         '<span class="copy-tag">' + esc(p.copyright) + "</span></div>" +
         '<div class="card-body"><div class="card-title">' + esc(L(p.title)) + "</div>" +
         '<div class="card-sub">' + esc(L(p.sub)) + "</div>" +
@@ -208,6 +230,7 @@
       b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
     });
     document.body.dataset.mode = state.mode;
+    renderIndustrialHome(document.querySelector(".hero"), grid);
   }
   function renderAbout() {
     document.getElementById("about-text").innerHTML = SITE.about[state.lang].map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
