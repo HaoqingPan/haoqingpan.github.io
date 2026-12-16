@@ -88,7 +88,7 @@ window.SITE = {
   },
   education: [
     { school: { en: "Savannah College of Art and Design (SCAD)", zh: "萨凡纳艺术与设计学院（SCAD）" },
-      degree: { en: "M.A. Industrial Design · M.A. Game Development", zh: "工业设计硕士 · 游戏开发硕士" },
+      degree: { en: "M.A. in Industrial Design · M.A. in Interactive Design and Game Development", zh: "工业设计硕士 · 交互设计与游戏开发硕士" },
       years: { en: "2024 – 2027 (expected)", zh: "2024 – 2027（预计）" } },
     { school: { en: "Columbus College of Art & Design (CCAD)", zh: "哥伦布艺术与设计学院（CCAD）" },
       degree: { en: "B.F.A. Industrial Design, cum laude", zh: "工业设计学士，优等毕业（Cum Laude）" },
@@ -211,7 +211,7 @@ window.PROJECTS = [
       {
         h: { en: "A shared inner skeleton", zh: "共用内部骨架" },
         p: { en: "I designed a shared skeleton with common joint connections so the armor could be swapped while the figure stayed poseable.", zh: "我用内部骨架统一关节和连接方式，让人偶在保留可动性的同时可以更换外甲。" },
-        imgs: ["cbk-volume-model.jpg", "cbk-volume-drawing.jpg"]
+        imgs: ["cbk-volume-drawing.jpg", "cross-black-king-pose.mp4"]
       },
       {
         h: { en: "From CAD to a physical prototype", zh: "从 CAD 到实物原型" },
@@ -247,7 +247,7 @@ window.PROJECTS = [
       { h: { en: "CAD, render and prototype", zh: "建模、渲染与原型" },
         p: { en: "The armor was modeled in CAD over the skeleton and refined through several rounds, then 3D-printed as a prototype. The planned material is shiny hard PVC, durable and affordable for family products, with a metallic coating that gives a strong, heavy mechanical feel, and ABS for the joints. With the inner skeleton, the figure can hold fighting, running and beam-firing poses. Final renders and product animations were created for the thesis presentation.",
              zh: "外甲在 CAD 中基于骨架建模，经过多轮修改后 3D 打印出原型。计划使用的材料是有光泽的硬质 PVC，耐用又便宜，适合家庭消费产品，表面加金属色涂装，营造厚重、坚固的机械感；关节部分使用 ABS。有了内部骨架，人偶可以摆出战斗、奔跑和发射光束等姿势。最终渲染图和产品动画为毕业答辩制作。" },
-        imgs: ["cross-black-king-pose.mp4", "cross-black-king-turntable.mp4", "cbk-cad-process.jpg", "cbk-cad-render.jpg", "cbk-render-1.jpg", "cbk-render-2.jpg", "cbk-render-3.jpg", "cbk-render-4.jpg", "cross-black-king-08.jpg"] },
+        imgs: ["cross-black-king-turntable.mp4", "cbk-cad-process.jpg", "cbk-cad-render.jpg", "cbk-render-1.jpg", "cbk-render-2.jpg", "cbk-render-3.jpg", "cbk-render-4.jpg", "cross-black-king-08.jpg"] },
       { h: { en: "Thesis exhibition", zh: "毕业设计展" },
         p: { en: "Cross Black King was shown at the CCAD senior thesis exhibition with a project poster, the product animation and the 3D-printed prototype.",
              zh: "Cross Black King 在 CCAD 本科毕业设计展上展出，现场展示了项目海报、产品动画和 3D 打印原型。" },
