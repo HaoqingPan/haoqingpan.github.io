@@ -245,11 +245,8 @@ body[data-mode="game"] .brand:hover .badge { background: var(--game-cyan); trans
 body[data-mode="game"] .hero { max-width: 1320px; margin: auto; text-align: left; padding: 76px clamp(18px,4vw,48px) 40px; position: relative; }
 body[data-mode="game"] .hero::before { content:""; position:absolute; inset: 20px 0 0; pointer-events:none; opacity:.16; background-image: linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(90deg,transparent,#000 70%,transparent); }
 body[data-mode="game"] .hero > * { position:relative; }
-body[data-mode="game"] .hello, body[data-mode="game"] .game-kicker, body[data-mode="game"] .game-index { font: 600 12px/1.5 ui-monospace,Consolas,monospace; letter-spacing:.11em; color:var(--game-cyan); }
-body[data-mode="game"] .name { font-size:clamp(38px,7vw,88px); letter-spacing:.025em; line-height:1.08; }
-body[data-mode="game"] .tagline { margin: 18px 0 0; }
-body[data-mode="game"] .mode-switch { border-radius:6px; padding:4px; background:var(--bg); }
-body[data-mode="game"] .mode-switch button { border-radius:3px; }
+body[data-mode="game"] .game-kicker, body[data-mode="game"] .game-index { font: 600 12px/1.5 ui-monospace,Consolas,monospace; letter-spacing:.11em; color:var(--game-cyan); }
+body[data-mode="game"] .mode-switch { background:var(--bg); }
 body[data-mode="game"] .mode-switch button.on { color:#0b0f19; background:var(--accent); transform:none; }
 body[data-mode="game"] .lang { border-radius:6px; }
 body[data-mode="game"] .lang button { border-radius:3px; }
@@ -420,32 +417,33 @@ body[data-mode="industrial"] .hero {
   padding: clamp(36px, 5vw, 70px) clamp(18px, 4vw, 48px) clamp(42px, 6vw, 78px);
   text-align: left;
 }
-body[data-mode="industrial"] .hero .hello {
+body:is([data-mode="industrial"], [data-mode="game"]) .hero .hello {
   grid-area: label;
   align-self: end;
   margin: 0 0 14px;
   padding-left: 12px;
   border-left: 3px solid var(--accent);
-  color: var(--industrial-orange-dark);
   font-size: clamp(12px, 1.2vw, 15px);
   font-weight: 800;
   letter-spacing: .07em;
   text-transform: uppercase;
 }
-body[data-mode="industrial"] .hero .name {
+body[data-mode="industrial"] .hero .hello { color: var(--industrial-orange-dark); }
+body[data-mode="game"] .hero .hello { color: var(--game-cyan); border-left-color: var(--game-cyan); }
+body:is([data-mode="industrial"], [data-mode="game"]) .hero .name {
   grid-area: name;
   font-size: clamp(46px, 6.3vw, 91px);
   line-height: .99;
   letter-spacing: -.055em;
 }
-html[lang="zh"] body[data-mode="industrial"] .hero .name { letter-spacing: -.015em; }
-body[data-mode="industrial"] .hero .tagline {
+html[lang="zh"] body:is([data-mode="industrial"], [data-mode="game"]) .hero .name { letter-spacing: -.015em; }
+body:is([data-mode="industrial"], [data-mode="game"]) .hero .tagline {
   grid-area: tagline;
   max-width: 39ch;
   margin: 20px 0 0;
   line-height: 1.65;
 }
-body[data-mode="industrial"] .hero .mode-switch {
+body:is([data-mode="industrial"], [data-mode="game"]) .hero .mode-switch {
   grid-area: modes;
   justify-self: start;
   justify-content: flex-start;
@@ -453,7 +451,7 @@ body[data-mode="industrial"] .hero .mode-switch {
   padding: 4px;
   border-radius: 5px;
 }
-body[data-mode="industrial"] .mode-switch button {
+body:is([data-mode="industrial"], [data-mode="game"]) .hero .mode-switch button {
   padding: 8px clamp(8px, 1vw, 15px);
   border-radius: 3px;
   font-size: 14px;
@@ -733,9 +731,10 @@ window.SITE = {
     industrial: {
       label: { en: "Industrial Designer", zh: "工业设计师" },
       short: { en: "Industrial", zh: "工业设计" },
+      heroLabel: { en: "Toy & Industrial Design", zh: "玩具与工业设计" },
       tagline: {
-        en: "I design products around how people use them, bringing the same attention to fit and feel that makes toy design my favorite kind of work.",
-        zh: "我从实际使用出发设计产品，尤其喜欢做玩具，也把其中对结构和手感的讲究带进每一个设计。"
+        en: "I design products around how they’ll be used, bringing the care for structure and feel that I love in toy design to every project.",
+        zh: "我会从实际使用的场景出发设计产品，尤其喜欢玩具设计，也会把其中对结构和手感的讲究带进每一个设计。"
       },
       about: {
         "en": [
@@ -751,9 +750,10 @@ window.SITE = {
     game: {
       label: { en: "Game Designer", zh: "游戏设计师" },
       short: { en: "Game", zh: "游戏设计" },
+      heroLabel: { en: "Game Design", zh: "游戏设计" },
       tagline: {
-        en: "I build game experiences around original core mechanics and especially enjoy 3D modeling and creating materials.",
-        zh: "我从原创核心玩法出发设计整款游戏，尤其喜欢为角色和场景做 3D 建模与材质。"
+        en: "I like coming up with original mechanics and putting them into the games I make, and I enjoy creating 3D models and materials.",
+        zh: "我喜欢构思原创玩法，并把它们带进自己做的游戏，也喜欢制作 3D 模型和材质资产。"
       },
       about: {
         "en": [
@@ -2308,7 +2308,6 @@ window.PROJECTS = [
     if (state.mode !== "industrial") return;
 
     var chinese = state.lang === "zh";
-    hero.querySelector(".hello").textContent = chinese ? "玩具与工业设计" : "Toy & Industrial Design";
     grid.before(el("h2", { id: "industrial-work-title", class: "industrial-work-title" },
       chinese ? "工业设计项目" : "Industrial Design Projects"));
 
@@ -2342,9 +2341,9 @@ window.PROJECTS = [
     var headline = document.getElementById("hero-name");
     var tagline = document.getElementById("tagline");
     var modeSwitch = hero.querySelector(".mode-switch");
-    headline.textContent = state.mode === "game" ? gameText("GAME DESIGN", "游戏设计") : gameText("Haoqing (Justin) Pan", "潘昊卿");
-    hero.querySelector(".hello").textContent = state.mode === "game" ? gameText("HAOQING PAN / PORTFOLIO 02", "潘昊卿 / 作品集 02") : t("hello");
-    tagline.textContent = L(SITE.modes[state.mode].tagline);
+    var mode = SITE.modes[state.mode];
+    hero.querySelector(".hello").textContent = L(mode.heroLabel) || t("hello");
+    tagline.textContent = L(mode.tagline);
     (state.mode === "art" ? modeSwitch : headline).after(tagline);
     modeSwitch.querySelectorAll("button").forEach(function (b) {
       var on = b.dataset.mode === state.mode;

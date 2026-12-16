@@ -193,7 +193,6 @@
     if (state.mode !== "industrial") return;
 
     var chinese = state.lang === "zh";
-    hero.querySelector(".hello").textContent = chinese ? "玩具与工业设计" : "Toy & Industrial Design";
     grid.before(el("h2", { id: "industrial-work-title", class: "industrial-work-title" },
       chinese ? "工业设计项目" : "Industrial Design Projects"));
 
@@ -227,9 +226,9 @@
     var headline = document.getElementById("hero-name");
     var tagline = document.getElementById("tagline");
     var modeSwitch = hero.querySelector(".mode-switch");
-    headline.textContent = state.mode === "game" ? gameText("GAME DESIGN", "游戏设计") : gameText("Haoqing (Justin) Pan", "潘昊卿");
-    hero.querySelector(".hello").textContent = state.mode === "game" ? gameText("HAOQING PAN / PORTFOLIO 02", "潘昊卿 / 作品集 02") : t("hello");
-    tagline.textContent = L(SITE.modes[state.mode].tagline);
+    var mode = SITE.modes[state.mode];
+    hero.querySelector(".hello").textContent = L(mode.heroLabel) || t("hello");
+    tagline.textContent = L(mode.tagline);
     (state.mode === "art" ? modeSwitch : headline).after(tagline);
     modeSwitch.querySelectorAll("button").forEach(function (b) {
       var on = b.dataset.mode === state.mode;
