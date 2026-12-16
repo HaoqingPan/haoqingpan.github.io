@@ -90,7 +90,15 @@ function applyLanguage(){
  document.querySelector('#back-link').href='./?lang='+language+'#p/island-escape';
  refreshStartText();status.textContent=localize(lastStatus);
 }
-function setLanguage(value){if(value!=='en'&&value!=='zh')return;language=value;try{localStorage.setItem('lang',language)}catch(_){}applyLanguage()}
+function setLanguage(value){
+ if(value!=='en'&&value!=='zh')return;
+ language=value;
+ const url=new URL(location.href);
+ url.searchParams.set('lang',language);
+ history.replaceState(history.state,'',url);
+ try{localStorage.setItem('lang',language)}catch(_){}
+ applyLanguage();
+}
 
 const packKeys={"beach":["beach","bottle","rock","key"],"map":["ocean","lakeMap","plainMap","houseMap","beachMap","volcanoMap","mapOutline"],"plain":["plain","dirt","gem"],"house":["house","houseDoor","houseOpen"],"inside":["inside","shovel","shovelIcon","cabinet","cabinetOpen"],"volcano":["volcano","volcanoDoor","volcanoOpen"],"room":["room","wand","wandIcon"],"lake":["lake","boatLeft","boatRight"]};
 const loadedPacks=new Set(),pendingPacks=new Map(),packProgress={},packAttempt={},warmFailed=new Map();

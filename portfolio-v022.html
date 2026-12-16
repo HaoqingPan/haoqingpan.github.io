@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haoqing (Justin) Pan · Toy & Industrial Design Portfolio</title>
-<meta name="description" content="Portfolio of Haoqing (Justin) Pan: collectible toy and industrial design, game design and art.">
+<title>Haoqing (Justin) Pan · Design Portfolio</title>
+<meta name="description" content="Industrial design, game design, and artwork by Haoqing (Justin) Pan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haoqingpan.com/">
+<meta property="og:title" content="Haoqing (Justin) Pan · Design Portfolio">
+<meta property="og:description" content="Industrial design, game design, and artwork by Haoqing (Justin) Pan.">
+<meta property="og:image" content="https://haoqingpan.com/twig-hd-05.jpg">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="994">
+<meta property="og:image:alt" content="Twig, a poseable phone stand by Haoqing (Justin) Pan, holding a phone on a desk.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%231d1d1b%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-size=%2224%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22%23ebebe8%22 text-anchor=%22middle%22%3EHP%3C/text%3E%3C/svg%3E">
 <style>
 :root {
@@ -183,6 +192,8 @@ a { color: inherit; }
 .gallery .fig { break-inside: avoid; margin-bottom: 16px; }
 .fig { background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; display: block; }
 .fig img { width: 100%; height: auto; }
+.image-zoom { display: block; width: 100%; cursor: zoom-in; }
+.image-zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .fig figcaption, .p-cover figcaption { font-size: 12px; color: var(--ink-3); padding: 8px 12px; border-top: 1px solid var(--line); background: var(--card); }
 .p-cover .fig { cursor: zoom-in; }
 .next {
@@ -197,11 +208,14 @@ a { color: inherit; }
 
 /* ---------- lightbox ---------- */
 .lightbox {
-  position: fixed; inset: 0; z-index: 50; background: rgba(30,30,28,.92);
-  display: grid; place-items: center; padding: 24px;
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; border: 0; background: transparent; padding: 56px 24px 24px;
 }
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox::backdrop { background: rgba(30,30,28,.92); }
+body:has(.lightbox[open]) { overflow: hidden; }
 .lightbox figure { max-width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column; align-items: center; }
-.lightbox img { max-height: calc(100vh - 110px); width: auto; border-radius: 10px; background: #fff; }
+.lightbox img { max-height: calc(100dvh - 120px); width: auto; border-radius: 10px; background: #fff; }
 .lightbox figcaption { color: #e8e8e4; font-size: 14px; margin-top: 12px; text-align: center; }
 .lb-close { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 26px; line-height: 1; }
 .lb-close:hover { background: var(--accent); }
@@ -300,7 +314,7 @@ body[data-mode="game"] .game-selection-status {
 body[data-mode="game"] .game-library-layout { display:grid; grid-template-columns:minmax(230px, .85fr) minmax(0,2fr); gap:20px; align-items:start; }
 body[data-mode="game"] .game-selector { display:grid; gap:12px; }
 body[data-mode="game"] .game-select { display:grid; grid-template-columns:auto 1fr auto; width:100%; gap:9px; text-align:left; padding:12px; background:var(--card); border:1px solid var(--line); border-radius:4px; transition:border-color .18s, background .18s; }
-body[data-mode="game"] .game-select img { grid-column:1/-1; grid-row:2; width:100%; aspect-ratio:16/9; object-fit:contain; background:var(--bg); }
+body[data-mode="game"] .game-select img { grid-column:1/-1; grid-row:2; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:var(--bg); }
 body[data-mode="game"] .game-select-num { color:var(--ink-3); font:600 12px/1.6 ui-monospace,Consolas,monospace; }
 body[data-mode="game"] .game-select-copy { grid-column:2; grid-row:1; min-width:0; }
 body[data-mode="game"] .game-select-copy strong { display:block; font-size:16px; }
@@ -324,7 +338,7 @@ body[data-mode="game"] .game-preview::before, body[data-mode="game"] .game-previ
 body[data-mode="game"] .game-preview::before { top:-1px; left:-1px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
 body[data-mode="game"] .game-preview::after { bottom:-1px; right:-1px; border-bottom:2px solid var(--game-cyan); border-right:2px solid var(--game-cyan); }
 body[data-mode="game"] .game-preview-image { display:block; position:relative; background:var(--bg); }
-body[data-mode="game"] .game-preview-image img { width:100%; aspect-ratio:16/9; object-fit:contain; }
+body[data-mode="game"] .game-preview-image img { width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
 body[data-mode="game"] .game-preview-body { padding:clamp(18px,3vw,30px); }
 body[data-mode="game"] .game-preview-body h3 { font-size:clamp(25px,3vw,38px); line-height:1.2; margin:8px 0; }
 body[data-mode="game"] .game-preview-body p { color:var(--ink-2); }
@@ -702,13 +716,13 @@ body[data-mode="industrial"] .btn:hover { background: var(--industrial-orange-da
   <p id="footer-copy"></p>
 </footer>
 
-<div class="lightbox" id="lightbox" hidden>
-  <button type="button" class="lb-close" aria-label="Close">×</button>
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+  <button type="button" class="lb-close" aria-label="Close preview" autofocus>×</button>
   <figure>
     <img alt="" draggable="false">
     <figcaption></figcaption>
   </figure>
-</div>
+</dialog>
 
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -1342,7 +1356,7 @@ window.PROJECTS = [
   {
     "id": "cave-adventure",
     "cat": "game",
-    "year": null,
+    "year": 2026,
     "team": "solo",
     "cover": "cave-adventure-cover.jpg",
     "video": "cave-adventure.mp4",
@@ -1359,6 +1373,7 @@ window.PROJECTS = [
       "zh": "SCAD · GAME 712"
     },
     "game": {
+      "completion": {"en":"April 2026","zh":"2026 年 4 月"},
       "type": {
         "en": "Platformer / Level design",
         "zh": "平台闯关 / 关卡设计"
@@ -1373,7 +1388,7 @@ window.PROJECTS = [
       "en": "Solo project by Haoqing (Justin) Pan. Blueprint assistance: FISH and Professor Cookson. AI-assisted assets and UI; third-party audio and VFX credited below and in the video.",
       "zh": "潘昊卿个人项目。蓝图制作获得 FISH 与 Cookson 教授帮助。AI 辅助资产与界面，第三方音效与特效来源见下文及视频。"
     },
-    "copyright": "© Haoqing (Justin) Pan · credited assets retained by their owners",
+    "copyright": "© 2026 Haoqing (Justin) Pan · credited assets retained by their owners",
     "sections": [
       {
         "h": {
@@ -1410,7 +1425,7 @@ window.PROJECTS = [
   {
     "id": "epic-door",
     "cat": "game",
-    "year": null,
+    "year": 2026,
     "team": "solo",
     "cover": "epic-door-cover.jpg",
     "video": "epic-door.mp4",
@@ -1427,6 +1442,7 @@ window.PROJECTS = [
       "zh": "SCAD · GAME 710"
     },
     "game": {
+      "completion": {"en":"March 2026","zh":"2026 年 3 月"},
       "type": {
         "en": "Environment / Mechanical animation",
         "zh": "场景 / 机械动画"
@@ -1440,7 +1456,7 @@ window.PROJECTS = [
       "en": "Justin Pan · Assignment 6: Set Dressing. Third-party music, environment and VFX credits below and in the video.",
       "zh": "Justin Pan · Assignment 6: Set Dressing。第三方音乐、场景与特效来源见下文及视频。"
     },
-    "copyright": "© Haoqing (Justin) Pan · credited assets retained by their owners",
+    "copyright": "© 2026 Haoqing (Justin) Pan · credited assets retained by their owners",
     "sections": [
       {
         "h": {
@@ -1476,13 +1492,13 @@ window.PROJECTS = [
   },
 
   {
-    id: "coffee-shop", cat: "game", year: null, team: "solo", cover: "coffee-shop-01.jpg",
-    game: { type: { en: "Environment design", zh: "场景设计" }, tool: "Unreal Engine 5 · Maya · Substance Painter · Photoshop", role: { en: "Environment, assets & materials", zh: "场景、资产与材质" } },
+    id: "coffee-shop", cat: "game", year: 2025, team: "solo", cover: "coffee-shop-01.jpg",
+    game: { completion: {"en":"November 2025","zh":"2025 年 11 月"}, type: { en: "Environment design", zh: "场景设计" }, tool: "Unreal Engine 5 · Maya · Substance Painter · Photoshop", role: { en: "Environment, assets & materials", zh: "场景、资产与材质" } },
     title: { en: "The Coffee Shop", zh: "The Coffee Shop 咖啡店" },
     sub: { en: "Desert diorama in Unreal Engine 5", zh: "Unreal Engine 5 沙漠场景" },
     context: { en: "SCAD · GAME 505", zh: "SCAD · GAME 505" },
     credit: { en: "Individual project. Design by Haoqing (Justin) Pan.", zh: "个人项目。设计：Haoqing (Justin) Pan。" },
-    copyright: "© Haoqing (Justin) Pan",
+    copyright: "© 2025 Haoqing (Justin) Pan",
     sections: [
       {
         "h": {
@@ -1950,7 +1966,7 @@ window.PROJECTS = [
   {
     "id": "island-escape",
     "cat": "game",
-    "year": null,
+    "year": 2025,
     "team": "solo",
     "cover": "island-v032-map.webp",
     "title": {
@@ -1966,6 +1982,7 @@ window.PROJECTS = [
       "zh": "SCAD · ITGM 522"
     },
     "game": {
+      "completion": {"en":"November 2025","zh":"2025 年 11 月"},
       "type": {
         "en": "2D RPG / Puzzle adventure",
         "zh": "2D RPG / 解谜冒险"
@@ -2157,7 +2174,7 @@ window.PROJECTS = [
       chinaContact: "China", usContact: "United States", copy: "Copy", viewLinkedIn: "View profile",
       copied: "Copied", copyFailed: "Please copy manually", subject: "Portfolio message from ",
       footer: "All works shown are by Haoqing (Justin) Pan or the credited team. All rights reserved.",
-      inProgress: "In progress"
+      inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
     },
     zh: {
       brandName: "潘昊卿 Haoqing (Justin) Pan", navWork: "作品", navAbout: "关于我", navContact: "联系我",
@@ -2171,18 +2188,17 @@ window.PROJECTS = [
       chinaContact: "中国大陆", usContact: "美国", copy: "复制", viewLinkedIn: "查看个人主页",
       copied: "已复制", copyFailed: "请手动复制", subject: "来自作品集的留言：",
       footer: "本站展示的所有作品均由潘昊卿（Haoqing (Justin) Pan）或署名团队创作，保留所有权利。",
-      inProgress: "进行中"
+      inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
     }
   };
 
   var state = { lang: "en", mode: "industrial" };
-  try {
-    var q = new URLSearchParams(location.search).get("lang");
-    var saved = localStorage.getItem("lang");
-    if (q === "zh" || q === "en") state.lang = q;
-    else if (saved === "zh" || saved === "en") state.lang = saved;
-    else if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) state.lang = "zh";
-  } catch (e) {}
+  var requestedLanguage = new URLSearchParams(location.search).get("lang");
+  var savedLanguage;
+  try { savedLanguage = localStorage.getItem("lang"); } catch (e) {}
+  if (requestedLanguage === "zh" || requestedLanguage === "en") state.lang = requestedLanguage;
+  else if (savedLanguage === "zh" || savedLanguage === "en") state.lang = savedLanguage;
+  else if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) state.lang = "zh";
 
   function t(key) { return UI[state.lang][key]; }
   function L(v) { return v == null ? "" : (typeof v === "string" ? v : (v[state.lang] || v.en || "")); }
@@ -2199,7 +2215,13 @@ window.PROJECTS = [
   function applyText() {
     document.documentElement.lang = state.lang;
     document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
-    document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === state.lang); });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      var active = b.dataset.lang === state.lang;
+      b.classList.toggle("on", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    lb.setAttribute("aria-label", t("imagePreview"));
+    lbClose.setAttribute("aria-label", t("closePreview"));
     document.getElementById("hero-name").textContent = state.lang === "zh" ? "潘昊卿" : "Haoqing (Justin) Pan";
     document.querySelectorAll(".mode-switch button").forEach(function (b) {
       b.textContent = L(SITE.modes[b.dataset.mode].label);
@@ -2342,7 +2364,13 @@ window.PROJECTS = [
         '<div class="card-body"><div class="card-title">' + esc(L(p.title)) + "</div>" +
         '<div class="card-sub">' + esc(L(p.sub)) + "</div>" +
         '<div class="chips">' + chips(p) + "</div></div>";
-      if (p.single) a.addEventListener("click", function (e) { e.preventDefault(); openLightbox(IMG + p.cover, L(p.title) + " · " + L(p.sub) + " · " + p.copyright); });
+      if (p.single) {
+        a.setAttribute("aria-haspopup", "dialog");
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          openLightbox(IMG + p.cover, L(p.title) + " · " + L(p.sub) + " · " + p.copyright, L(p.title), a);
+        });
+      }
       grid.appendChild(a);
     });
     var hero = document.querySelector(".hero");
@@ -2350,6 +2378,7 @@ window.PROJECTS = [
     var tagline = document.getElementById("tagline");
     var modeSwitch = hero.querySelector(".mode-switch");
     var mode = SITE.modes[state.mode];
+    document.title = L(mode.heroLabel || mode.short) + " · Haoqing (Justin) Pan";
     hero.querySelector(".hello").textContent = L(mode.heroLabel) || t("hello");
     tagline.textContent = L(mode.tagline);
     (state.mode === "art" ? modeSwitch : headline).after(tagline);
@@ -2457,11 +2486,15 @@ window.PROJECTS = [
   });
 
   /* ---------- project page ---------- */
-  function figure(src, p, extraClass) {
+  function figure(src, p, extraClass, description) {
     if (/\.mp4$/i.test(src)) {
       return '<figure class="fig vid"><video src="' + esc(IMG + src) + '" poster="' + esc(IMG + variant(src.replace(/\.mp4$/i, ".jpg"), "detail")) + '" controls playsinline preload="none"></video><figcaption>' + esc(p.copyright) + "</figcaption></figure>";
     }
-    return '<figure class="fig ' + (extraClass || "") + '" data-src="' + esc(IMG + src) + '">' + imageTag(src, "detail", L(p.title), extraClass === "cover-priority") + '<figcaption>' + esc(p.copyright) + "</figcaption></figure>";
+    var label = description || L(p.title);
+    return '<figure class="fig ' + (extraClass || "") + '" data-src="' + esc(IMG + src) + '">' +
+      '<button type="button" class="image-zoom" aria-haspopup="dialog" aria-label="' + esc(t("openImage") + " " + label) + '">' +
+      imageTag(src, "detail", label, extraClass === "cover-priority") + '</button><figcaption>' + esc(p.copyright) +
+      "</figcaption></figure>";
   }
   function renderTeam(p) {
     if (!p.members || !p.members.length) return "";
@@ -2474,24 +2507,27 @@ window.PROJECTS = [
     var v = document.getElementById("project-view");
     var list = PROJECTS.filter(function (x) { return x.cat === p.cat && !x.single; });
     var nxt = list[(list.indexOf(p) + 1) % list.length];
-    var h = '<button type="button" class="back" id="back">← ' + t("back") + "</button>" +
-      '<div class="p-head"><h1 class="p-title">' + esc(L(p.title)) + '</h1><p class="p-sub">' + esc(L(p.sub)) + "</p>" +
-      '<div class="chips">' + chips(p) + "</div></div>" +
-      (p.cat === "game" ? '<div class="game-detail-meta">' + gameMeta(p) + '</div>' : '') +
-      renderTeam(p) +
-      '<div class="credit"><b>' + t("credit") + "</b><span>" +
-      (p.credit ? esc(L(p.credit)) + "<br>" : "") + esc(p.copyright) + "</span></div>" +
-      (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + (p.playIntro ? esc(L(p.playIntro)) : gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。")) + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '') +
-      '<div class="p-cover">' + (p.cat === "game" && p.video ?
+    var playable = (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + (p.playIntro ? esc(L(p.playIntro)) : gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。")) + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '');
+    var cover = '<div class="p-cover">' + (p.cat === "game" && p.video ?
         '<section class="game-showcase"><h2>' + gameText("Video showcase","视频展示") +
         '</h2><figure class="fig vid"><video controls playsinline preload="none" poster="' + IMG +
         esc(variant(p.videoPoster || p.cover, "detail")) + '" aria-label="' + esc(L(p.title)) + '"><source src="' + IMG + esc(p.video) +
         '" type="video/mp4"></video><figcaption>' + esc(p.copyright) + '</figcaption></figure></section>' :
         figure(p.cover, p, "cover-priority")) + "</div>";
+    var attribution = renderTeam(p) +
+      '<div class="credit"><b>' + t("credit") + "</b><span>" +
+      (p.credit ? esc(L(p.credit)) + "<br>" : "") + esc(p.copyright) + "</span></div>";
+    var h = '<button type="button" class="back" id="back">← ' + t("back") + "</button>" +
+      '<div class="p-head"><h1 class="p-title">' + esc(L(p.title)) + '</h1><p class="p-sub">' + esc(L(p.sub)) + "</p>" +
+      '<div class="chips">' + chips(p) + "</div></div>" +
+      (p.cat === "game" ? playable + cover + '<div class="game-detail-meta">' + gameMeta(p) + '</div>' + attribution :
+        attribution + cover);
     (p.sections || []).forEach(function (s) {
       h += '<section class="sec"><h2>' + esc(L(s.h)) + "</h2><p>" + esc(L(s.p)) + "</p>";
       if (s.imgs && s.imgs.length) {
-        h += '<div class="gallery' + (s.layout === "three" ? " melody-three" : s.imgs.length === 1 ? " one" : s.imgs.length === 2 || s.imgs.length === 4 ? " two" : "") + '">' + s.imgs.map(function (src) { return figure(src, p); }).join("") + "</div>";
+        h += '<div class="gallery' + (s.layout === "three" ? " melody-three" : s.imgs.length === 1 ? " one" : s.imgs.length === 2 || s.imgs.length === 4 ? " two" : "") + '">' + s.imgs.map(function (src, index) {
+          return figure(src, p, "", L(s.h) + (s.imgs.length > 1 ? " · " + (index + 1) : ""));
+        }).join("") + "</div>";
       }
       h += "</section>";
     });
@@ -2504,14 +2540,29 @@ window.PROJECTS = [
 
   /* ---------- lightbox ---------- */
   var lb = document.getElementById("lightbox");
-  function openLightbox(src, cap) {
-    lb.querySelector("img").src = src; lb.querySelector("figcaption").textContent = cap; lb.hidden = false;
+  var lbClose = lb.querySelector(".lb-close");
+  var lbImage = lb.querySelector("img");
+  var lbTrigger;
+  function openLightbox(src, cap, description, trigger) {
+    if (lb.open) return;
+    lbTrigger = trigger;
+    lbImage.src = src;
+    lbImage.alt = description;
+    lb.querySelector("figcaption").textContent = cap;
+    lb.showModal();
   }
-  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-close")) lb.hidden = true; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.hidden = true; });
+  lbClose.addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+  lb.addEventListener("close", function () {
+    lbImage.removeAttribute("src");
+    if (lbTrigger && lbTrigger.isConnected) lbTrigger.focus({preventScroll: true});
+    lbTrigger = null;
+  });
   document.getElementById("project-view").addEventListener("click", function (e) {
-    var f = e.target.closest(".fig");
-    if (f && !f.classList.contains("vid")) openLightbox(f.dataset.src, f.querySelector("figcaption").textContent);
+    var figure = e.target.closest(".fig[data-src]");
+    if (!figure) return;
+    var trigger = figure.querySelector(".image-zoom");
+    openLightbox(figure.dataset.src, figure.querySelector("figcaption").textContent, trigger.querySelector("img").alt, trigger);
   });
 
   /* ---------- routing ---------- */
@@ -2519,7 +2570,7 @@ window.PROJECTS = [
   function route() {
     var h = location.hash.replace(/^#/, "");
     var home = document.getElementById("home-view"), proj = document.getElementById("project-view");
-    lb.hidden = true;
+    if (lb.open) lb.close();
     if (h.indexOf("p/") === 0 && byId(h.slice(2)) && !byId(h.slice(2)).single) {
       var p = byId(h.slice(2));
       if (!home.hidden) lastHome = window.scrollY;
@@ -2531,7 +2582,6 @@ window.PROJECTS = [
     if (h === "game" || h === "art" || h === "industrial") state.mode = h;
     else state.mode = "industrial";
     proj.hidden = true; proj.innerHTML = ""; home.hidden = false;
-    document.title = "Haoqing (Justin) Pan · Toy & Industrial Design Portfolio";
     renderGrid();
     if (wasProject) window.scrollTo(0, lastHome);
   }
@@ -2543,6 +2593,9 @@ window.PROJECTS = [
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
       state.lang = b.dataset.lang;
+      var url = new URL(location.href);
+      url.searchParams.set("lang", state.lang);
+      history.replaceState(history.state, "", url);
       try { localStorage.setItem("lang", state.lang); } catch (e) {}
       applyText();
       var h = location.hash.replace(/^#/, "");

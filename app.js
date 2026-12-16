@@ -36,7 +36,7 @@
       chinaContact: "China", usContact: "United States", copy: "Copy", viewLinkedIn: "View profile",
       copied: "Copied", copyFailed: "Please copy manually", subject: "Portfolio message from ",
       footer: "All works shown are by Haoqing (Justin) Pan or the credited team. All rights reserved.",
-      inProgress: "In progress"
+      inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
     },
     zh: {
       brandName: "潘昊卿 Haoqing (Justin) Pan", navWork: "作品", navAbout: "关于我", navContact: "联系我",
@@ -50,18 +50,17 @@
       chinaContact: "中国大陆", usContact: "美国", copy: "复制", viewLinkedIn: "查看个人主页",
       copied: "已复制", copyFailed: "请手动复制", subject: "来自作品集的留言：",
       footer: "本站展示的所有作品均由潘昊卿（Haoqing (Justin) Pan）或署名团队创作，保留所有权利。",
-      inProgress: "进行中"
+      inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
     }
   };
 
   var state = { lang: "en", mode: "industrial" };
-  try {
-    var q = new URLSearchParams(location.search).get("lang");
-    var saved = localStorage.getItem("lang");
-    if (q === "zh" || q === "en") state.lang = q;
-    else if (saved === "zh" || saved === "en") state.lang = saved;
-    else if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) state.lang = "zh";
-  } catch (e) {}
+  var requestedLanguage = new URLSearchParams(location.search).get("lang");
+  var savedLanguage;
+  try { savedLanguage = localStorage.getItem("lang"); } catch (e) {}
+  if (requestedLanguage === "zh" || requestedLanguage === "en") state.lang = requestedLanguage;
+  else if (savedLanguage === "zh" || savedLanguage === "en") state.lang = savedLanguage;
+  else if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) state.lang = "zh";
 
   function t(key) { return UI[state.lang][key]; }
   function L(v) { return v == null ? "" : (typeof v === "string" ? v : (v[state.lang] || v.en || "")); }
@@ -78,7 +77,13 @@
   function applyText() {
     document.documentElement.lang = state.lang;
     document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
-    document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === state.lang); });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      var active = b.dataset.lang === state.lang;
+      b.classList.toggle("on", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    lb.setAttribute("aria-label", t("imagePreview"));
+    lbClose.setAttribute("aria-label", t("closePreview"));
     document.getElementById("hero-name").textContent = state.lang === "zh" ? "潘昊卿" : "Haoqing (Justin) Pan";
     document.querySelectorAll(".mode-switch button").forEach(function (b) {
       b.textContent = L(SITE.modes[b.dataset.mode].label);
@@ -221,7 +226,13 @@
         '<div class="card-body"><div class="card-title">' + esc(L(p.title)) + "</div>" +
         '<div class="card-sub">' + esc(L(p.sub)) + "</div>" +
         '<div class="chips">' + chips(p) + "</div></div>";
-      if (p.single) a.addEventListener("click", function (e) { e.preventDefault(); openLightbox(IMG + p.cover, L(p.title) + " · " + L(p.sub) + " · " + p.copyright); });
+      if (p.single) {
+        a.setAttribute("aria-haspopup", "dialog");
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          openLightbox(IMG + p.cover, L(p.title) + " · " + L(p.sub) + " · " + p.copyright, L(p.title), a);
+        });
+      }
       grid.appendChild(a);
     });
     var hero = document.querySelector(".hero");
@@ -229,6 +240,7 @@
     var tagline = document.getElementById("tagline");
     var modeSwitch = hero.querySelector(".mode-switch");
     var mode = SITE.modes[state.mode];
+    document.title = L(mode.heroLabel || mode.short) + " · Haoqing (Justin) Pan";
     hero.querySelector(".hello").textContent = L(mode.heroLabel) || t("hello");
     tagline.textContent = L(mode.tagline);
     (state.mode === "art" ? modeSwitch : headline).after(tagline);
@@ -336,11 +348,15 @@
   });
 
   /* ---------- project page ---------- */
-  function figure(src, p, extraClass) {
+  function figure(src, p, extraClass, description) {
     if (/\.mp4$/i.test(src)) {
       return '<figure class="fig vid"><video src="' + esc(IMG + src) + '" poster="' + esc(IMG + variant(src.replace(/\.mp4$/i, ".jpg"), "detail")) + '" controls playsinline preload="none"></video><figcaption>' + esc(p.copyright) + "</figcaption></figure>";
     }
-    return '<figure class="fig ' + (extraClass || "") + '" data-src="' + esc(IMG + src) + '">' + imageTag(src, "detail", L(p.title), extraClass === "cover-priority") + '<figcaption>' + esc(p.copyright) + "</figcaption></figure>";
+    var label = description || L(p.title);
+    return '<figure class="fig ' + (extraClass || "") + '" data-src="' + esc(IMG + src) + '">' +
+      '<button type="button" class="image-zoom" aria-haspopup="dialog" aria-label="' + esc(t("openImage") + " " + label) + '">' +
+      imageTag(src, "detail", label, extraClass === "cover-priority") + '</button><figcaption>' + esc(p.copyright) +
+      "</figcaption></figure>";
   }
   function renderTeam(p) {
     if (!p.members || !p.members.length) return "";
@@ -353,24 +369,27 @@
     var v = document.getElementById("project-view");
     var list = PROJECTS.filter(function (x) { return x.cat === p.cat && !x.single; });
     var nxt = list[(list.indexOf(p) + 1) % list.length];
-    var h = '<button type="button" class="back" id="back">← ' + t("back") + "</button>" +
-      '<div class="p-head"><h1 class="p-title">' + esc(L(p.title)) + '</h1><p class="p-sub">' + esc(L(p.sub)) + "</p>" +
-      '<div class="chips">' + chips(p) + "</div></div>" +
-      (p.cat === "game" ? '<div class="game-detail-meta">' + gameMeta(p) + '</div>' : '') +
-      renderTeam(p) +
-      '<div class="credit"><b>' + t("credit") + "</b><span>" +
-      (p.credit ? esc(L(p.credit)) + "<br>" : "") + esc(p.copyright) + "</span></div>" +
-      (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + (p.playIntro ? esc(L(p.playIntro)) : gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。")) + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '') +
-      '<div class="p-cover">' + (p.cat === "game" && p.video ?
+    var playable = (p.play ? '<section class="game-play-panel"><div><h2>' + gameText("Playable web adaptation","网页版试玩") + '</h2><p>' + (p.playIntro ? esc(L(p.playIntro)) : gameText("Explore the island in your browser. The game loads only when opened.","在浏览器中探索小岛，点击后才加载游戏。")) + '</p></div><a class="game-cta" href="' + esc(p.play + (p.play.indexOf('?')>=0?'&':'?') + 'lang=' + state.lang) + '">' + gameText("▶ Play game","▶ 开始试玩") + '</a></section>' : '');
+    var cover = '<div class="p-cover">' + (p.cat === "game" && p.video ?
         '<section class="game-showcase"><h2>' + gameText("Video showcase","视频展示") +
         '</h2><figure class="fig vid"><video controls playsinline preload="none" poster="' + IMG +
         esc(variant(p.videoPoster || p.cover, "detail")) + '" aria-label="' + esc(L(p.title)) + '"><source src="' + IMG + esc(p.video) +
         '" type="video/mp4"></video><figcaption>' + esc(p.copyright) + '</figcaption></figure></section>' :
         figure(p.cover, p, "cover-priority")) + "</div>";
+    var attribution = renderTeam(p) +
+      '<div class="credit"><b>' + t("credit") + "</b><span>" +
+      (p.credit ? esc(L(p.credit)) + "<br>" : "") + esc(p.copyright) + "</span></div>";
+    var h = '<button type="button" class="back" id="back">← ' + t("back") + "</button>" +
+      '<div class="p-head"><h1 class="p-title">' + esc(L(p.title)) + '</h1><p class="p-sub">' + esc(L(p.sub)) + "</p>" +
+      '<div class="chips">' + chips(p) + "</div></div>" +
+      (p.cat === "game" ? playable + cover + '<div class="game-detail-meta">' + gameMeta(p) + '</div>' + attribution :
+        attribution + cover);
     (p.sections || []).forEach(function (s) {
       h += '<section class="sec"><h2>' + esc(L(s.h)) + "</h2><p>" + esc(L(s.p)) + "</p>";
       if (s.imgs && s.imgs.length) {
-        h += '<div class="gallery' + (s.layout === "three" ? " melody-three" : s.imgs.length === 1 ? " one" : s.imgs.length === 2 || s.imgs.length === 4 ? " two" : "") + '">' + s.imgs.map(function (src) { return figure(src, p); }).join("") + "</div>";
+        h += '<div class="gallery' + (s.layout === "three" ? " melody-three" : s.imgs.length === 1 ? " one" : s.imgs.length === 2 || s.imgs.length === 4 ? " two" : "") + '">' + s.imgs.map(function (src, index) {
+          return figure(src, p, "", L(s.h) + (s.imgs.length > 1 ? " · " + (index + 1) : ""));
+        }).join("") + "</div>";
       }
       h += "</section>";
     });
@@ -383,14 +402,29 @@
 
   /* ---------- lightbox ---------- */
   var lb = document.getElementById("lightbox");
-  function openLightbox(src, cap) {
-    lb.querySelector("img").src = src; lb.querySelector("figcaption").textContent = cap; lb.hidden = false;
+  var lbClose = lb.querySelector(".lb-close");
+  var lbImage = lb.querySelector("img");
+  var lbTrigger;
+  function openLightbox(src, cap, description, trigger) {
+    if (lb.open) return;
+    lbTrigger = trigger;
+    lbImage.src = src;
+    lbImage.alt = description;
+    lb.querySelector("figcaption").textContent = cap;
+    lb.showModal();
   }
-  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-close")) lb.hidden = true; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.hidden = true; });
+  lbClose.addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+  lb.addEventListener("close", function () {
+    lbImage.removeAttribute("src");
+    if (lbTrigger && lbTrigger.isConnected) lbTrigger.focus({preventScroll: true});
+    lbTrigger = null;
+  });
   document.getElementById("project-view").addEventListener("click", function (e) {
-    var f = e.target.closest(".fig");
-    if (f && !f.classList.contains("vid")) openLightbox(f.dataset.src, f.querySelector("figcaption").textContent);
+    var figure = e.target.closest(".fig[data-src]");
+    if (!figure) return;
+    var trigger = figure.querySelector(".image-zoom");
+    openLightbox(figure.dataset.src, figure.querySelector("figcaption").textContent, trigger.querySelector("img").alt, trigger);
   });
 
   /* ---------- routing ---------- */
@@ -398,7 +432,7 @@
   function route() {
     var h = location.hash.replace(/^#/, "");
     var home = document.getElementById("home-view"), proj = document.getElementById("project-view");
-    lb.hidden = true;
+    if (lb.open) lb.close();
     if (h.indexOf("p/") === 0 && byId(h.slice(2)) && !byId(h.slice(2)).single) {
       var p = byId(h.slice(2));
       if (!home.hidden) lastHome = window.scrollY;
@@ -410,7 +444,6 @@
     if (h === "game" || h === "art" || h === "industrial") state.mode = h;
     else state.mode = "industrial";
     proj.hidden = true; proj.innerHTML = ""; home.hidden = false;
-    document.title = "Haoqing (Justin) Pan · Toy & Industrial Design Portfolio";
     renderGrid();
     if (wasProject) window.scrollTo(0, lastHome);
   }
@@ -422,6 +455,9 @@
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
       state.lang = b.dataset.lang;
+      var url = new URL(location.href);
+      url.searchParams.set("lang", state.lang);
+      history.replaceState(history.state, "", url);
       try { localStorage.setItem("lang", state.lang); } catch (e) {}
       applyText();
       var h = location.hash.replace(/^#/, "");

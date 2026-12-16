@@ -627,7 +627,7 @@ window.PROJECTS = [
   {
     "id": "cave-adventure",
     "cat": "game",
-    "year": null,
+    "year": 2026,
     "team": "solo",
     "cover": "cave-adventure-cover.jpg",
     "video": "cave-adventure.mp4",
@@ -644,6 +644,7 @@ window.PROJECTS = [
       "zh": "SCAD · GAME 712"
     },
     "game": {
+      "completion": {"en":"April 2026","zh":"2026 年 4 月"},
       "type": {
         "en": "Platformer / Level design",
         "zh": "平台闯关 / 关卡设计"
@@ -658,7 +659,7 @@ window.PROJECTS = [
       "en": "Solo project by Haoqing (Justin) Pan. Blueprint assistance: FISH and Professor Cookson. AI-assisted assets and UI; third-party audio and VFX credited below and in the video.",
       "zh": "潘昊卿个人项目。蓝图制作获得 FISH 与 Cookson 教授帮助。AI 辅助资产与界面，第三方音效与特效来源见下文及视频。"
     },
-    "copyright": "© Haoqing (Justin) Pan · credited assets retained by their owners",
+    "copyright": "© 2026 Haoqing (Justin) Pan · credited assets retained by their owners",
     "sections": [
       {
         "h": {
@@ -695,7 +696,7 @@ window.PROJECTS = [
   {
     "id": "epic-door",
     "cat": "game",
-    "year": null,
+    "year": 2026,
     "team": "solo",
     "cover": "epic-door-cover.jpg",
     "video": "epic-door.mp4",
@@ -712,6 +713,7 @@ window.PROJECTS = [
       "zh": "SCAD · GAME 710"
     },
     "game": {
+      "completion": {"en":"March 2026","zh":"2026 年 3 月"},
       "type": {
         "en": "Environment / Mechanical animation",
         "zh": "场景 / 机械动画"
@@ -725,7 +727,7 @@ window.PROJECTS = [
       "en": "Justin Pan · Assignment 6: Set Dressing. Third-party music, environment and VFX credits below and in the video.",
       "zh": "Justin Pan · Assignment 6: Set Dressing。第三方音乐、场景与特效来源见下文及视频。"
     },
-    "copyright": "© Haoqing (Justin) Pan · credited assets retained by their owners",
+    "copyright": "© 2026 Haoqing (Justin) Pan · credited assets retained by their owners",
     "sections": [
       {
         "h": {
@@ -761,13 +763,13 @@ window.PROJECTS = [
   },
 
   {
-    id: "coffee-shop", cat: "game", year: null, team: "solo", cover: "coffee-shop-01.jpg",
-    game: { type: { en: "Environment design", zh: "场景设计" }, tool: "Unreal Engine 5 · Maya · Substance Painter · Photoshop", role: { en: "Environment, assets & materials", zh: "场景、资产与材质" } },
+    id: "coffee-shop", cat: "game", year: 2025, team: "solo", cover: "coffee-shop-01.jpg",
+    game: { completion: {"en":"November 2025","zh":"2025 年 11 月"}, type: { en: "Environment design", zh: "场景设计" }, tool: "Unreal Engine 5 · Maya · Substance Painter · Photoshop", role: { en: "Environment, assets & materials", zh: "场景、资产与材质" } },
     title: { en: "The Coffee Shop", zh: "The Coffee Shop 咖啡店" },
     sub: { en: "Desert diorama in Unreal Engine 5", zh: "Unreal Engine 5 沙漠场景" },
     context: { en: "SCAD · GAME 505", zh: "SCAD · GAME 505" },
     credit: { en: "Individual project. Design by Haoqing (Justin) Pan.", zh: "个人项目。设计：Haoqing (Justin) Pan。" },
-    copyright: "© Haoqing (Justin) Pan",
+    copyright: "© 2025 Haoqing (Justin) Pan",
     sections: [
       {
         "h": {
@@ -1235,7 +1237,7 @@ window.PROJECTS = [
   {
     "id": "island-escape",
     "cat": "game",
-    "year": null,
+    "year": 2025,
     "team": "solo",
     "cover": "island-v032-map.webp",
     "title": {
@@ -1251,6 +1253,7 @@ window.PROJECTS = [
       "zh": "SCAD · ITGM 522"
     },
     "game": {
+      "completion": {"en":"November 2025","zh":"2025 年 11 月"},
       "type": {
         "en": "2D RPG / Puzzle adventure",
         "zh": "2D RPG / 解谜冒险"
