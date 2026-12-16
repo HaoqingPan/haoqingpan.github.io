@@ -32,8 +32,9 @@
       fNote: "This opens your email app with the message ready to send.",
       errMsg: "Write a message first.", errEmail: "Check your email address.",
       solo: "Solo", team: "Team", back: "Back to work", next: "Next project", credit: "Credit",
-      email: "Email", phone: "Phone", wechat: "WeChat", linkedin: "LinkedIn",
-      copied: "WeChat ID copied", subject: "Portfolio message from ",
+      email: "Email", phone: "Phone", wechat: "WeChat", qq: "QQ", linkedin: "LinkedIn",
+      chinaContact: "China", usContact: "United States", copy: "Copy",
+      copied: "Copied", copyFailed: "Please copy manually", subject: "Portfolio message from ",
       footer: "All works shown are by Haoqing (Justin) Pan or the credited team. All rights reserved.",
       inProgress: "In progress"
     },
@@ -45,8 +46,9 @@
       fNote: "点击后会打开你的邮件应用，留言内容已自动填好。",
       errMsg: "请先填写留言内容。", errEmail: "请检查邮箱地址。",
       solo: "个人作品", team: "团队作品", back: "返回作品", next: "下一个项目", credit: "署名",
-      email: "邮箱", phone: "电话", wechat: "微信", linkedin: "LinkedIn",
-      copied: "微信号已复制", subject: "来自作品集的留言：",
+      email: "邮箱", phone: "手机", wechat: "微信", qq: "QQ", linkedin: "LinkedIn",
+      chinaContact: "中国大陆", usContact: "美国", copy: "复制",
+      copied: "已复制", copyFailed: "请手动复制", subject: "来自作品集的留言：",
       footer: "本站展示的所有作品均由潘昊卿（Haoqing (Justin) Pan）或署名团队创作，保留所有权利。",
       inProgress: "进行中"
     }
@@ -255,27 +257,65 @@
     wechat: '<svg viewBox="0 0 24 24"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 1.9 1 3.6 2.7 4.8L4 17.5l2.8-1.5c.9.3 1.8.4 2.7.4"/><path d="M15.5 9C12 9 9.3 11.3 9.3 14.1s2.7 5.1 6.2 5.1c.7 0 1.4-.1 2-.3l2.3 1.3-.6-2.1c1.4-.9 2.5-2.4 2.5-4 0-2.8-2.7-5.1-6.2-5.1z"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.5v.01M11.5 16v-3.2c0-1.5 1-2.3 2.1-2.3s2 .8 2 2.3V16M11.5 10.5V16"/></svg>'
   };
-  function renderChannels() {
-    var c = SITE.contact, ul = document.getElementById("channels");
+  function contactRows(contact) {
     var rows = [];
-    if (c.email) rows.push({ k: "email", v: c.email, href: "mailto:" + c.email });
-    if (c.phone) rows.push({ k: "phone", v: c.phone, href: "tel:" + c.phone.replace(/[^\d+]/g, "") });
-    if (c.wechat) rows.push({ k: "wechat", v: c.wechat, copy: true });
-    if (c.linkedin) rows.push({ k: "linkedin", v: c.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), href: c.linkedin, ext: true });
-    ul.innerHTML = "";
-    rows.forEach(function (r) {
-      var li = el("li");
-      var inner = '<span class="ch-icon">' + ICONS[r.k] + '</span><span><span class="ch-label">' + t(r.k) + '</span><span class="ch-value">' + esc(r.v) + "</span></span>";
-      var n = r.copy ? el("button", { type: "button", class: "channel" }, inner) : el("a", { class: "channel", href: r.href }, inner);
-      if (r.ext) { n.setAttribute("target", "_blank"); n.setAttribute("rel", "noopener"); }
-      if (r.copy) n.addEventListener("click", function () { copyText(r.v); });
-      li.appendChild(n); ul.appendChild(li);
+    if (contact.email) rows.push({ k: "email", v: contact.email, href: "mailto:" + contact.email });
+    if (contact.phone) rows.push({ k: "phone", v: contact.phone, href: "tel:" + contact.phone.replace(/[^\d+]/g, "") });
+    if (contact.wechat) rows.push({ k: "wechat", v: contact.wechat });
+    if (contact.qq) rows.push({ k: "qq", v: contact.qq });
+    if (contact.linkedin) rows.push({ k: "linkedin", v: contact.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), href: contact.linkedin, ext: true });
+    return rows;
+  }
+  function renderChannels() {
+    var contact = SITE.contact;
+    var channels = document.getElementById("channels");
+    var regions = [
+      { label: "usContact", rows: contactRows(contact) },
+      { label: "chinaContact", rows: contactRows(contact.china || {}) }
+    ];
+    if (state.lang === "zh") regions.reverse();
+    channels.innerHTML = "";
+    regions.forEach(function (region) {
+      if (!region.rows.length) return;
+      var section = el("section", { "aria-labelledby": region.label });
+      var heading = el("h3", { class: "channel-heading", id: region.label }, t(region.label));
+      var list = el("ul", { class: "channel-list" });
+      region.rows.forEach(function (row) {
+        var item = el("li");
+        var label = t(row.k);
+        var inner = '<span class="ch-icon" aria-hidden="true">' + (ICONS[row.k] || ICONS.wechat) +
+          '</span><span><span class="ch-label">' + label + '</span><span class="ch-value">' + esc(row.v) + "</span></span>";
+        var channel = row.href ? el("a", { class: "channel", href: row.href }, inner) :
+          el("button", { type: "button", class: "channel", "aria-label": t("copy") + " " + label + " " + row.v },
+            inner + '<span class="ch-action" aria-hidden="true">' + t("copy") + '</span>');
+        if (row.ext) { channel.setAttribute("target", "_blank"); channel.setAttribute("rel", "noopener"); }
+        if (!row.href) channel.addEventListener("click", function () { copyText(row.v); });
+        item.appendChild(channel);
+        list.appendChild(item);
+      });
+      section.append(heading, list);
+      channels.append(section);
     });
   }
-  function copyText(s) {
-    var done = function () { toast(t("copied") + ": " + s); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, done);
-    else { var a = el("textarea"); a.value = s; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); done(); }
+  function copyText(value) {
+    function report(copied) {
+      toast(t(copied ? "copied" : "copyFailed") + ": " + value);
+    }
+    function fallback() {
+      var trigger = document.activeElement;
+      var field = el("textarea");
+      field.value = value;
+      document.body.appendChild(field);
+      field.select();
+      var copied = false;
+      try { copied = document.execCommand("copy"); } catch (e) {}
+      field.remove();
+      if (trigger) trigger.focus();
+      report(copied);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function () { report(true); }, fallback);
+    } else fallback();
   }
   var toastTimer;
   function toast(msg) {
