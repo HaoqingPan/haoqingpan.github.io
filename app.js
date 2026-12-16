@@ -33,7 +33,7 @@
       errMsg: "Write a message first.", errEmail: "Check your email address.",
       solo: "Solo", team: "Team", back: "Back to work", next: "Next project", credit: "Credit",
       email: "Email", phone: "Phone", wechat: "WeChat", qq: "QQ", linkedin: "LinkedIn",
-      chinaContact: "China", usContact: "United States", copy: "Copy",
+      chinaContact: "China", usContact: "United States", copy: "Copy", viewLinkedIn: "View profile",
       copied: "Copied", copyFailed: "Please copy manually", subject: "Portfolio message from ",
       footer: "All works shown are by Haoqing (Justin) Pan or the credited team. All rights reserved.",
       inProgress: "In progress"
@@ -47,7 +47,7 @@
       errMsg: "请先填写留言内容。", errEmail: "请检查邮箱地址。",
       solo: "个人作品", team: "团队作品", back: "返回作品", next: "下一个项目", credit: "署名",
       email: "邮箱", phone: "手机", wechat: "微信", qq: "QQ", linkedin: "LinkedIn",
-      chinaContact: "中国大陆", usContact: "美国", copy: "复制",
+      chinaContact: "中国大陆", usContact: "美国", copy: "复制", viewLinkedIn: "查看个人主页",
       copied: "已复制", copyFailed: "请手动复制", subject: "来自作品集的留言：",
       footer: "本站展示的所有作品均由潘昊卿（Haoqing (Justin) Pan）或署名团队创作，保留所有权利。",
       inProgress: "进行中"
@@ -263,7 +263,7 @@
     if (contact.phone) rows.push({ k: "phone", v: contact.phone, href: "tel:" + contact.phone.replace(/[^\d+]/g, "") });
     if (contact.wechat) rows.push({ k: "wechat", v: contact.wechat });
     if (contact.qq) rows.push({ k: "qq", v: contact.qq });
-    if (contact.linkedin) rows.push({ k: "linkedin", v: contact.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), href: contact.linkedin, ext: true });
+    if (contact.linkedin) rows.push({ k: "linkedin", v: t("viewLinkedIn"), href: contact.linkedin, ext: true });
     return rows;
   }
   function renderChannels() {
