@@ -115,37 +115,67 @@
     var projects = PROJECTS.filter(function(p){return p.cat === "game";});
     if (!projects.length) return;
     if (!projects.some(function(p){return p.id === selectedGame;})) selectedGame = projects[0].id;
+    var compact = window.matchMedia("(max-width: 760px)");
+    var buttons = [];
     grid.innerHTML = '<section class="game-library"><header class="game-library-head"><h2>' +
       gameText("Select a project", "选择作品") + '</h2><span class="game-index">' +
       String(projects.length).padStart(2,"0") + ' / ' + gameText("PROJECTS","个项目") +
-      '</span></header><div class="game-library-layout"><div class="game-selector" aria-label="' +
+      '</span><div class="game-controls" role="group" aria-label="' + gameText("Browse projects", "切换作品") + '">' +
+      '<button class="game-step" type="button" data-step="-1" aria-controls="game-preview" title="' +
+      gameText("Previous project", "上一个作品") + '" aria-label="' + gameText("Previous project", "上一个作品") +
+      '"><span class="game-pixel-arrow" aria-hidden="true"></span></button>' +
+      '<button class="game-step" type="button" data-step="1" aria-controls="game-preview" title="' +
+      gameText("Next project", "下一个作品") + '" aria-label="' + gameText("Next project", "下一个作品") +
+      '"><span class="game-pixel-arrow" aria-hidden="true"></span></button></div>' +
+      '<span class="game-selection-status" role="status"></span></header>' +
+      '<div class="game-library-layout"><div class="game-selector" aria-label="' +
       gameText("Project selection","作品选择") + '"></div><div class="game-preview" id="game-preview"></div></div></section>';
     var selector = grid.querySelector(".game-selector"), preview = grid.querySelector(".game-preview");
-    function select(p) {
+    var status = grid.querySelector(".game-selection-status");
+    function select(p, announce) {
       selectedGame = p.id;
-      selector.querySelectorAll("button").forEach(function(b){
+      if (announce) status.textContent = L(p.title);
+      buttons.forEach(function(b){
         var on = b.dataset.project === p.id;
         b.setAttribute("aria-pressed", String(on));
         b.classList.toggle("on",on);
       });
       preview.innerHTML = '<a class="game-preview-image" href="#p/' + esc(p.id) + '">' +
-        imageTag(p.cover, "detail", L(p.title), !window.matchMedia("(max-width: 760px)").matches) + '<span class="copy-tag">' + esc(L(p.coverNote) || p.copyright) +
+        imageTag(p.cover, "detail", L(p.title), !compact.matches) + '<span class="copy-tag">' + esc(L(p.coverNote) || p.copyright) +
         '</span></a><div class="game-preview-body"><div class="game-kicker">' +
         gameText("PROJECT / OVERVIEW","作品 / 概览") + '</div><h3>' + esc(L(p.title)) +
         '</h3><p>' + esc(L(p.sub)) + '</p>' + gameMeta(p) +
         '<a class="game-cta" href="#p/' + esc(p.id) + '">' + gameText("View project","查看作品") +
         ' <span aria-hidden="true">↗</span></a></div>';
     }
+    function adjacent(index, step) {
+      return (index + step + projects.length) % projects.length;
+    }
+    grid.querySelectorAll(".game-step").forEach(function(button){
+      button.disabled = projects.length === 1;
+      button.addEventListener("click", function(){
+        var current = projects.findIndex(function(p){ return p.id === selectedGame; });
+        select(projects[adjacent(current, Number(button.dataset.step))], true);
+      });
+    });
     projects.forEach(function(p,i){
       var item = el("div",{class:"game-selector-item"});
       var b = el("button",{type:"button",class:"game-select", "data-project":p.id, "aria-controls":"game-preview"},
         '<span class="game-select-num">' + String(i+1).padStart(2,"0") + '</span>' +
-        imageTag(p.cover, "thumb", "", i === 0 && window.matchMedia("(max-width: 760px)").matches) + '<span class="game-select-copy"><strong>' + esc(L(p.title)) +
-        '</strong><small>' + esc(L(p.sub)) + '</small>' + (p.coverNote ? '<small class="game-cover-note">' + esc(L(p.coverNote)) + '</small>' : '') + '</span><span class="game-chevron" aria-hidden="true">›</span>');
+        imageTag(p.cover, "thumb", "", i === 0 && compact.matches) + '<span class="game-select-copy"><strong>' + esc(L(p.title)) +
+        '</strong><small>' + esc(L(p.sub)) + '</small>' + (p.coverNote ? '<small class="game-cover-note">' + esc(L(p.coverNote)) + '</small>' : '') + '</span><span class="game-chevron game-pixel-arrow" aria-hidden="true"></span>');
       b.addEventListener("click",function(){
-        if (window.matchMedia("(max-width: 760px)").matches) { location.hash = "p/" + p.id; return; }
-        select(p);
+        if (compact.matches) { location.hash = "p/" + p.id; return; }
+        select(p, true);
       });
+      b.addEventListener("keydown", function(event){
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+        event.preventDefault();
+        var next = adjacent(i, event.key === "ArrowUp" ? -1 : 1);
+        buttons[next].focus();
+        if (!compact.matches) select(projects[next], true);
+      });
+      buttons.push(b);
       item.appendChild(b);
       var mobile = el("a",{class:"game-mobile-link",href:"#p/"+p.id},gameText("View project","查看作品")+' <span aria-hidden="true">↗</span>');
       item.appendChild(mobile);
