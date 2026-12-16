@@ -1406,28 +1406,20 @@ window.PROJECTS = [
   },
 
   /* ---------------- ART ---------------- */
-  { id: "art-volcano", cat: "art", year: null, team: "solo", cover: "art-volcano.jpg", fit: "contain", single: true,
-    title: { en: "Volcanic Eruption", zh: "火山喷发" }, sub: { en: "Landscape painting", zh: "风景绘画" },
-    copyright: "Artwork by Haoqing (Justin) Pan" },
-  { id: "art-woodland-stream", cat: "art", year: null, team: "solo", cover: "art-woodland-stream.jpg", fit: "contain", single: true,
-    title: { en: "Woodland Stream", zh: "林间溪流" }, sub: { en: "Painting study · reference unconfirmed", zh: "绘画习作 · 临摹来源待确认" },
-    copyright: "Study painted by Haoqing (Justin) Pan" },
-
-  /* Temporarily hidden pending replacement:
-  { id: "art-water-town", cat: "art", year: null, team: "solo", cover: "art-02.jpg", single: true,
-    title: { en: "Water Town", zh: "水乡" }, sub: { en: "Watercolor · 22 × 10 in", zh: "水彩 · 22 × 10 英寸" },
-    copyright: "© 2026 Haoqing (Justin) Pan" },
-  */
+  { id: "art-pirate-ship", cat: "art", year: null, team: "solo", cover: "art-07.jpg", fit: "contain", single: true,
+    title: { en: "Pirate Ship", zh: "海盗船" }, sub: { en: "Watercolor · 10 × 22 in", zh: "水彩 · 10 × 22 英寸" },
+    copyright: "© Haoqing (Justin) Pan" },
+  { id: "art-town-bridge", cat: "art", year: null, team: "solo", cover: "assets/img/art-town-bridge.webp", fit: "contain", single: true,
+    title: { en: "Small Town Bridge", zh: "小镇桥" }, sub: { en: "Landscape painting", zh: "风景绘画" },
+    copyright: "Painted by Haoqing (Justin) Pan" },
+  { id: "art-building-in-the-hills", cat: "art", year: null, team: "solo", cover: "assets/img/art-building-in-the-hills.webp", fit: "contain", single: true,
+    title: { en: "Building in the Hills", zh: "山间建筑" }, sub: { en: "Architectural illustration", zh: "建筑绘画" },
+    copyright: "Painted by Haoqing (Justin) Pan" },
+  { id: "art-industrial-landscape", cat: "art", year: null, team: "solo", cover: "assets/img/art-industrial-landscape.webp", fit: "contain", single: true,
+    title: { en: "Industrial Landscape", zh: "工业景观" }, sub: { en: "Industrial landscape painting", zh: "工业题材绘画" },
+    copyright: "Painted by Haoqing (Justin) Pan" },
   { id: "art-aionios", cat: "art", year: null, team: "solo", cover: "art-01.jpg", single: true,
     title: { en: "Xenoblade 3 (Aionios)", zh: "异度神剑 3（Aionios）" }, sub: { en: "Watercolor · 22 × 12 in · fan art", zh: "水彩 · 22 × 12 英寸 · 同人作品" },
-    copyright: "© Haoqing (Justin) Pan" },
-  /* Temporarily hidden pending replacement:
-  { id: "art-factory", cat: "art", year: null, team: "solo", cover: "art-03.jpg", single: true,
-    title: { en: "Factory", zh: "工厂" }, sub: { en: "Watercolor · 22 × 10 in", zh: "水彩 · 22 × 10 英寸" },
-    copyright: "© 2026 Haoqing (Justin) Pan" },
-  */
-  { id: "art-pirate-ship", cat: "art", year: null, team: "solo", cover: "art-07.jpg", single: true,
-    title: { en: "Pirate Ship", zh: "海盗船" }, sub: { en: "Watercolor · 10 × 22 in", zh: "水彩 · 10 × 22 英寸" },
     copyright: "© Haoqing (Justin) Pan" },
   { id: "art-temple", cat: "art", year: null, team: "solo", cover: "art-temple-hd.jpg", fit: "contain", single: true,
     title: { en: "Temple in Mountain", zh: "山中寺" }, sub: { en: "Black and red brush · 8 × 8 in", zh: "黑、红毛笔 · 8 × 8 英寸" },
