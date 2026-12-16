@@ -36,7 +36,7 @@
       chinaContact: "China", usContact: "United States", copy: "Copy", viewLinkedIn: "View profile",
       copied: "Copied", copyFailed: "Please copy manually", subject: "Portfolio message from ",
       footer: "All works shown are by Haoqing (Justin) Pan or the credited team. All rights reserved.",
-      inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
+      resumeDownload: "Download resume (PDF)", inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
     },
     zh: {
       brandName: "潘昊卿 Haoqing (Justin) Pan", navWork: "作品", navAbout: "关于我", navContact: "联系我",
@@ -50,7 +50,7 @@
       chinaContact: "中国大陆", usContact: "美国", copy: "复制", viewLinkedIn: "查看个人主页",
       copied: "已复制", copyFailed: "请手动复制", subject: "来自作品集的留言：",
       footer: "本站展示的所有作品均由潘昊卿（Haoqing (Justin) Pan）或署名团队创作，保留所有权利。",
-      inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
+      resumeDownload: "下载英文简历（PDF）", inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
     }
   };
 
@@ -192,25 +192,32 @@
     select(byId(selectedGame));
   }
 
-  function renderIndustrialHome(hero, grid) {
-    var oldFeature = hero.querySelector(".industrial-feature");
+  function renderHomeFeatures(hero, grid, mode) {
+    var oldFeature = hero.querySelector(".featured-projects");
     var oldTitle = document.getElementById("industrial-work-title");
     if (oldFeature) oldFeature.remove();
     if (oldTitle) oldTitle.remove();
-    if (state.mode !== "industrial") return;
+    if (state.mode === "industrial") {
+      grid.before(el("h2", { id: "industrial-work-title", class: "industrial-work-title" },
+        gameText("Industrial Design Projects", "工业设计项目")));
+    }
+    if (!mode.featured || !mode.featured.length) return;
 
-    var chinese = state.lang === "zh";
-    grid.before(el("h2", { id: "industrial-work-title", class: "industrial-work-title" },
-      chinese ? "工业设计项目" : "Industrial Design Projects"));
-
-    var project = byId("cross-black-king");
-    if (!project || project.cat !== "industrial" || project.single) return;
-    var featured = el("a", { class: "industrial-feature", href: "#p/" + project.id });
-    featured.innerHTML = '<div class="industrial-feature-image">' + imageTag(project.cover, "detail", "", true) +
-      '</div><div class="industrial-feature-caption"><div><strong>' + esc(L(project.title)) +
-      '</strong><small>' + esc(L(project.sub)) + '</small></div>' +
-      '<span class="industrial-feature-arrow" aria-hidden="true">↗</span></div>';
-    hero.appendChild(featured);
+    var featured = el("section", { class: "featured-projects", "aria-labelledby": "featured-title" });
+    featured.appendChild(el("h2", { id: "featured-title" }, gameText("Featured projects", "精选项目")));
+    var cards = el("div", { class: "featured-projects-grid" });
+    mode.featured.forEach(function (entry, index) {
+      var project = byId(entry.id);
+      if (!project) return;
+      cards.appendChild(el("a", { class: "featured-project", href: "#p/" + project.id },
+        '<div class="featured-project-image">' + imageTag(project.cover, "detail", "", index === 0) +
+        '</div><div class="featured-project-caption"><div><strong>' + esc(L(entry.title || project.title)) +
+        '</strong><small>' + esc(L(entry.label)) + '</small></div><span aria-hidden="true">↗</span></div>'));
+    });
+    if (cards.childElementCount) {
+      featured.appendChild(cards);
+      hero.appendChild(featured);
+    }
   }
 
   function renderGrid() {
@@ -249,7 +256,7 @@
       b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
     });
     document.body.dataset.mode = state.mode;
-    renderIndustrialHome(hero, grid);
+    renderHomeFeatures(hero, grid, mode);
     renderAbout();
   }
   function renderAbout() {
@@ -365,6 +372,19 @@
         return '<div><dt>' + esc(L(member.name)) + '</dt><dd>' + esc(L(member.role)) + '</dd></div>';
       }).join("") + '</dl></section>';
   }
+  function renderProjectSections(p, sections, heading) {
+    return sections.map(function (section) {
+      var label = L(section.h);
+      var markup = '<section class="sec"><' + heading + '>' + esc(label) + '</' + heading + '><p>' + esc(L(section.p)) + "</p>";
+      if (section.imgs && section.imgs.length) {
+        markup += '<div class="gallery' + (section.layout === "three" ? " melody-three" : section.imgs.length === 1 ? " one" : section.imgs.length === 2 || section.imgs.length === 4 ? " two" : "") +
+          '">' + section.imgs.map(function (src, index) {
+            return figure(src, p, "", label + (section.imgs.length > 1 ? " · " + (index + 1) : ""));
+          }).join("") + "</div>";
+      }
+      return markup + "</section>";
+    }).join("");
+  }
   function renderProject(p) {
     var v = document.getElementById("project-view");
     var list = PROJECTS.filter(function (x) { return x.cat === p.cat && !x.single; });
@@ -386,15 +406,12 @@
       '<div class="chips">' + chips(p) + "</div></div>" +
       (p.cat === "game" ? playable + summary + cover + '<div class="game-detail-meta">' + gameMeta(p) + '</div>' + attribution :
         summary ? summary + cover + attribution : attribution + cover);
-    (p.sections || []).forEach(function (s) {
-      h += '<section class="sec"><h2>' + esc(L(s.h)) + "</h2><p>" + esc(L(s.p)) + "</p>";
-      if (s.imgs && s.imgs.length) {
-        h += '<div class="gallery' + (s.layout === "three" ? " melody-three" : s.imgs.length === 1 ? " one" : s.imgs.length === 2 || s.imgs.length === 4 ? " two" : "") + '">' + s.imgs.map(function (src, index) {
-          return figure(src, p, "", L(s.h) + (s.imgs.length > 1 ? " · " + (index + 1) : ""));
-        }).join("") + "</div>";
-      }
-      h += "</section>";
-    });
+    var sections = renderProjectSections(p, p.sections || [], "h2");
+    if (p.highlights && p.highlights.length) {
+      h += '<section class="case-highlights"><h2>' + gameText("Key design decisions", "关键设计决策") + "</h2>" +
+        renderProjectSections(p, p.highlights, "h3") + '</section><details class="case-process"><summary>' +
+        gameText("Full design process", "完整设计过程") + "</summary>" + sections + "</details>";
+    } else h += sections;
     if (nxt && nxt !== p) h += '<a class="next" href="#p/' + nxt.id + '"><span><small>' + t("next") + "</small><strong>" + esc(L(nxt.title)) + '</strong></span><span class="arrow">→</span></a>';
     v.innerHTML = h;
     // All video showcases are click-to-play; no autoplay or metadata preload.
