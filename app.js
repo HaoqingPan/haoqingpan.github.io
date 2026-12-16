@@ -506,10 +506,18 @@
       if (h.indexOf("p/") === 0 && byId(h.slice(2))) renderProject(byId(h.slice(2))); else renderGrid();
     });
   });
+  var brandBadge = document.querySelector(".brand .badge");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  brandBadge.addEventListener("animationend", function () { brandBadge.classList.remove("is-turning"); });
   document.querySelectorAll("[data-nav]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       var target = a.dataset.nav;
       e.preventDefault();
+      if (target === "home" && !reduceMotion.matches) {
+        brandBadge.classList.remove("is-turning");
+        void brandBadge.offsetWidth;
+        brandBadge.classList.add("is-turning");
+      }
       var go = function () {
         if (target === "home") window.scrollTo(0, 0);
         else document.getElementById(target).scrollIntoView({ behavior: "smooth" });

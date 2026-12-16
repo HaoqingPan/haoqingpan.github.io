@@ -55,11 +55,20 @@ a { color: inherit; }
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
 .badge {
+  --badge-feedback: var(--accent);
   width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--bg);
   display: grid; place-items: center; font-size: 14px; font-weight: 800; letter-spacing: .5px;
   transition: background .3s, transform .3s;
 }
-.brand:hover .badge { background: var(--accent); transform: rotate(-12deg); }
+.brand:focus-visible .badge { background: var(--badge-feedback); transform: rotate(-12deg); }
+@media (hover: hover) {
+  .brand:hover .badge { background: var(--badge-feedback); transform: rotate(-12deg); }
+}
+.brand .badge.is-turning { background: var(--badge-feedback); animation: badge-turn .34s ease-out; }
+@keyframes badge-turn {
+  42% { transform: rotate(-22deg); }
+  75% { transform: rotate(4deg); }
+}
 .brand-name { font-size: 15px; }
 .nav { display: flex; align-items: center; gap: clamp(10px, 2.4vw, 28px); font-size: 15px; }
 .nav a { text-decoration: none; color: var(--ink-2); }
@@ -256,6 +265,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .brand:is(:hover, :focus-visible) .badge { transform: none; }
 }
 
 .fig.vid { cursor: default; }
@@ -271,8 +281,7 @@ body[data-mode="game"] {
   background: radial-gradient(ellipse at 80% 8%, #22203c 0%, transparent 35%), var(--bg);
 }
 body[data-mode="game"] .topbar { background: rgba(11,15,25,.93); border-bottom: 1px solid var(--line); }
-body[data-mode="game"] .badge { background: var(--accent); color: var(--bg); border-radius: 6px; }
-body[data-mode="game"] .brand:hover .badge { background: var(--game-cyan); transform: none; }
+body[data-mode="game"] .badge { --badge-feedback: var(--game-cyan); background: var(--accent); color: var(--bg); border-radius: 6px; }
 body[data-mode="game"] .hero { max-width: 1320px; margin: auto; text-align: left; padding: 76px clamp(18px,4vw,48px) 40px; position: relative; }
 body[data-mode="game"] .hero::before { content:""; position:absolute; inset: 20px 0 0; pointer-events:none; opacity:.16; background-image: linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(90deg,transparent,#000 70%,transparent); }
 body[data-mode="game"] .hero > * { position:relative; }
@@ -2652,10 +2661,18 @@ window.PROJECTS = [
       if (h.indexOf("p/") === 0 && byId(h.slice(2))) renderProject(byId(h.slice(2))); else renderGrid();
     });
   });
+  var brandBadge = document.querySelector(".brand .badge");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  brandBadge.addEventListener("animationend", function () { brandBadge.classList.remove("is-turning"); });
   document.querySelectorAll("[data-nav]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       var target = a.dataset.nav;
       e.preventDefault();
+      if (target === "home" && !reduceMotion.matches) {
+        brandBadge.classList.remove("is-turning");
+        void brandBadge.offsetWidth;
+        brandBadge.classList.add("is-turning");
+      }
       var go = function () {
         if (target === "home") window.scrollTo(0, 0);
         else document.getElementById(target).scrollIntoView({ behavior: "smooth" });
