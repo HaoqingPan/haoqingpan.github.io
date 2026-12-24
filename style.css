@@ -114,6 +114,9 @@ a { color: inherit; }
   background: var(--card); color: var(--ink); text-decoration: none; font-weight: 650;
 }
 .resume-link:hover { border-color: var(--accent); }
+.resume-links { display: flex; flex-wrap: wrap; gap: 8px; }
+body:not([data-mode="industrial"]) .resume-link[data-resume-mode="industrial"],
+body:not([data-mode="game"]) .resume-link[data-resume-mode="game"] { display: none; }
 .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
 .about-text { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 30px; font-size: 17px; }
 .about-text p + p { margin-top: 14px; }

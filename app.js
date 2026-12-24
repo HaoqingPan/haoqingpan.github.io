@@ -36,7 +36,7 @@
       chinaContact: "China", usContact: "United States", copy: "Copy", viewLinkedIn: "View profile",
       copied: "Copied", copyFailed: "Please copy manually", subject: "Portfolio message from ",
       footer: "All works shown are by Haoqing (Justin) Pan or the credited team. All rights reserved.",
-      portfolioTabs: "Portfolio sections", resumeDownload: "Download resume (PDF)", inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
+      portfolioTabs: "Portfolio sections", resumeDownload: "English resume (PDF)", industrialResumeDownload: "Industrial design resume (Chinese PDF)", gameResumeDownload: "Game design resume (Chinese PDF)", inProgress: "In progress", openImage: "Enlarge image", imagePreview: "Image preview", closePreview: "Close preview"
     },
     zh: {
       brandName: "潘昊卿 Haoqing (Justin) Pan", navWork: "作品", navAbout: "关于我", navContact: "联系我",
@@ -50,7 +50,7 @@
       chinaContact: "中国大陆", usContact: "美国", copy: "复制", viewLinkedIn: "查看个人主页",
       copied: "已复制", copyFailed: "请手动复制", subject: "来自作品集的留言：",
       footer: "本站展示的所有作品均由潘昊卿（Haoqing (Justin) Pan）或署名团队创作，保留所有权利。",
-      portfolioTabs: "作品集分类", resumeDownload: "下载英文简历（PDF）", inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
+      portfolioTabs: "作品集分类", resumeDownload: "下载英文简历（PDF）", industrialResumeDownload: "下载工业设计简历（PDF）", gameResumeDownload: "下载游戏设计简历（PDF）", inProgress: "进行中", openImage: "放大图片", imagePreview: "图片预览", closePreview: "关闭预览"
     }
   };
 
